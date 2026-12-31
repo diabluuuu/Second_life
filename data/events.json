@@ -2,54 +2,73 @@
 {"id":"first_step","at":1,"text":"Bạn đang tập đi.","choices":[
  {"label":"Tự đứng dậy bước tiếp","result":"Bạn ngã vài lần rồi đi được.","effects":{"health":3,"happiness":5}},
  {"label":"Khóc đòi bế","result":"Bạn được cưng nựng cả ngày.","effects":{"happiness":8,"health":-2}}]},
-{"id":"kindergarten","at":3,"text":"Bạn bắt đầu đi nhà trẻ.","choices":[
- {"label":"Hòa đồng với các bạn","result":"Bạn thích nghi rất nhanh.","effects":{"education":"Mẫu giáo","happiness":8}},
- {"label":"Khóc nhè đòi về","result":"Phải mất vài tuần bạn mới quen.","effects":{"education":"Mẫu giáo","happiness":-3}}]},
-{"id":"school","at":6,"text":"Ngày đầu tiên đi học lớp 1.","choices":[
- {"label":"Chăm chú nghe giảng","result":"Cô giáo khen bạn.","effects":{"education":"Tiểu học","smarts":8}},
- {"label":"Kết bạn và nghịch ngợm","result":"Bạn có cả một hội bạn thân.","effects":{"education":"Tiểu học","happiness":10,"smarts":-2}}]},
-{"id":"talent","minAge":7,"maxAge":12,"text":"Trường mở câu lạc bộ năng khiếu.","choices":[
+{"id":"kindergarten","at":3,"category":"edu","text":"Bạn bắt đầu đi nhà trẻ.","choices":[
+ {"label":"Hòa đồng với các bạn","result":"Bạn thích nghi rất nhanh.","effects":{"educationLevel":"Mẫu giáo","happiness":8}},
+ {"label":"Khóc nhè đòi về","result":"Phải mất vài tuần bạn mới quen.","effects":{"educationLevel":"Mẫu giáo","happiness":-3}}]},
+{"id":"school","at":6,"category":"edu","text":"Ngày đầu tiên đi học lớp 1.","choices":[
+ {"label":"Chăm chú nghe giảng","result":"Cô giáo khen bạn.","effects":{"educationLevel":"Tiểu học","school":"Trường Tiểu học","smarts":8}},
+ {"label":"Kết bạn và nghịch ngợm","result":"Bạn có cả một hội bạn thân.","effects":{"educationLevel":"Tiểu học","school":"Trường Tiểu học","happiness":10,"smarts":-2}}]},
+{"id":"primary_monitor","minAge":7,"maxAge":11,"category":"edu","text":"Cô giáo muốn bầu bạn làm lớp trưởng.","choices":[
+ {"label":"Nhận nhiệm vụ","result":"Bạn rèn được tính tự giác và được bạn bè quý mến.","effects":{"smarts":5,"happiness":6}},
+ {"label":"Nhường cho bạn khác","result":"Bạn có thêm thời gian vui chơi thoải mái.","effects":{"happiness":8}}]},
+{"id":"talent","minAge":7,"maxAge":12,"category":"edu","text":"Trường mở câu lạc bộ năng khiếu.","choices":[
  {"label":"Tham gia đội tuyển toán","result":"Tư duy logic của bạn tiến bộ rõ rệt.","effects":{"smarts":7,"happiness":2}},
  {"label":"Tham gia lớp vẽ & âm nhạc","result":"Bạn khám phá ra khiếu nghệ thuật của mình.","effects":{"happiness":8,"looks":3}},
  {"label":"Gia nhập đội bóng đá","result":"Bạn khỏe mạnh và nhanh nhẹn hơn nhiều.","effects":{"health":6,"happiness":5}}]},
 {"id":"wallet","minAge":8,"maxAge":16,"text":"Bạn nhặt được một chiếc ví.","choices":[
  {"label":"Trả lại người mất","result":"Bạn được tuyên dương.","effects":{"happiness":10}},
  {"label":"Giữ lại","result":"Có tiền nhưng bạn áy náy.","effects":{"money":2,"happiness":-6}}]},
-{"id":"school_contest","minAge":10,"maxAge":17,"text":"Nhà trường tổ chức cuộc thi học sinh giỏi cấp thành phố.","choices":[
+{"id":"middle_school","at":12,"category":"edu","text":"Bạn chính thức bước vào bậc THCS (Cấp 2) với nhiều môn học mới.","choices":[
+ {"label":"Tập trung học các môn tự nhiên","result":"Nền tảng tư duy phân tích của bạn rất vững.","effects":{"educationLevel":"THCS","school":"Trường THCS","smarts":8}},
+ {"label":"Yêu thích văn chương & ngoại ngữ","result":"Bạn diễn đạt lưu loát và tự tin hơn.","effects":{"educationLevel":"THCS","school":"Trường THCS","smarts":5,"happiness":5}}]},
+{"id":"school_contest","minAge":10,"maxAge":17,"category":"edu","text":"Nhà trường tổ chức cuộc thi học sinh giỏi cấp thành phố.","choices":[
  {"label":"Ôn luyện nghiêm túc","odds":0.65,"result":"Bạn đạt giải cao và nhận học bổng nhỏ.","effects":{"smarts":9,"money":10,"happiness":6},"fail":{"result":"Bạn không đạt giải nhưng học được rất nhiều.","effects":{"smarts":5,"happiness":-3}}},
  {"label":"Bỏ qua để vui chơi","result":"Bạn có một kỳ nghỉ thư giãn.","effects":{"happiness":6}}]},
 {"id":"pet_adopt","minAge":8,"maxAge":60,"once":false,"text":"Bạn gặp một chú mèo đi lạc nhỏ nhắn ngoài ngõ.","choices":[
  {"label":"Đem về nuôi dưỡng","result":"Mỗi ngày về nhà đều có tiếng kêu chào đón ấm áp.","effects":{"happiness":11,"money":-5}},
  {"label":"Nhờ người tốt nhận nuôi","result":"Chú mèo sớm tìm được mái ấm mới.","effects":{"happiness":4}}]},
-{"id":"highschool_exam","at":15,"text":"Kỳ thi chuyển cấp vào THPT đang đến gần.","choices":[
- {"label":"Ôn thi ngày đêm","result":"Bạn đỗ trường chuyên với điểm cao.","effects":{"education":"THPT","smarts":10,"health":-3}},
- {"label":"Học vừa sức","result":"Bạn vào được ngôi trường gần nhà.","effects":{"education":"THPT","happiness":5,"smarts":3}}]},
+{"id":"highschool_exam","at":15,"category":"edu","text":"Kỳ thi chuyển cấp vào THPT (Cấp 3) đang đến gần.","choices":[
+ {"label":"Ôn thi ngày đêm vào trường chuyên","result":"Bạn đỗ trường chuyên với điểm cao.","effects":{"educationLevel":"THPT","school":"Trường THPT Chuyên","smarts":10,"health":-3}},
+ {"label":"Học vừa sức ở trường gần nhà","result":"Bạn vào được ngôi trường gần nhà vui vẻ.","effects":{"educationLevel":"THPT","school":"Trường THPT","happiness":5,"smarts":3}},
+ {"label":"Nghỉ học sớm đi làm F&B","result":"Bạn rời ghế nhà trường sớm để kiếm tiền phụ gia đình.","effects":{"jobId":"fb","job":"F&B / Nông nghiệp","salary":95,"happiness":-2},"setFlag":"dropout"}]},
 {"id":"smoke","at":16,"text":"Bạn bè rủ bạn thử hút thuốc.","choices":[
  {"label":"Từ chối","result":"Bạn đi đá bóng thay vào đó.","effects":{"health":6}},
  {"label":"Thử một điếu","result":"Bạn bắt đầu hút thuốc.","effects":{"health":-8,"happiness":3},"setFlag":"smoker"}]},
 {"id":"love_teen","minAge":16,"maxAge":19,"text":"Bạn có tình cảm đầu đời với một người bạn cùng lớp.","choices":[
  {"label":"Mạnh dạn tỏ tình","odds":0.6,"result":"Hai bạn có một mối tình học trò trong sáng.","effects":{"happiness":12,"looks":2},"fail":{"result":"Bạn bị từ chối nhẹ nhàng.","effects":{"happiness":-8}}},
  {"label":"Giữ kín trong lòng","result":"Bạn tập trung vào việc học.","effects":{"smarts":4}}]},
-{"id":"university","at":18,"text":"Tốt nghiệp cấp 3. Bạn chọn con đường nào?","choices":[
- {"label":"Học đại học","result":"Bạn bước vào giảng đường đại học.","effects":{"education":"Đại học","jobId":null,"job":"Sinh viên","smarts":12,"money":-80},"setFlag":"uni"},
- {"label":"Học nghề kỹ thuật","result":"Bạn học nghề và sớm gia nhập ngành Kỹ thuật / Xây dựng.","effects":{"education":"Trung cấp nghề","jobId":"engineering","job":"Kỹ thuật viên","salary":140,"money":-20},"setFlag":"worker"},
- {"label":"Đi làm F&B ngay","result":"Bạn bắt đầu tích lũy kinh nghiệm trong ngành F&B.","effects":{"jobId":"fb","job":"F&B / Nông nghiệp","salary":110,"smarts":-1},"setFlag":"worker"}]},
-{"id":"part_time_uni","minAge":19,"maxAge":21,"flag":"uni","text":"Bạn muốn tìm việc làm thêm khi còn là sinh viên.","choices":[
- {"label":"Làm gia sư","result":"Vừa có thu nhập vừa củng cố kiến thức.","effects":{"money":25,"smarts":4,"happiness":2}},
- {"label":"Phụ quán cà phê","result":"Bạn rèn được kỹ năng giao tiếp và có thêm tiền tiêu vặt.","effects":{"money":20,"happiness":4,"health":-2}},
- {"label":"Tập trung học toàn thời gian","result":"Bạn đạt học bổng khuyến khích học tập.","effects":{"money":15,"smarts":7}}]},
-{"id":"graduate","at":22,"flag":"uni","text":"Bạn cầm tấm bằng đại học và chọn hướng khởi nghiệp đầu tiên.","choices":[
- {"label":"Vào ngành Công nghệ thông tin","result":"Bạn trở thành lập trình viên tại công ty phần mềm.","effects":{"jobId":"it","job":"Công nghệ thông tin","salary":240,"happiness":-2},"setFlag":"worker"},
- {"label":"Vào ngành Kinh doanh","result":"Bạn bắt đầu với vị trí chuyên viên kinh doanh năng động.","effects":{"jobId":"business","job":"Kinh doanh","salary":210,"happiness":5},"setFlag":"worker"},
- {"label":"Theo đuổi Sáng tạo / Thiết kế","result":"Bạn gia nhập một studio thiết kế đầy cảm hứng.","effects":{"jobId":"creative","job":"Sáng tạo / Thiết kế","salary":170,"happiness":12,"looks":4},"setFlag":"worker"}]},
+{"id":"university","at":18,"notFlag":"dropout","category":"edu","text":"Tốt nghiệp cấp 3! Bạn chọn ngã rẽ nào?","choices":[
+ {"label":"Tự chọn 1 trong 10 trường ĐH (Y, Luật, Kỹ thuật, Sư phạm...)","result":"Bạn mở danh sách tuyển sinh để chọn đúng ngành mơ ước.","effects":{"openEdu":true,"smarts":4}},
+ {"label":"Xét tuyển ĐH Công nghệ (4 năm)","result":"Bạn nhập học ĐH Công nghệ với nhiều hoài bão.","effects":{"enroll":{"type":"uni","major":"it"},"smarts":8}},
+ {"label":"Học Cao đẳng / Nghề Ẩm thực (2 năm)","result":"Bạn học thực hành nhanh để sớm ra nghề.","effects":{"enroll":{"type":"college","major":"fb"},"smarts":3}},
+ {"label":"Đi làm F&B ngay chưa học tiếp","result":"Bạn bắt đầu đi làm sớm để tự lập tài chính.","effects":{"jobId":"fb","job":"F&B / Nông nghiệp","salary":115,"happiness":2}}]},
+{"id":"uni_scholarship","minAge":19,"maxAge":28,"studying":true,"once":false,"category":"edu","text":"Trường mở xét học bổng khuyến khích học tập kỳ này.","choices":[
+ {"label":"Cày bài ngày đêm để đạt điểm A","odds":0.65,"result":"Bạn giành học bổng và được miễn giảm một khoản học phí!","effects":{"money":30,"smarts":6,"happiness":8,"health":-3},"fail":{"result":"Điểm thiếu một chút nhưng kiến thức vững hơn hẳn.","effects":{"smarts":4,"happiness":-3}}},
+ {"label":"Học đều đặn để giữ sức khỏe","result":"Bạn cân bằng tốt giữa học tập và nghỉ ngơi.","effects":{"health":4,"happiness":4}}]},
+{"id":"uni_retake","minAge":19,"maxAge":28,"studying":true,"once":false,"category":"edu","text":"Một môn chuyên ngành khó nhằn khiến bạn có nguy cơ nợ môn!","choices":[
+ {"label":"Nhờ bạn giỏi kèm và ôn gấp","odds":0.7,"result":"Bạn qua môn ngoạn mục!","effects":{"smarts":5,"happiness":6},"fail":{"result":"Phải đóng tiền học lại vào kỳ sau.","effects":{"money":-12,"happiness":-7}}},
+ {"label":"Đăng ký lớp học phụ đạo","result":"Mất chút học phí nhưng bạn nắm chắc kiến thức.","effects":{"money":-8,"smarts":6}}]},
+{"id":"uni_internship","minAge":20,"maxAge":28,"studying":true,"category":"edu","text":"Doanh nghiệp mở đợt tuyển thực tập sinh đúng chuyên ngành bạn đang học.","choices":[
+ {"label":"Nộp đơn thực tập tích lũy kinh nghiệm","result":"Bạn học được quy trình làm việc thực tế và có phụ cấp.","effects":{"money":25,"smarts":6,"happiness":4}},
+ {"label":"Ở trường làm nghiên cứu cùng giảng viên","result":"Kỹ năng học thuật của bạn tiến bộ rõ rệt.","effects":{"smarts":9,"happiness":2}}]},
+{"id":"uni_thesis","minAge":21,"maxAge":30,"studying":true,"category":"edu","text":"Đã đến kỳ bảo vệ đồ án / khóa luận tốt nghiệp quan trọng!","choices":[
+ {"label":"Làm đề tài mới lạ, táo bạo","odds":0.68,"result":"Hội đồng khen ngợi hết lời, bạn đạt điểm xuất sắc!","effects":{"smarts":10,"happiness":12,"money":15},"fail":{"result":"Hội đồng góp ý khá gắt nhưng bạn vẫn bảo vệ đạt.","effects":{"smarts":4,"happiness":-4}}},
+ {"label":"Chọn đề tài an toàn, chắc chắn","result":"Bạn hoàn thành đúng tiến độ một cách nhẹ nhàng.","effects":{"smarts":5,"happiness":6}}]},
+{"id":"grad_seminar","minAge":24,"maxAge":45,"studying":true,"flag":"uni","category":"edu","text":"Bạn được mời báo cáo tham luận tại hội thảo học thuật chuyên ngành.","choices":[
+ {"label":"Tự tin thuyết trình trước hội đồng","result":"Bài nghiên cứu nhận được đánh giá cao và mở ra nhiều mối quan hệ.","effects":{"smarts":8,"happiness":9,"money":20}},
+ {"label":"Gửi bài đăng kỷ yếu thay vì lên sân khấu","result":"Bạn hoàn thành tốt chỉ tiêu nghiên cứu.","effects":{"smarts":5}}]},
+{"id":"first_career_fair","minAge":20,"maxAge":26,"flag":"uni","notFlag":"worker","category":"edu","text":"Ngày hội việc làm sinh viên diễn ra sôi nổi. Bạn muốn thử sức ở mảng nào trước?","choices":[
+ {"label":"Thực tập ngành Công nghệ thông tin","result":"Bạn sớm tiếp cận dự án phần mềm thực tế.","effects":{"jobId":"it","job":"Công nghệ thông tin","salary":200}},
+ {"label":"Thực tập ngành Kinh doanh","result":"Bạn bắt đầu rèn kỹ năng bán hàng và đàm phán.","effects":{"jobId":"business","job":"Kinh doanh","salary":180}},
+ {"label":"Chờ tốt nghiệp rồi chọn ngành đúng bằng","result":"Bạn dành toàn tâm cho việc học và lấy bằng đẹp.","effects":{"smarts":6,"happiness":4}}]},
 {"id":"solo_travel","minAge":20,"maxAge":45,"once":false,"text":"Bạn có vài ngày nghỉ và nảy ra ý định đi du lịch một mình.","choices":[
  {"label":"Xách ba lô đi xa","result":"Chuyến đi giúp bạn mở mang tầm mắt và nạp lại năng lượng.","effects":{"money":-25,"happiness":13,"health":3}},
  {"label":"Nghỉ ngơi tại nhà","result":"Bạn tiết kiệm được chi phí và ngủ đủ giấc.","effects":{"health":4,"money":5}}]},
 {"id":"sports_injury","minAge":18,"maxAge":55,"once":false,"text":"Trong một buổi chơi thể thao, bạn bị trật khớp chân khá đau.","choices":[
  {"label":"Đi khám và vật lý trị liệu","result":"Bạn hồi phục hoàn toàn sau vài tuần.","effects":{"money":-18,"health":2}},
  {"label":"Tự dán cao ở nhà","odds":0.55,"result":"May mắn là chân bạn lành nhanh.","effects":{"health":-3},"fail":{"result":"Chấn thương tái phát nặng hơn.","effects":{"health":-14,"happiness":-6}}}]},
-{"id":"masters","minAge":24,"maxAge":30,"flag":"uni","text":"Bạn có cơ hội học tiếp lên Thạc sĩ.","choices":[
- {"label":"Đăng ký học Thạc sĩ","result":"Trình độ chuyên môn của bạn nâng lên tầm cao mới.","effects":{"education":"Thạc sĩ","smarts":12,"money":-120,"salaryDelta":80}},
+{"id":"masters","minAge":24,"maxAge":36,"flag":"uni","notFlag":"master","category":"edu","text":"Một giáo sư đánh giá cao năng lực của bạn và khuyên bạn nên học nâng cao.","choices":[
+ {"label":"Đăng ký Thạc sĩ trong mục Học vấn","result":"Bạn càng có động lực chinh phục tấm bằng cao hơn.","effects":{"smarts":6,"happiness":4}},
  {"label":"Tập trung đi làm kiếm tiền","result":"Bạn tích lũy thêm kinh nghiệm thực tế.","effects":{"salaryDelta":30,"money":40}}]},
 {"id":"scam_call","minAge":22,"maxAge":75,"once":false,"text":"Một số lạ gọi tới tự xưng là cơ quan chức năng yêu cầu chuyển tiền xác minh.","choices":[
  {"label":"Cúp máy và báo cảnh sát","result":"Bạn tránh được một vụ lừa đảo tinh vi.","effects":{"smarts":3,"happiness":4}},

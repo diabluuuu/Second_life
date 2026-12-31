@@ -9,39 +9,30 @@ DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "events.json"
 
 STATS = ("health", "happiness", "smarts", "looks")
 FAMILIES = [("nghèo khó", 0), ("bình dân", 10), ("khá giả", 100), ("giàu có", 1000)]
-EDU_LEVELS = [
-    "Chưa đi học",
-    "Mẫu giáo",
-    "Tiểu học",
-    "THCS",
-    "THPT",
-    "Trung cấp nghề",
-    "Đại học",
-    "Thạc sĩ",
-]
+DEGREE_RANK = {"college": 1, "uni": 2, "master": 3, "phd": 4}
+DEGREE_LABEL = {"college": "Cao đẳng", "uni": "Đại học", "master": "Thạc sĩ", "phd": "Tiến sĩ"}
+DEGREE_SHORT = {"college": "CĐ", "uni": "ĐH", "master": "ThS", "phd": "TS"}
+EDU_ORDER = ["Chưa đi học", "Mẫu giáo", "Tiểu học", "THCS", "THPT", "Cao đẳng", "Đại học", "Thạc sĩ", "Tiến sĩ"]
+EDU_PROGRAMS = {
+    "college": {"years": 2, "tuition": 10},
+    "uni": {"years": 4, "tuition": 20},
+    "master": {"years": 2, "tuition": 35},
+    "phd": {"years": 3, "tuition": 45},
+}
 CAREERS = [
-    {"id": "it", "name": "Công nghệ thông tin", "salary": 240, "req": {"smarts": 60}},
-    {"id": "medical", "name": "Y tế", "salary": 260, "req": {"smarts": 65, "health": 50}},
-    {"id": "education", "name": "Giáo dục", "salary": 150, "req": {"smarts": 50, "happiness": 45}},
-    {"id": "business", "name": "Kinh doanh", "salary": 210, "req": {"smarts": 45, "happiness": 45}},
-    {"id": "finance", "name": "Tài chính", "salary": 250, "req": {"smarts": 60}},
-    {"id": "creative", "name": "Sáng tạo / Thiết kế", "salary": 170, "req": {"happiness": 50, "looks": 45}},
-    {"id": "engineering", "name": "Kỹ thuật / Xây dựng", "salary": 200, "req": {"smarts": 55, "health": 50}},
-    {"id": "law", "name": "Luật", "salary": 230, "req": {"smarts": 65}},
-    {"id": "media", "name": "Truyền thông / Giải trí", "salary": 190, "req": {"looks": 55, "happiness": 50}},
-    {"id": "fb", "name": "F&B / Nông nghiệp", "salary": 140, "req": {"health": 45}},
+    {"id": "it", "name": "Công nghệ thông tin", "salary": 240, "req": {"smarts": 60}, "strictDegree": False, "school": "ĐH Công nghệ", "collegeSchool": "CĐ Công nghệ", "uniYears": 4},
+    {"id": "medical", "name": "Y tế", "salary": 280, "req": {"smarts": 65, "health": 50}, "strictDegree": True, "school": "ĐH Y Dược", "collegeSchool": "CĐ Y tế", "uniYears": 6},
+    {"id": "education", "name": "Giáo dục", "salary": 160, "req": {"smarts": 50, "happiness": 45}, "strictDegree": True, "school": "ĐH Sư phạm", "collegeSchool": "CĐ Sư phạm", "uniYears": 4},
+    {"id": "business", "name": "Kinh doanh", "salary": 210, "req": {"smarts": 45, "happiness": 45}, "strictDegree": False, "school": "ĐH Kinh tế", "collegeSchool": "CĐ Kinh tế", "uniYears": 4},
+    {"id": "finance", "name": "Tài chính", "salary": 250, "req": {"smarts": 60}, "strictDegree": False, "school": "ĐH Tài chính - Ngân hàng", "collegeSchool": "CĐ Tài chính", "uniYears": 4},
+    {"id": "creative", "name": "Sáng tạo / Thiết kế", "salary": 175, "req": {"happiness": 50, "looks": 45}, "strictDegree": False, "school": "ĐH Mỹ thuật & Thiết kế", "collegeSchool": "CĐ Thiết kế", "uniYears": 4},
+    {"id": "engineering", "name": "Kỹ thuật / Xây dựng", "salary": 220, "req": {"smarts": 55, "health": 50}, "strictDegree": True, "school": "ĐH Kiến trúc & Kỹ thuật", "collegeSchool": "CĐ Kỹ thuật", "uniYears": 4},
+    {"id": "law", "name": "Luật", "salary": 250, "req": {"smarts": 65}, "strictDegree": True, "school": "ĐH Luật", "collegeSchool": "CĐ Pháp lý", "uniYears": 4},
+    {"id": "media", "name": "Truyền thông / Giải trí", "salary": 190, "req": {"looks": 55, "happiness": 50}, "strictDegree": False, "school": "ĐH Báo chí & Truyền thông", "collegeSchool": "CĐ Truyền thông", "uniYears": 4},
+    {"id": "fb", "name": "F&B / Nông nghiệp", "salary": 145, "req": {"health": 45}, "strictDegree": False, "school": "ĐH Nông Lâm & Thực phẩm", "collegeSchool": "CĐ Nghề Ẩm thực", "uniYears": 4},
 ]
 CAREER_MAP = {c["id"]: c for c in CAREERS}
-
-ADULT_EVENTS = {
-    "marry", "child_birth", "buy_house", "startup", "startup_win",
-    "university", "graduate", "promotion", "retire", "lottery",
-    "stock_wave", "masters",
-}
-YOUTH_EVENTS = {
-    "first_step", "kindergarten", "school", "talent",
-    "highschool_exam", "university", "part_time_uni", "graduate",
-}
+STRICT_CAREERS = {c["id"] for c in CAREERS if c["strictDegree"]}
 
 
 def rand(a, b):
@@ -56,12 +47,130 @@ def clamp(v):
     return max(0, min(100, v))
 
 
+def js_round(val):
+    return int(math.floor(val + 0.5)) if val >= 0 else -int(math.floor(-val + 0.5))
+
+
 def meets_req(state, career):
     return all(state[k] >= mn for k, mn in career["req"].items())
 
 
-def js_round(val):
-    return int(math.floor(val + 0.5)) if val >= 0 else -int(math.floor(-val + 0.5))
+def get_best_degree_for(state, major):
+    best = None
+    for d in state["degrees"]:
+        if d["major"] != major:
+            continue
+        if best is None or DEGREE_RANK[d["type"]] > DEGREE_RANK[best]:
+            best = d["type"]
+    return best
+
+
+def has_degree(state, dtype, major):
+    return any(d["type"] == dtype and d["major"] == major for d in state["degrees"])
+
+
+def has_uni_or_above(state, major):
+    return get_best_degree_for(state, major) in ("uni", "master", "phd")
+
+
+def has_any_uni(state):
+    return any(DEGREE_RANK[d["type"]] >= DEGREE_RANK["uni"] for d in state["degrees"])
+
+
+def can_enroll(state, dtype, major):
+    if state["study"] is not None:
+        return False
+    if state["age"] < 18:
+        return False
+    if has_degree(state, dtype, major):
+        return False
+    if dtype in ("college", "uni"):
+        return True
+    if dtype == "master":
+        return has_any_uni(state)
+    if dtype == "phd":
+        return has_degree(state, "master", major)
+    return False
+
+
+def start_study(state, dtype, major):
+    career = CAREER_MAP.get(major)
+    if not career or dtype not in EDU_PROGRAMS or not can_enroll(state, dtype, major):
+        return False
+    years = career["uniYears"] if dtype == "uni" else EDU_PROGRAMS[dtype]["years"]
+    school = career["collegeSchool"] if dtype == "college" else career["school"]
+    state["study"] = {
+        "type": dtype,
+        "major": major,
+        "school": school,
+        "yearsLeft": years,
+        "totalYears": years,
+        "tuition": EDU_PROGRAMS[dtype]["tuition"],
+        "startedAt": state["age"],
+    }
+    state["school"] = school
+    if dtype == "uni":
+        state["flags"].add("uni")
+    return True
+
+
+def complete_study(state):
+    st = state["study"]
+    career = CAREER_MAP[st["major"]]
+    label = f"{DEGREE_SHORT[st['type']]} {career['name']}"
+    if not has_degree(state, st["type"], st["major"]):
+        state["degrees"].append({"type": st["type"], "major": st["major"], "label": label})
+    level_name = DEGREE_LABEL[st["type"]]
+    if EDU_ORDER.index(level_name) >= EDU_ORDER.index(state["educationLevel"]):
+        state["educationLevel"] = level_name
+        state["major"] = st["major"]
+        state["school"] = st["school"]
+    if st["type"] == "uni":
+        state["flags"].add("uni")
+    if st["type"] == "master":
+        state["flags"].add("master")
+    if st["type"] == "phd":
+        state["flags"].add("phd")
+    state["happiness"] = clamp(state["happiness"] + 10)
+    state["smarts"] = clamp(state["smarts"] + 5)
+    if state["jobId"] == st["major"] and state["salary"] > 0:
+        raise_amt = 60 if st["type"] == "phd" else 40 if st["type"] == "master" else 25
+        state["salary"] += raise_amt
+    state["study"] = None
+
+
+def calc_career_salary(state, career, is_lateral):
+    best = get_best_degree_for(state, career["id"])
+    base = js_round(career["salary"] * 0.7) if is_lateral else career["salary"]
+    if best == "phd":
+        base = js_round(base * 1.5)
+    elif best == "master":
+        base = js_round(base * 1.3)
+    elif best == "uni" and not career["strictDegree"]:
+        base = js_round(base * 1.15)
+    elif best == "college" and not career["strictDegree"]:
+        base = js_round(base * 1.1)
+    return base
+
+
+def can_enter_career(state, career):
+    if career["strictDegree"] and not has_uni_or_above(state, career["id"]):
+        return False
+    return True
+
+
+def switch_career(state, career, is_lateral):
+    if not can_enter_career(state, career):
+        return False
+    new_salary = calc_career_salary(state, career, is_lateral)
+    state["jobId"] = career["id"]
+    state["job"] = career["name"]
+    state["salary"] = new_salary
+    state["jobYears"] = 0
+    state["switchedThisYear"] = True
+    state["flags"].add("worker")
+    state["happiness"] = clamp(state["happiness"] + (-3 if is_lateral else 4))
+    return True
 
 
 def new_life(life_id):
@@ -72,7 +181,11 @@ def new_life(life_id):
         "family": family,
         "money": cash,
         "salary": 0,
-        "education": "Chưa đi học",
+        "educationLevel": "Chưa đi học",
+        "school": "",
+        "major": None,
+        "degrees": [],
+        "study": None,
         "jobId": None,
         "job": "Chưa có",
         "jobYears": 0,
@@ -102,6 +215,8 @@ def eligible(state, ev):
     ):
         return False
     if eid == "promotion" and not state["jobId"]:
+        return False
+    if ev.get("studying") and not state["study"]:
         return False
     if ev.get("job") and ev["job"] != state["jobId"]:
         return False
@@ -134,29 +249,21 @@ def choose_event(state, events):
         )
         if turning and (state["jobYears"] >= 5 or random.random() < 0.22):
             return turning
-    career_pool = (
-        [
-            e for e in events
-            if e.get("job") == state["jobId"]
-            and not e.get("isTurningPoint")
-            and "at" not in e
-            and not e.get("queued")
-            and eligible(state, e)
-        ]
-        if state["jobId"]
-        else []
-    )
-    life_pool = [
-        e for e in events
-        if not e.get("job") and "at" not in e and not e.get("queued") and eligible(state, e)
-    ]
-    if not career_pool and not life_pool:
+    career_pool = [e for e in events if e.get("job") == state["jobId"] and not e.get("isTurningPoint") and "at" not in e and not e.get("queued") and eligible(state, e)] if state["jobId"] else []
+    edu_pool = [e for e in events if e.get("studying") and "at" not in e and not e.get("queued") and eligible(state, e)] if state["study"] else []
+    life_pool = [e for e in events if not e.get("job") and not e.get("studying") and "at" not in e and not e.get("queued") and eligible(state, e)]
+    if not career_pool and not edu_pool and not life_pool:
         return None
-    if random.random() >= 0.72:
+    if random.random() >= 0.75:
         return None
-    if career_pool and life_pool:
-        return pick(career_pool if random.random() < 0.48 else life_pool)
-    return pick(career_pool if career_pool else life_pool)
+    r = random.random()
+    if edu_pool and r < 0.34:
+        return pick(edu_pool)
+    if career_pool and (not life_pool or r < 0.65):
+        return pick(career_pool)
+    if life_pool:
+        return pick(life_pool)
+    return pick(edu_pool if edu_pool else career_pool)
 
 
 def check_death(state, forced=None):
@@ -192,89 +299,45 @@ def do_activity(state, kind):
             state["health"] = clamp(state["health"] - 2)
 
 
-def switch_career(state, career, is_lateral):
-    new_salary = js_round(career["salary"] * 0.7) if is_lateral else career["salary"]
-    state["jobId"] = career["id"]
-    state["job"] = career["name"]
-    state["salary"] = new_salary
-    state["jobYears"] = 0
-    state["switchedThisYear"] = True
-    state["flags"].add("worker")
-    if is_lateral:
-        state["happiness"] = clamp(state["happiness"] - 3)
-    else:
-        state["happiness"] = clamp(state["happiness"] + 4)
-
-
 def run_simulation(num_lives=500, seed=42):
     random.seed(seed)
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     events = data["events"]
 
-    # Trackers
+    # Static integrity checks
+    ids = [e["id"] for e in events]
+    dups = [k for k, v in collections.Counter(ids).items() if v > 1]
+    idset = set(ids)
+    missing_next = [c.get("next") for e in events for c in e["choices"] if c.get("next") and c.get("next") not in idset]
+
     crashes = []
     bad_numbers = []
     out_of_bounds = []
     immortals = []
-
-    underage_adult = []
-    elderly_youth = []
-    wrong_job = []
+    stuck_study = []
+    strict_violations = []
+    studying_ev_without_study = []
     promotion_unemployed = []
     unemployed_with_salary = []
-    masters_while_retired_or_unemployed = []
-    late_startup_win = []
-    career_after_retire_note = []
-    queued_event_unseen_age_check = []
-    neg_salary = []
-    job_title_mismatch = []
     retire_flag_conflict = []
-    duplicate_turning_points = []
-    spam_events = []
-    high_repeat_events = []
-    school_while_working = []
-    child_while_unmarried_or_old = []
-    graduate_without_uni_or_weird_job = []
-    debt_extreme = []
+    dup_tp = []
+    repeat_violations = []
 
     event_counts = collections.Counter()
     tp_counts = collections.Counter()
     death_ages = []
     death_causes = collections.Counter()
     end_money = []
-    end_salaries = []
-    death_le_25 = 0
-    death_le_20 = 0
-    alive_gt_100 = 0
-    alive_gt_120 = 0
-
-    career_qualified_ever = collections.Counter()
-    career_entered_qualified = collections.Counter()
-    career_entered_lateral = collections.Counter()
+    career_entered = collections.Counter()
+    career_degree_count = collections.Counter()
     career_normal_ev = collections.Counter()
     career_tp_ev = collections.Counter()
-    switch_after_60_possible = 0
+    degree_totals = collections.Counter()
 
     for life_id in range(1, num_lives + 1):
         s = new_life(life_id)
         seen_history = collections.defaultdict(list)
-        tp_fired_per_career = collections.Counter()
-        qual_this_life = set()
-        entered_this_life_note = False
-        startup_age = None
-        retired = False
-
-        def validate_state(context):
-            for k in ("age", "money", "salary", *STATS):
-                v = s[k]
-                if v is None or (isinstance(v, float) and (math.isnan(v) or math.isinf(v))):
-                    bad_numbers.append(f"Kiếp #{life_id} tuổi {s['age']} ({context}): {k}={v}")
-            for k in STATS:
-                if not (0 <= s[k] <= 100):
-                    out_of_bounds.append(f"Kiếp #{life_id} tuổi {s['age']} ({context}): {k}={s[k]}")
-            if s["salary"] < 0:
-                neg_salary.append(f"Kiếp #{life_id} tuổi {s['age']} ({context}): salary={s['salary']}")
-
+        tp_fired = collections.Counter()
         try:
             while s["age"] < 150:
                 s["age"] += 1
@@ -287,26 +350,42 @@ def run_simulation(num_lives=500, seed=42):
                     s[k] = clamp(s[k] + rand(-2, 2))
                 s["health"] = clamp(s["health"] + rand(-2, 2) - (1 if s["age"] > 45 else 0) - (2 if s["age"] > 70 else 0))
 
-                if s["age"] == 6 and EDU_LEVELS.index(s["education"]) < 2:
-                    s["education"] = "Tiểu học"
-                if s["age"] == 11 and EDU_LEVELS.index(s["education"]) < 3:
-                    s["education"] = "THCS"
-                if s["age"] == 15 and EDU_LEVELS.index(s["education"]) < 4:
-                    s["education"] = "THPT"
+                if s["age"] == 6 and s["educationLevel"] in ("Chưa đi học", "Mẫu giáo"):
+                    s["educationLevel"] = "Tiểu học"
+                    s["school"] = "Trường Tiểu học"
+                if s["age"] == 12 and s["educationLevel"] == "Tiểu học":
+                    s["educationLevel"] = "THCS"
+                    s["school"] = "Trường THCS"
+                if s["age"] == 16 and s["educationLevel"] == "THCS" and "dropout" not in s["flags"]:
+                    s["educationLevel"] = "THPT"
+                    s["school"] = "Trường THPT"
+
+                if s["study"]:
+                    s["money"] -= s["study"]["tuition"]
+                    s["smarts"] = clamp(s["smarts"] + 2)
+                    s["study"]["yearsLeft"] -= 1
+                    if s["age"] - s["study"]["startedAt"] > 8:
+                        stuck_study.append(f"Kiếp #{life_id}: kẹt học {s['study']}")
+                    if s["study"]["yearsLeft"] <= 0:
+                        grad_major = s["study"]["major"]
+                        complete_study(s)
+                        if s["age"] < 60 and s["jobId"] != grad_major and CAREER_MAP[grad_major]["strictDegree"]:
+                            if switch_career(s, CAREER_MAP[grad_major], not meets_req(s, CAREER_MAP[grad_major])):
+                                career_entered[grad_major] += 1
 
                 if s["age"] >= 18:
                     s["money"] += s["salary"] - (js_round(s["salary"] * 0.6) if s["salary"] else 5)
 
-                if s["age"] >= 18:
-                    for c in CAREERS:
-                        if meets_req(s, c):
-                            qual_this_life.add(c["id"])
+                if s["jobId"] in STRICT_CAREERS and not has_uni_or_above(s, s["jobId"]):
+                    strict_violations.append(f"Kiếp #{life_id} tuổi {s['age']}: làm {s['jobId']} không có bằng ĐH")
 
-                if s["age"] >= 60 and s["age"] < 60 and retired and not entered_this_life_note:
-                    switch_after_60_possible += 1
-                    entered_this_life_note = True
-
-                validate_state("nextYear")
+                for k in ("age", "money", "salary", *STATS):
+                    v = s[k]
+                    if v is None or (isinstance(v, float) and (math.isnan(v) or math.isinf(v))):
+                        bad_numbers.append(f"Kiếp #{life_id} tuổi {s['age']}: {k}={v}")
+                for k in STATS:
+                    if not (0 <= s[k] <= 100):
+                        out_of_bounds.append(f"Kiếp #{life_id} tuổi {s['age']}: {k}={s[k]}")
 
                 ev = choose_event(s, events)
                 if check_death(s):
@@ -315,56 +394,24 @@ def run_simulation(num_lives=500, seed=42):
                 if ev is not None:
                     eid = ev["id"]
                     event_counts[eid] += 1
-                    if eid in seen_history[eid] or seen_history[eid]:
+                    if seen_history[eid]:
                         gap = s["age"] - seen_history[eid][-1]
-                        if gap < 6:
-                            spam_events.append(f"Kiếp #{life_id}: '{eid}' lặp lại sau {gap} năm (tuổi {seen_history[eid][-1]} -> {s['age']})")
+                        if gap < 9:
+                            repeat_violations.append(f"Kiếp #{life_id}: '{eid}' lặp sau {gap} năm")
                     seen_history[eid].append(s["age"])
-
+                    if ev.get("studying") and not s["study"]:
+                        studying_ev_without_study.append(f"Kiếp #{life_id} tuổi {s['age']}: '{eid}' khi study=None")
+                    if eid == "promotion" and not s["jobId"]:
+                        promotion_unemployed.append(f"Kiếp #{life_id} tuổi {s['age']}: 'promotion' khi jobId=None")
                     if ev.get("isTurningPoint"):
                         tp_counts[ev["job"]] += 1
                         career_tp_ev[ev["job"]] += 1
-                        tp_fired_per_career[ev["job"]] += 1
-                        if tp_fired_per_career[ev["job"]] > 1:
-                            duplicate_turning_points.append(f"Kiếp #{life_id} tuổi {s['age']}: TP '{eid}' của ngành '{ev['job']}' kích hoạt lần {tp_fired_per_career[ev['job']]}")
+                        tp_fired[ev["job"]] += 1
+                        if tp_fired[ev["job"]] > 1:
+                            dup_tp.append(f"Kiếp #{life_id}: TP '{eid}' lặp {tp_fired[ev['job']]}")
                     elif ev.get("job"):
                         career_normal_ev[ev["job"]] += 1
 
-                    # Anomaly checks on event firing
-                    if s["age"] < 15 and (ev.get("job") or eid in ADULT_EVENTS):
-                        underage_adult.append(f"Kiếp #{life_id} tuổi {s['age']}: dính '{eid}' ({ev['text'][:55]}...)")
-                    if s["age"] >= 75 and eid in YOUTH_EVENTS:
-                        elderly_youth.append(f"Kiếp #{life_id} tuổi {s['age']}: dính '{eid}' ({ev['text'][:55]}...)")
-                    if ev.get("job") and ev["job"] != s["jobId"]:
-                        wrong_job.append(f"Kiếp #{life_id} tuổi {s['age']}: '{eid}' yêu cầu job='{ev['job']}' nhưng jobId='{s['jobId']}'")
-                    if eid == "promotion" and s["jobId"] is None:
-                        promotion_unemployed.append(
-                            f"Kiếp #{life_id} tuổi {s['age']}: 'promotion' kích hoạt khi jobId=None, job='{s['job']}', salary={s['salary']}"
-                        )
-                    if eid == "masters" and (s["jobId"] is None or retired):
-                        masters_while_retired_or_unemployed.append(
-                            f"Kiếp #{life_id} tuổi {s['age']}: 'masters' khi jobId={s['jobId']}, job='{s['job']}', salary={s['salary']}"
-                        )
-                    if eid == "startup_win" and startup_age is not None and s["age"] - startup_age > 3:
-                        late_startup_win.append(
-                            f"Kiếp #{life_id}: góp vốn startup tuổi {startup_age}, tận tuổi {s['age']} mới nhận tin mua lại (trễ {s['age'] - startup_age} năm)"
-                        )
-                    if eid == "startup_win" and retired:
-                        career_after_retire_note.append(
-                            f"Kiếp #{life_id} tuổi {s['age']}: 'startup_win' nổ sau khi đã nghỉ hưu"
-                        )
-                    if eid == "marry" and s["jobId"] is None and s["age"] == 28:
-                        pass
-                    if eid == "part_time_uni" and s["jobId"] is not None:
-                        school_while_working.append(
-                            f"Kiếp #{life_id} tuổi {s['age']}: 'part_time_uni' khi đang đi làm jobId='{s['jobId']}' ({s['job']})"
-                        )
-                    if eid == "graduate" and s["jobId"] is not None:
-                        graduate_without_uni_or_weird_job.append(
-                            f"Kiếp #{life_id} tuổi {s['age']}: 'graduate' (cầm bằng đi xin việc) khi đã đang làm '{s['job']}' (jobId='{s['jobId']}', salary={s['salary']})"
-                        )
-
-                    # Apply state updates just like showNext(event)
                     s["used"].add(eid)
                     s["lastSeen"][eid] = s["age"]
                     s["eventCount"][eid] = s["eventCount"].get(eid, 0) + 1
@@ -372,9 +419,6 @@ def run_simulation(num_lives=500, seed=42):
                         s["turningPointsUsed"].add(ev["job"])
 
                     choice = pick(ev["choices"])
-                    if eid == "startup" and choice["label"] == "Góp vốn":
-                        startup_age = s["age"]
-
                     odds = choice.get("odds", 0.5)
                     out = choice["fail"] if choice.get("fail") and random.random() > odds else choice
                     fx = out.get("effects") or {}
@@ -388,200 +432,124 @@ def run_simulation(num_lives=500, seed=42):
                         elif k == "salaryDelta":
                             if s["salary"] > 0:
                                 s["salary"] = max(0, s["salary"] + v)
-                        elif k == "education":
-                            s["education"] = v
+                        elif k in ("education", "educationLevel"):
+                            s["educationLevel"] = v
+                        elif k == "school":
+                            s["school"] = v
                         elif k == "job":
                             s["job"] = v
+                        elif k == "enroll" and v:
+                            start_study(s, v["type"], v["major"])
+                        elif k == "openEdu" and v:
+                            target_c = pick(CAREERS)
+                            start_study(s, "uni", target_c["id"])
                         elif k == "jobId":
-                            s["jobId"] = v
-                            s["jobYears"] = 0
                             if v:
-                                s["flags"].add("worker")
-                                if "job" not in fx:
-                                    c = CAREER_MAP.get(v)
-                                    if c:
+                                c = CAREER_MAP.get(v)
+                                if c and can_enter_career(s, c):
+                                    s["jobId"] = v
+                                    s["jobYears"] = 0
+                                    s["flags"].add("worker")
+                                    if "job" not in fx:
                                         s["job"] = c["name"]
                             else:
+                                s["jobId"] = None
+                                s["jobYears"] = 0
                                 s["flags"].discard("worker")
                     if out.get("setFlag"):
                         s["flags"].add(out["setFlag"])
                     if out.get("next"):
                         s["queue"].append(out["next"])
-
-                    if eid == "retire":
-                        retired = True
-                        if "worker" in s["flags"]:
-                            retire_flag_conflict.append(f"Kiếp #{life_id} tuổi {s['age']}: đã nghỉ hưu ('{s['job']}') nhưng cờ 'worker' vẫn còn")
-
+                    if eid == "retire" and "worker" in s["flags"]:
+                        retire_flag_conflict.append(f"Kiếp #{life_id}: nghỉ hưu còn cờ worker")
                     if s["jobId"] is None and s["salary"] > 0 and s["job"] not in ("Đã nghỉ hưu", "Cố vấn"):
-                        unemployed_with_salary.append(
-                            f"Kiếp #{life_id} tuổi {s['age']}: jobId=None, job='{s['job']}' nhưng salary={s['salary']} (sau event '{eid}')"
-                        )
-
-                    if s["jobId"] is not None and s["salary"] <= 0:
-                        job_title_mismatch.append(
-                            f"Kiếp #{life_id} tuổi {s['age']}: jobId='{s['jobId']}' ({s['job']}) nhưng salary={s['salary']} (sau event '{eid}')"
-                        )
-
-                    validate_state(f"choose:{eid}")
+                        unemployed_with_salary.append(f"Kiếp #{life_id} tuổi {s['age']}: jobId=None salary={s['salary']} sau '{eid}'")
                     if check_death(s, out.get("death")):
                         break
-
                 else:
-                    # Free turn: simulate yearly activity & career switching
                     if s["age"] >= 6 and not s["actedThisYear"] and random.random() < 0.5:
                         acts = ["study", "exercise"]
                         if 18 <= s["age"] < 65:
                             acts.append("work")
                         do_activity(s, pick(acts))
 
-                    is_uni_student = (s["jobId"] is None and s["job"] == "Sinh viên" and 18 <= s["age"] <= 21)
-                    if 18 <= s["age"] <= 55 and not s["switchedThisYear"]:
-                        if s["jobId"] is None and not is_uni_student:
-                            qualified = [c for c in CAREERS if meets_req(s, c)]
-                            if qualified and random.random() < 0.7:
-                                target = pick(qualified)
-                                switch_career(s, target, False)
-                                career_entered_qualified[target["id"]] += 1
-                            else:
-                                target = pick(CAREERS)
-                                ok = meets_req(s, target)
-                                switch_career(s, target, not ok)
-                                if ok:
-                                    career_entered_qualified[target["id"]] += 1
-                                else:
-                                    career_entered_lateral[target["id"]] += 1
-                        elif s["jobId"] is not None and random.random() < 0.15:
-                            others = [c for c in CAREERS if c["id"] != s["jobId"]]
-                            qualified = [c for c in others if meets_req(s, c)]
-                            if qualified and random.random() < 0.7:
-                                target = pick(qualified)
-                                switch_career(s, target, False)
-                                career_entered_qualified[target["id"]] += 1
-                            else:
-                                target = pick(others)
-                                ok = meets_req(s, target)
-                                switch_career(s, target, not ok)
-                                if ok:
-                                    career_entered_qualified[target["id"]] += 1
-                                else:
-                                    career_entered_lateral[target["id"]] += 1
+                    # Simulate players enrolling in university/VB2/master/PhD across all 10 majors
+                    if 18 <= s["age"] <= 45 and s["study"] is None:
+                        if s["age"] <= 25 and not has_any_uni(s) and random.random() < 0.55:
+                            target_c = pick(CAREERS)
+                            start_study(s, "uni", target_c["id"])
+                        elif has_any_uni(s) and s["age"] <= 35 and random.random() < 0.12:
+                            uni_majors = [d["major"] for d in s["degrees"] if d["type"] == "uni"]
+                            if uni_majors:
+                                m = pick(uni_majors)
+                                if not has_degree(s, "master", m):
+                                    start_study(s, "master", m)
+                                elif not has_degree(s, "phd", m) and random.random() < 0.45:
+                                    start_study(s, "phd", m)
+                        elif s["age"] <= 40 and random.random() < 0.08:
+                            missing_strict = [c for c in CAREERS if c["strictDegree"] and not has_uni_or_above(s, c["id"])]
+                            if missing_strict:
+                                start_study(s, "uni", pick(missing_strict)["id"])
 
-                    validate_state("freeTurn")
+                    # Simulate job switching across allowed careers
+                    if 18 <= s["age"] < 60 and not s["switchedThisYear"]:
+                        allowed = [c for c in CAREERS if can_enter_career(s, c)]
+                        if s["jobId"] is None and allowed and (s["study"] is None or random.random() < 0.4):
+                            target = pick(allowed)
+                            if switch_career(s, target, not meets_req(s, target)):
+                                career_entered[target["id"]] += 1
+                        elif s["jobId"] is not None and random.random() < 0.16:
+                            others = [c for c in allowed if c["id"] != s["jobId"]]
+                            if others:
+                                target = pick(others)
+                                if switch_career(s, target, not meets_req(s, target)):
+                                    career_entered[target["id"]] += 1
 
             for eid, ages in seen_history.items():
                 if len(ages) > 4:
-                    high_repeat_events.append(f"Kiếp #{life_id}: '{eid}' xuất hiện {len(ages)} lần tại tuổi {ages}")
+                    repeat_violations.append(f"Kiếp #{life_id}: '{eid}' lặp {len(ages)} lần")
+            if not s["cause"] or s["age"] > 120:
+                immortals.append(f"Kiếp #{life_id}: age={s['age']} cause={s['cause']}")
 
-            if not s["cause"] and s["age"] >= 150:
-                immortals.append(f"Kiếp #{life_id}: sống tới {s['age']} tuổi không chết (health={s['health']})")
-            elif s["age"] > 120:
-                immortals.append(f"Kiếp #{life_id}: sống quá 120 tuổi ({s['age']} tuổi, cause='{s['cause']}')")
-
-            if s["money"] < -2000:
-                debt_extreme.append(f"Kiếp #{life_id}: nợ cực sâu {s['money']} tr ở tuổi {s['age']}")
+            for d in s["degrees"]:
+                degree_totals[d["type"]] += 1
+                if d["type"] in ("uni", "master", "phd"):
+                    career_degree_count[d["major"]] += 1
 
             death_ages.append(s["age"])
-            death_causes[s["cause"] or "Chưa chết (>150)"] += 1
+            death_causes[s["cause"]] += 1
             end_money.append(s["money"])
-            end_salaries.append(s["salary"])
-            if s["age"] <= 20:
-                death_le_20 += 1
-            if s["age"] <= 25:
-                death_le_25 += 1
-            if s["age"] > 100:
-                alive_gt_100 += 1
-            if s["age"] > 120:
-                alive_gt_120 += 1
-
-            for cid in qual_this_life:
-                career_qualified_ever[cid] += 1
-
         except Exception as exc:
-            crashes.append(f"Kiếp #{life_id} tuổi {s['age']}: {type(exc).__name__}: {exc}")
+            crashes.append(f"Kiếp #{life_id}: {type(exc).__name__}: {exc}")
 
-    # Zero-trigger checks
-    never_triggered = [e["id"] for e in events if event_counts[e["id"]] == 0]
-    tp_never_triggered = [
-        f"{e['id']} (ngành {e['job']})"
-        for e in events
-        if e.get("isTurningPoint") and tp_counts[e["job"]] == 0
-    ]
+    never_ev = [e["id"] for e in events if event_counts[e["id"]] == 0]
+    never_tp = [e["id"] for e in events if e.get("isTurningPoint") and tp_counts[e["job"]] == 0]
 
-    print(f"=== KẾT QUẢ GIẢ LẬP {num_lives} CUỘC ĐỜI (seed={seed}) ===")
-    print(f"Tổng sự kiện trong data/events.json: {len(events)}")
-    print()
-
-    print("--- 1. LỖI KỸ THUẬT / SẬP GAME ---")
-    print(f"Crash: {len(crashes)}")
-    print(f"NaN/None/Inf: {len(bad_numbers)}")
-    print(f"Chỉ số ngoài [0, 100]: {len(out_of_bounds)}")
-    print(f"Lương âm: {len(neg_salary)}")
-    print(f"Sống > 120 tuổi / bất tử: {len(immortals)}")
-    for lst in (crashes, bad_numbers, out_of_bounds, neg_salary, immortals):
-        for sample in lst[:3]:
-            print("  !", sample)
-    print()
-
-    print("--- 2. SAI MỐC TUỔI & VÔ LÝ LOGIC ---")
-    def show_group(label, lst, limit=3):
-        print(f"{label}: {len(lst)}")
-        for sample in lst[:limit]:
-            print("  -", sample)
-
-    show_group("Trẻ em (<15 tuổi) dính sự kiện người lớn", underage_adult)
-    show_group("Cụ già (>=75 tuổi) dính sự kiện đi học/ra trường", elderly_youth)
-    show_group("Sự kiện nghề sai jobId", wrong_job)
-    show_group("'promotion' kích hoạt khi đang thất nghiệp/sinh viên (jobId=None)", promotion_unemployed)
-    show_group("'masters' kích hoạt khi không đi làm hoặc đã nghỉ hưu", masters_while_retired_or_unemployed)
-    show_group("'graduate' (mới ra trường xin việc) khi đã đang đi làm", graduate_without_uni_or_weird_job)
-    show_group("'part_time_uni' (tìm việc làm thêm SV) khi đã có job chính", school_while_working)
-    show_group("'startup_win' nổ trễ >3 năm sau khi góp vốn", late_startup_win)
-    show_group("'startup_win' nổ sau khi đã nghỉ hưu", career_after_retire_note)
-    show_group("jobId=None nhưng vẫn còn lương (ngoài nghỉ hưu/cố vấn)", unemployed_with_salary)
-    show_group("jobId!=None nhưng salary<=0", job_title_mismatch)
-    print(f"Số kiếp nghỉ hưu ở tuổi 60 vẫn còn cờ 'worker': {len(retire_flag_conflict)}")
-    print(f"Số kiếp sau nghỉ hưu (60+) UI vẫn hiện nút 'Chuyển nghề' (không chặn): {switch_after_60_possible}/{num_lives}")
-    print()
-
-    print("--- 3. SPAM HOẶC CHẾT YỂU SỰ KIỆN ---")
-    show_group("Lặp lại < 6 năm", spam_events)
-    show_group("Lặp lại > 4 lần/kiếp", high_repeat_events)
-    show_group("Turning Point nổ > 1 lần cho cùng ngành/kiếp", duplicate_turning_points)
-    print(f"Sự kiện 0 lần xuất hiện: {never_triggered}")
-    print(f"Turning Point 0 lần xuất hiện: {tp_never_triggered}")
-    top_ev = event_counts.most_common(8)
-    print("Top 8 sự kiện xuất hiện nhiều nhất:", top_ev)
-    least_ev = sorted(event_counts.items(), key=lambda x: x[1])[:8]
-    print("8 sự kiện xuất hiện ít nhất (>0):", least_ev)
-    print()
-
-    print("--- 4. CÂN BẰNG CỰC ĐOAN ---")
-    print(
-        f"Tuổi thọ: min={min(death_ages)}, median={statistics.median(death_ages):.1f}, "
-        f"mean={statistics.mean(death_ages):.1f}, max={max(death_ages)}"
-    )
-    print(
-        f"Chết <= 20 tuổi: {death_le_20} ({death_le_20/num_lives*100:.1f}%) | "
-        f"Chết <= 25 tuổi: {death_le_25} ({death_le_25/num_lives*100:.1f}%) | "
-        f"Sống > 100 tuổi: {alive_gt_100} | Sống > 120 tuổi: {alive_gt_120}"
-    )
-    print("Nguyên nhân mất:", dict(death_causes))
-    debt_cnt = sum(1 for m in end_money if m < 0)
-    print(
-        f"Tài sản cuối (triệu ₫): min={min(end_money)}, median={statistics.median(end_money):.0f}, "
-        f"max={max(end_money)} | Kết thúc nợ (<0): {debt_cnt} ({debt_cnt/num_lives*100:.1f}%)"
-    )
-    print(f"Nợ cực sâu (< -2000 tr): {len(debt_extreme)}")
-    print()
-    print("Thống kê 10 ngành nghề (trên 500 kiếp):")
+    print(f"=== GIẢ LẬP {num_lives} CUỘC ĐỜI (seed={seed}) ===")
+    print(f"Tổng sự kiện: {len(events)} | ID trùng: {dups} | Missing next: {missing_next}")
+    print(f"Crash: {len(crashes)} | NaN/None: {len(bad_numbers)} | Stat ngoài [0,100]: {len(out_of_bounds)} | Bất tử >120: {len(immortals)}")
+    print(f"Kẹt học mãi: {len(stuck_study)} | Làm ngành bắt buộc không bằng: {len(strict_violations)}")
+    print(f"Sự kiện studying khi không học: {len(studying_ev_without_study)}")
+    print(f"Promotion khi thất nghiệp: {len(promotion_unemployed)} | jobId=None còn lương: {len(unemployed_with_salary)} | Nghỉ hưu còn worker: {len(retire_flag_conflict)}")
+    print(f"Lặp vi phạm (gap<9 hoặc >4 lần): {len(repeat_violations)} | TP lặp: {len(dup_tp)}")
+    print(f"Sự kiện 0 lần: {never_ev}")
+    print(f"TP 0 lần: {never_tp}")
+    print(f"Tuổi thọ: min={min(death_ages)}, median={statistics.median(death_ages):.1f}, mean={statistics.mean(death_ages):.1f}, max={max(death_ages)}")
+    print(f"Nguyên nhân mất: {dict(death_causes)}")
+    print(f"Tài sản cuối: min={min(end_money)}, median={statistics.median(end_money):.0f}, max={max(end_money)}")
+    print(f"Tổng bằng cấp đã tốt nghiệp: {dict(degree_totals)}")
+    print("Thống kê 10 ngành nghề:")
     for c in CAREERS:
         cid = c["id"]
+        tag = "BẮT BUỘC" if c["strictDegree"] else "LINH HOẠT"
         print(
-            f"  {cid:12s} | Đủ ĐK tự nhiên: {career_qualified_ever[cid]:3d}/500 ({career_qualified_ever[cid]/num_lives*100:5.1f}%)"
-            f" | Vào thẳng: {career_entered_qualified[cid]:3d} | Đổi ngang: {career_entered_lateral[cid]:3d}"
-            f" | EV thường: {career_normal_ev[cid]:3d} | TP: {career_tp_ev[cid]:3d}"
+            f"  {cid:12s} [{tag}] | Vào ngành: {career_entered[cid]:3d} | EV thường: {career_normal_ev[cid]:3d} | TP: {career_tp_ev[cid]:3d}"
         )
+
+    assert not dups and not missing_next and not crashes and not bad_numbers and not out_of_bounds and not immortals
+    assert not stuck_study and not strict_violations and not studying_ev_without_study
+    assert not promotion_unemployed and not unemployed_with_salary and not retire_flag_conflict
+    assert not repeat_violations and not dup_tp and not never_ev and not never_tp
 
 
 if __name__ == "__main__":
