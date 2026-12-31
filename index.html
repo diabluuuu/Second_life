@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="card">
+  <section id="start">
+    <h1>Second Life</h1>
+    <p>Một cuộc đời mới, từ tiếng khóc đầu tiên.</p>
+    <div class="row"><input id="nameInput" maxlength="24" placeholder="Tên của bạn" aria-label="Tên nhân vật"><button id="randomBtn" type="button">Ngẫu nhiên</button></div>
+    <button id="startBtn" class="primary" disabled>Bắt đầu cuộc đời mới</button>
+    <p id="error"></p>
+  </section>
+  <section id="game" hidden>
+    <header>
+      <figure id="avatar"><div class="frame"><img id="avatarImg" alt=""><span id="avatarEmoji"></span></div><figcaption id="stage"></figcaption></figure>
+      <div class="info"><h2 id="name"></h2><p id="age"></p><p id="origin"></p><p id="career"></p><p id="money"></p></div>
+    </header>
+    <div id="stats"></div>
+    <ol id="log"></ol>
+    <div id="actions"></div>
+  </section>
+  <section id="over" hidden>
+    <h2>Một kiếp người đã khép lại</h2>
+    <dl id="summary"></dl>
+    <button id="againBtn" class="primary">Chơi lại kiếp khác</button>
+  </section>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{"events":[
+{"id":"first_step","at":1,"text":"Bạn đang tập đi.","choices":[
+ {"label":"Tự đứng dậy bước tiếp","result":"Bạn ngã vài lần rồi đi được.","effects":{"health":3,"happiness":5}},
+ {"label":"Khóc đòi bế","result":"Bạn được cưng nựng cả ngày.","effects":{"happiness":8,"health":-2}}]},
+{"id":"kindergarten","at":3,"text":"Bạn bắt đầu đi nhà trẻ.","choices":[
+ {"label":"Hòa đồng với các bạn","result":"Bạn thích nghi rất nhanh.","effects":{"education":"Mẫu giáo","happiness":8}},
+ {"label":"Khóc nhè đòi về","result":"Phải mất vài tuần bạn mới quen.","effects":{"education":"Mẫu giáo","happiness":-3}}]},
+{"id":"school","at":6,"text":"Ngày đầu tiên đi học lớp 1.","choices":[
+ {"label":"Chăm chú nghe giảng","result":"Cô giáo khen bạn.","effects":{"education":"Tiểu học","smarts":8}},
+ {"label":"Kết bạn và nghịch ngợm","result":"Bạn có cả một hội bạn thân.","effects":{"education":"Tiểu học","happiness":10,"smarts":-2}}]},
+{"id":"talent","minAge":7,"maxAge":12,"text":"Trường mở câu lạc bộ năng khiếu.","choices":[
+ {"label":"Tham gia đội tuyển toán","result":"Tư duy logic của bạn tiến bộ rõ rệt.","effects":{"smarts":7,"happiness":2}},
+ {"label":"Tham gia lớp vẽ & âm nhạc","result":"Bạn khám phá ra khiếu nghệ thuật của mình.","effects":{"happiness":8,"looks":3}}]},
+{"id":"wallet","minAge":8,"maxAge":16,"text":"Bạn nhặt được một chiếc ví.","choices":[
+ {"label":"Trả lại người mất","result":"Bạn được tuyên dương.","effects":{"happiness":10}},
+ {"label":"Giữ lại","result":"Có tiền nhưng bạn áy náy.","effects":{"money":2,"happiness":-6}}]},
+{"id":"highschool_exam","at":15,"text":"Kỳ thi chuyển cấp vào THPT đang đến gần.","choices":[
+ {"label":"Ôn thi ngày đêm","result":"Bạn đỗ trường chuyên với điểm cao.","effects":{"education":"THPT","smarts":10,"health":-3}},
+ {"label":"Học vừa sức","result":"Bạn vào được ngôi trường gần nhà.","effects":{"education":"THPT","happiness":5,"smarts":3}}]},
+{"id":"smoke","at":16,"text":"Bạn bè rủ bạn thử hút thuốc.","choices":[
+ {"label":"Từ chối","result":"Bạn đi đá bóng thay vào đó.","effects":{"health":6}},
+ {"label":"Thử một điếu","result":"Bạn bắt đầu hút thuốc.","effects":{"health":-8,"happiness":3},"setFlag":"smoker"}]},
+{"id":"love_teen","minAge":16,"maxAge":19,"text":"Bạn có tình cảm đầu đời với một người bạn cùng lớp.","choices":[
+ {"label":"Mạnh dạn tỏ tình","odds":0.6,"result":"Hai bạn có một mối tình học trò trong sáng.","effects":{"happiness":12,"looks":2},"fail":{"result":"Bạn bị từ chối nhẹ nhàng.","effects":{"happiness":-8}}},
+ {"label":"Giữ kín trong lòng","result":"Bạn tập trung vào việc học.","effects":{"smarts":4}}]},
+{"id":"university","at":18,"text":"Tốt nghiệp cấp 3. Bạn chọn con đường nào?","choices":[
+ {"label":"Học đại học","result":"Bạn bước vào giảng đường đại học.","effects":{"education":"Đại học","job":"Sinh viên","smarts":12,"money":-80},"setFlag":"uni"},
+ {"label":"Học nghề ngắn hạn","result":"Bạn học nghề và sớm có tay nghề vững.","effects":{"education":"Trung cấp nghề","job":"Kỹ thuật viên","salary":110,"money":-20},"setFlag":"worker"},
+ {"label":"Đi làm ngay","result":"Bạn nhận công việc lao động đầu tiên.","effects":{"job":"Nhân viên bán thời gian","salary":90,"smarts":-2},"setFlag":"worker"}]},
+{"id":"part_time_uni","minAge":19,"maxAge":21,"flag":"uni","text":"Bạn muốn tìm việc làm thêm khi còn là sinh viên.","choices":[
+ {"label":"Làm gia sư","result":"Vừa có thu nhập vừa củng cố kiến thức.","effects":{"money":25,"smarts":4,"happiness":2}},
+ {"label":"Tập trung học toàn thời gian","result":"Bạn đạt học bổng khuyến khích học tập.","effects":{"money":15,"smarts":7}}]},
+{"id":"graduate","at":22,"flag":"uni","text":"Bạn cầm tấm bằng đại học và đi xin việc.","choices":[
+ {"label":"Ứng tuyển công ty công nghệ lớn","result":"Lương cao, áp lực cũng cao.","effects":{"job":"Kỹ sư phần mềm","salary":260,"happiness":-4},"setFlag":"worker"},
+ {"label":"Làm nhân viên văn phòng","result":"Công việc ổn định, cân bằng cuộc sống.","effects":{"job":"Nhân viên văn phòng","salary":160,"happiness":8},"setFlag":"worker"},
+ {"label":"Theo đuổi nghệ thuật tự do","result":"Thu nhập bấp bênh nhưng bạn được là chính mình.","effects":{"job":"Nghệ sĩ tự do","salary":120,"happiness":14,"looks":4},"setFlag":"worker"}]},
+{"id":"masters","minAge":24,"maxAge":30,"flag":"uni","text":"Bạn có cơ hội học tiếp lên Thạc sĩ.","choices":[
+ {"label":"Đăng ký học Thạc sĩ","result":"Trình độ chuyên môn của bạn nâng lên tầm cao mới.","effects":{"education":"Thạc sĩ","smarts":12,"money":-120,"salaryDelta":80}},
+ {"label":"Tập trung đi làm kiếm tiền","result":"Bạn tích lũy thêm kinh nghiệm thực tế.","effects":{"salaryDelta":30,"money":40}}]},
+{"id":"promotion","minAge":26,"maxAge":45,"flag":"worker","text":"Sếp cân nhắc bạn cho vị trí quản lý nhóm.","choices":[
+ {"label":"Nhận trọng trách","odds":0.7,"result":"Bạn trở thành Trưởng phòng với mức lương mới.","effects":{"job":"Trưởng phòng","salaryDelta":120,"happiness":6,"health":-4},"fail":{"result":"Bạn chưa đủ thuyết phục trong buổi đánh giá.","effects":{"happiness":-6}}},
+ {"label":"Từ chối để giữ sự thoải mái","result":"Bạn vẫn làm tốt công việc hiện tại.","effects":{"happiness":6}}]},
+{"id":"marry","at":28,"text":"Người bạn yêu muốn tiến tới hôn nhân.","choices":[
+ {"label":"Kết hôn","result":"Một đám cưới ấm cúng.","effects":{"happiness":15,"money":-100},"setFlag":"married"},
+ {"label":"Sống độc thân","result":"Bạn tận hưởng tự do.","effects":{"happiness":4,"money":30}}]},
+{"id":"child_birth","minAge":29,"maxAge":38,"flag":"married","text":"Vợ chồng bạn đón tin vui sắp có thành viên mới.","choices":[
+ {"label":"Chào đón con đầu lòng","result":"Gia đình nhỏ tràn ngập tiếng cười dù khá bận rộn.","effects":{"happiness":16,"money":-80,"health":-3},"setFlag":"parent"},
+ {"label":"Hoãn lại để ổn định kinh tế","result":"Hai bạn tập trung tiết kiệm thêm.","effects":{"money":50,"happiness":-4}}]},
+{"id":"buy_house","minAge":28,"maxAge":45,"text":"Bạn cân nhắc mua một căn nhà riêng.","choices":[
+ {"label":"Mua nhà trả góp","result":"Bạn có tổ ấm riêng vững chắc.","effects":{"money":-400,"happiness":18}},
+ {"label":"Tiếp tục thuê nhà","result":"Bạn giữ được dòng tiền linh hoạt để đầu tư.","effects":{"money":40}}]},
+{"id":"startup","minAge":25,"maxAge":50,"text":"Một người bạn rủ bạn góp 200 triệu khởi nghiệp.","choices":[
+ {"label":"Góp vốn","odds":0.4,"result":"Dự án khởi động đầy hứa hẹn.","effects":{"money":-200},"next":"startup_win","fail":{"result":"Dự án phá sản.","effects":{"money":-200,"happiness":-15}}},
+ {"label":"Từ chối","result":"Bạn giữ tiền an toàn.","effects":{}}]},
+{"id":"startup_win","queued":true,"text":"Công ty bạn góp vốn được mua lại!","choices":[
+ {"label":"Nhận tiền","result":"Bạn thu về 2 tỷ đồng.","effects":{"job":"Nhà đầu tư","money":2000,"happiness":15}}]},
+{"id":"lottery","minAge":20,"maxAge":70,"text":"Bạn đi ngang qua một quầy vé số.","choices":[
+ {"label":"Mua thử một tờ","odds":0.1,"result":"Không thể tin được! Bạn trúng giải lớn!","effects":{"money":500,"happiness":25},"fail":{"result":"Chúc bạn may mắn lần sau.","effects":{"money":-1}}},
+ {"label":"Bỏ qua","result":"Bạn không tin vào vận may kiểu này.","effects":{}}]},
+{"id":"midlife_crisis","minAge":40,"maxAge":52,"text":"Bạn bắt đầu cảm thấy áp lực ở tuổi trung niên.","choices":[
+ {"label":"Đi du lịch dài ngày để tìm lại cân bằng","result":"Chuyến đi giúp bạn yêu đời trở lại.","effects":{"money":-50,"happiness":14,"health":5}},
+ {"label":"Lao vào làm việc quên ngày đêm","result":"Bạn kiếm thêm thu nhập nhưng sức khỏe giảm sút.","effects":{"money":100,"health":-10,"happiness":-6}}]},
+{"id":"lung","minAge":40,"maxAge":70,"flag":"smoker","text":"Bạn ho kéo dài vì hút thuốc.","choices":[
+ {"label":"Cai thuốc và chữa trị","result":"Bạn hồi phục dần.","effects":{"health":-5,"money":-60}},
+ {"label":"Mặc kệ","odds":0.7,"result":"Phổi bạn yếu đi nhiều.","effects":{"health":-25},"fail":{"result":"Bệnh trở nặng.","death":"Ung thư phổi"}}]},
+{"id":"checkup","minAge":45,"maxAge":75,"once":false,"text":"Đến kỳ khám sức khỏe.","choices":[
+ {"label":"Đi khám","result":"Phát hiện sớm và điều trị kịp thời.","effects":{"health":8,"money":-10}},
+ {"label":"Bỏ qua","result":"Bạn thấy mệt hơn.","effects":{"health":-8}}]},
+{"id":"volunteer","minAge":55,"maxAge":80,"text":"Địa phương kêu gọi tham gia hoạt động thiện nguyện.","choices":[
+ {"label":"Tham gia nhiệt tình","result":"Giúp đỡ người khác khiến tâm hồn bạn thanh thản.","effects":{"happiness":12,"health":3}},
+ {"label":"Ủng hộ một khoản nhỏ","result":"Bạn đóng góp tài chính từ xa.","effects":{"money":-20,"happiness":6}}]},
+{"id":"retire","at":60,"text":"Đã đến tuổi nghỉ hưu.","choices":[
+ {"label":"Nghỉ ngơi, làm vườn","result":"Cuộc sống thong thả.","effects":{"job":"Đã nghỉ hưu","salary":50,"happiness":12,"health":6}},
+ {"label":"Tiếp tục làm cố vấn","result":"Bạn kiếm thêm nhưng hơi mệt.","effects":{"job":"Cố vấn","salary":140,"money":100,"health":-6}}]},
+{"id":"legacy","minAge":70,"maxAge":100,"text":"Con cháu muốn nghe chuyện đời bạn.","choices":[
+ {"label":"Kể lại hành trình","result":"Cả nhà quây quần bên nhau.","effects":{"happiness":12}},
+ {"label":"Viết hồi ký","result":"Bạn hoàn thành cuốn sách đời mình.","effects":{"smarts":5,"happiness":8}}]}
+]}
