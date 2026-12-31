@@ -68,6 +68,7 @@ function newLife() {
     used: new Set(),
     turningPointsUsed: new Set(),
     lastSeen: {},
+    eventCount: {},
     queue: [],
     stage: null,
     cause: ''
@@ -106,7 +107,8 @@ function nextYear() {
 
 function eligible(e) {
   if (e.once !== false && S.used.has(e.id)) return false;
-  if (e.once === false && S.lastSeen[e.id] !== undefined && S.age - S.lastSeen[e.id] < 6) return false;
+  if (e.once === false && ((S.lastSeen[e.id] !== undefined && S.age - S.lastSeen[e.id] < 9) || (S.eventCount[e.id] || 0) >= 4)) return false;
+  if (e.id === 'promotion' && !S.jobId) return false;
   if (e.job && e.job !== S.jobId) return false;
   if (e.isTurningPoint && S.turningPointsUsed.has(e.job)) return false;
   if (e.flag && !S.flags.has(e.flag)) return false;
@@ -213,7 +215,7 @@ function showNext(event) {
         sub.append(button('🏃 Tập thể dục', () => doActivity('exercise')));
         if (S.age >= 18 && S.age < 65) sub.append(button('💼 Làm thêm / Phấn đấu', () => doActivity('work')));
       }
-      if (S.age >= 18) {
+      if (S.age >= 18 && S.age < 60) {
         const switchBtn = button('🔄 Chuyển nghề', openJobModal);
         switchBtn.disabled = S.switchedThisYear;
         sub.append(switchBtn);
@@ -224,6 +226,7 @@ function showNext(event) {
   }
   S.used.add(event.id);
   S.lastSeen[event.id] = S.age;
+  S.eventCount[event.id] = (S.eventCount[event.id] || 0) + 1;
   if (event.isTurningPoint && event.job) S.turningPointsUsed.add(event.job);
   log(event.text, event.isTurningPoint ? 'log-turning' : event.job ? 'log-career' : '');
   event.choices.forEach(c => box.append(button(c.label, () => choose(c))));
@@ -237,15 +240,20 @@ function choose(choice) {
     if (k in STATS) S[k] = clamp(S[k] + v);
     else if (k === 'money') S.money += v;
     else if (k === 'salary') S.salary = v;
-    else if (k === 'salaryDelta') S.salary = Math.max(0, S.salary + v);
+    else if (k === 'salaryDelta') { if (S.salary > 0) S.salary = Math.max(0, S.salary + v); }
     else if (k === 'education') S.education = v;
     else if (k === 'job') S.job = v;
     else if (k === 'jobId') {
       S.jobId = v;
       S.jobYears = 0;
-      if (v && !fx.job) {
-        const c = getCareer(v);
-        if (c) S.job = c.name;
+      if (v) {
+        S.flags.add('worker');
+        if (!fx.job) {
+          const c = getCareer(v);
+          if (c) S.job = c.name;
+        }
+      } else {
+        S.flags.delete('worker');
       }
     }
   }
@@ -267,7 +275,7 @@ function formatReq(career) {
 }
 
 function openJobModal() {
-  if (S.age < 18 || S.switchedThisYear) return;
+  if (S.age < 18 || S.age >= 60 || S.switchedThisYear) return;
   $('jobHint').textContent = 'Đủ chỉ số để nhận mức lương chuẩn. Nếu chưa đạt, bạn vẫn có thể đổi ngành ngang với mức lương giảm 30%.';
   const list = $('jobList');
   list.replaceChildren();
@@ -320,6 +328,7 @@ function switchCareer(career, isLateral) {
   S.salary = newSalary;
   S.jobYears = 0;
   S.switchedThisYear = true;
+  S.flags.add('worker');
   if (isLateral) {
     S.happiness = clamp(S.happiness - 3);
     log(`Bạn chuyển ngang sang ngành ${career.name} (${newSalary} tr/năm). Cần thời gian làm quen với môi trường mới.`, 'log-career');
@@ -337,7 +346,7 @@ function checkDeath(forced) {
   if (forced) S.cause = forced;
   else if (S.health <= 0) S.cause = 'Sức khỏe cạn kiệt';
   else if (S.age > 70 && Math.random() < (S.age - 70) * 0.006) S.cause = 'Tuổi già';
-  else if (S.age > 3 && Math.random() < 0.002) S.cause = 'Tai nạn bất ngờ';
+  else if (S.age > 3 && Math.random() < 0.001) S.cause = 'Tai nạn bất ngờ';
   else return false;
 
   closeJobModal();
