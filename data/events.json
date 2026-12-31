@@ -230,7 +230,8 @@
           "result": "Mỗi ngày về nhà đều có tiếng kêu chào đón ấm áp.",
           "effects": {
             "happiness": 11,
-            "money": -5
+            "money": -5,
+            "addPet": "cat"
           }
         },
         {
@@ -3177,7 +3178,8 @@
           ],
           "effects": {
             "happiness": 13,
-            "money": -4
+            "money": -4,
+            "addPet": "dog"
           },
           "fail": {
             "results": [

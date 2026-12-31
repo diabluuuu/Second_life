@@ -221,6 +221,7 @@ def new_life(life_id):
         "turningPointsUsed": set(),
         "lastSeen": {},
         "eventCount": {},
+        "pets": set(),
         "queue": [],
         "cause": "",
     }
@@ -375,6 +376,9 @@ def run_simulation(num_lives=1000, seed=42):
     marry_count = 0
     divorce_count = 0
     family_ev_total = 0
+    pet_dog = 0
+    pet_cat = 0
+    pet_both = 0
 
     for life_id in range(1, num_lives + 1):
         s = new_life(life_id)
@@ -495,6 +499,8 @@ def run_simulation(num_lives=1000, seed=42):
                             start_study(s, v["type"], v["major"])
                         elif k == "openEdu" and v:
                             start_study(s, "uni", pick(CAREERS)["id"])
+                        elif k == "addPet" and v:
+                            s["pets"].add(v)
                         elif k == "jobId":
                             if v:
                                 c = CAREER_MAP.get(v)
@@ -574,6 +580,12 @@ def run_simulation(num_lives=1000, seed=42):
                 marry_count += 1
             if ever_divorced:
                 divorce_count += 1
+            if "dog" in s["pets"]:
+                pet_dog += 1
+            if "cat" in s["pets"]:
+                pet_cat += 1
+            if "dog" in s["pets"] and "cat" in s["pets"]:
+                pet_both += 1
             openings.append(tuple(opening))
             death_ages.append(s["age"])
             death_causes[s["cause"]] += 1
@@ -607,6 +619,7 @@ def run_simulation(num_lives=1000, seed=42):
     print(f"Đa dạng mở đầu (5 sự kiện đầu): {unique_openings}/{num_lives} chuỗi duy nhất | Liên tiếp trùng: {consecutive_same} | Tỷ lệ cặp trùng: {pair_collision_pct:.4f}%")
     print(f"Top 3 chuỗi mở đầu phổ biến nhất: {op_counter.most_common(3)}")
     print(f"Drama hôn nhân ({len(family_events)} sự kiện): {family_ev_total} lượt nổ | 0 lần: {family_zero} | Kết hôn: {marry_count} | Ly hôn: {divorce_count}")
+    print(f"Thú cưng: nuôi chó={pet_dog} | nuôi mèo={pet_cat} | cả hai={pet_both}")
     print(f"Tuổi thọ: min={min(death_ages)}, median={statistics.median(death_ages):.1f}, mean={statistics.mean(death_ages):.1f}, max={max(death_ages)}")
     print(f"Nguyên nhân mất: {dict(death_causes)}")
     print(f"Tài sản cuối: min={min(end_money)}, median={statistics.median(end_money):.0f}, max={max(end_money)}")

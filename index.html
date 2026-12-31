@@ -17,35 +17,51 @@
     <p id="error"></p>
   </section>
   <section id="game" hidden>
-    <header class="profile">
-      <div class="profile-top">
-        <div class="profile-title">
-          <h2 id="name"></h2>
-          <span id="stage" class="stage-pill"></span>
+    <div class="col-left">
+      <header class="profile">
+        <div class="profile-top">
+          <div class="profile-title">
+            <h2 id="name"></h2>
+            <span id="stage" class="stage-pill"></span>
+          </div>
+          <div class="profile-right">
+            <span id="age" class="age-pill"></span>
+            <span id="money"></span>
+          </div>
         </div>
-        <div class="profile-right">
-          <span id="age" class="age-pill"></span>
-          <span id="money"></span>
+        <div class="profile-meta">
+          <p id="origin"></p>
+          <p id="education"></p>
+          <p id="career"></p>
         </div>
+        <div class="chip-bar">
+          <div id="degrees" class="degree-list"></div>
+          <div id="pets" class="pet-list"></div>
+        </div>
+      </header>
+      <div id="sceneBanner" class="scene-banner">
+        <div id="sceneSvg" class="scene-svg" aria-hidden="true"></div>
+        <img id="sceneImg" class="scene-img" alt="" hidden>
+        <img id="avatarImg" class="scene-avatar-img" alt="" hidden>
+        <div id="sceneCaption" class="scene-caption"></div>
       </div>
-      <div class="profile-grid">
-        <p id="origin"></p>
-        <p id="education"></p>
-        <p id="career"></p>
-        <div id="degrees" class="degree-list"></div>
-      </div>
-    </header>
-    <div id="sceneBanner" class="scene-banner">
-      <div id="sceneSvg" class="scene-svg" aria-hidden="true"></div>
-      <img id="sceneImg" class="scene-img" alt="" hidden>
-      <img id="avatarImg" class="scene-avatar-img" alt="" hidden>
-      <div id="sceneCaption" class="scene-caption"></div>
+      <div id="stats"></div>
+      <div id="lifeTools" class="life-tools"></div>
     </div>
-    <div id="stats"></div>
-    <ol id="log"></ol>
-    <div id="eventBox" hidden></div>
-    <div id="outcomeBox" class="outcome-box" hidden></div>
-    <div id="actions"></div>
+    <div class="col-right">
+      <div class="play-panel">
+        <div id="eventBox" hidden></div>
+        <div id="outcomeBox" class="outcome-box" hidden></div>
+        <div id="actions"></div>
+      </div>
+      <div class="log-panel">
+        <div class="log-head">
+          <span>📖 Nhật ký cuộc đời</span>
+          <span id="logCount"></span>
+        </div>
+        <ol id="log"></ol>
+      </div>
+    </div>
   </section>
   <section id="over" hidden>
     <h2>Một kiếp người đã khép lại</h2>

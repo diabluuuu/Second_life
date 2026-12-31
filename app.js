@@ -121,6 +121,7 @@ function newLife() {
     turningPointsUsed: new Set(),
     lastSeen: {},
     eventCount: {},
+    pets: new Set(),
     lastOutcome: null,
     queue: [],
     stage: null,
@@ -131,6 +132,7 @@ function newLife() {
   closeJobModal();
   closeEduModal();
   $('log').replaceChildren();
+  updateLogCount();
   show('game');
   log(pick(BIRTH_LINES)(S.location, family, trait.name));
   render();
@@ -330,29 +332,50 @@ function renderOutcomeBox(hasEvent) {
   box.hidden = false;
 }
 
+function renderLifeTools(hasEvent) {
+  const tools = $('lifeTools');
+  tools.replaceChildren();
+  if (S.age < 6) return;
+  const locked = Boolean(hasEvent);
+  const bStudy = button('📚 Tự học', () => doActivity('study'));
+  bStudy.disabled = locked || S.actedThisYear;
+  const bEx = button('🏃 Tập thể dục', () => doActivity('exercise'));
+  bEx.disabled = locked || S.actedThisYear;
+  tools.append(bStudy, bEx);
+  if (S.age >= 18 && S.age < 65) {
+    const bWork = button('💼 Làm thêm / Phấn đấu', () => doActivity('work'));
+    bWork.disabled = locked || S.actedThisYear;
+    tools.append(bWork);
+  }
+  if (S.age >= 18 && S.age <= 55) {
+    const bEdu = button('🎓 Học vấn / Bằng cấp', () => openEduModal());
+    bEdu.disabled = locked;
+    tools.append(bEdu);
+  }
+  if (S.age >= 18 && S.age < 60) {
+    const bJob = button('🔄 Chuyển nghề', openJobModal);
+    bJob.disabled = locked || S.switchedThisYear;
+    tools.append(bJob);
+  }
+  if (tools.children.length % 2 === 1) tools.lastElementChild.classList.add('span-2');
+}
+
 function showNext(event) {
   const box = $('actions');
   box.replaceChildren();
   renderEventBox(event);
   renderOutcomeBox(Boolean(event));
+  renderLifeTools(Boolean(event));
   if (!event) {
-    box.append(button('+1 Năm (Tiếp theo)', nextYear, 'primary'));
-    if (S.age >= 6) {
-      const sub = document.createElement('div');
-      sub.className = 'sub-actions';
-      if (!S.actedThisYear) {
-        sub.append(button('📚 Tự học', () => doActivity('study')));
-        sub.append(button('🏃 Tập thể dục', () => doActivity('exercise')));
-        if (S.age >= 18 && S.age < 65) sub.append(button('💼 Làm thêm / Phấn đấu', () => doActivity('work')));
-      }
-      if (S.age >= 18 && S.age <= 55) sub.append(button('🎓 Học vấn / Bằng cấp', () => openEduModal()));
-      if (S.age >= 18 && S.age < 60) {
-        const switchBtn = button('🔄 Chuyển nghề', openJobModal);
-        switchBtn.disabled = S.switchedThisYear;
-        sub.append(switchBtn);
-      }
-      if (sub.children.length) box.append(sub);
+    if (!S.lastOutcome) {
+      const hint = document.createElement('p');
+      hint.className = 'idle-hint';
+      hint.textContent = S.age === 0
+        ? 'Nhấn "+1 Năm" để bắt đầu hành trình khôn lớn.'
+        : 'Chọn hoạt động ở cột trái (nếu muốn) hoặc nhấn "+1 Năm" để tiếp tục.';
+      box.append(hint);
     }
+    box.append(button('+1 Năm (Tiếp theo)', nextYear, 'primary'));
     return;
   }
   S.used.add(event.id);
@@ -400,6 +423,11 @@ function choose(choice) {
       }
     } else if (k === 'openEdu' && v) {
       shouldOpenEdu = true;
+    } else if (k === 'addPet' && v) {
+      if (!S.pets.has(v)) {
+        S.pets.add(v);
+        deltas.push({ label: v === 'dog' ? '🐶 Nuôi chó' : '🐱 Nuôi mèo', pos: true });
+      }
     } else if (k === 'jobId') {
       if (v) {
         const c = getCareer(v);
@@ -746,6 +774,37 @@ function personSvg(x, y, scale, shirt, hair, skin = '#f4c7a1', extra = '') {
   </g>`;
 }
 
+function dogSvg(x, y) {
+  return `<g transform="translate(${x} ${y})">
+    <ellipse cx="0" cy="1" rx="13" ry="3" fill="#00000028"/>
+    <path d="M-12 -10 Q-20 -16 -17 -22" stroke="#b97a45" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="-10" y="-13" width="20" height="11" rx="5" fill="#d4935a"/>
+    <rect x="-8" y="-5" width="4" height="6" rx="1.5" fill="#a86a38"/>
+    <rect x="4" y="-5" width="4" height="6" rx="1.5" fill="#a86a38"/>
+    <circle cx="9" cy="-16" r="7" fill="#d4935a"/>
+    <ellipse cx="5" cy="-18" rx="3" ry="5" fill="#9c6132" transform="rotate(-15 5 -18)"/>
+    <circle cx="12" cy="-17" r="1.2" fill="#1e1828"/>
+    <circle cx="15" cy="-14" r="1.5" fill="#2b1b17"/>
+    <circle cx="11" cy="-13" r="1.2" fill="#f07b8a"/>
+  </g>`;
+}
+
+function catSvg(x, y) {
+  return `<g transform="translate(${x} ${y})">
+    <ellipse cx="0" cy="1" rx="10" ry="2.8" fill="#00000028"/>
+    <path d="M8 -5 Q17 -10 15 -20" stroke="#e8a45c" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-9" rx="8" ry="9" fill="#f2b872"/>
+    <circle cx="0" cy="-21" r="6.5" fill="#f2b872"/>
+    <polygon points="-6,-24 -5,-31 0,-26" fill="#e09446"/>
+    <polygon points="6,-24 5,-31 0,-26" fill="#e09446"/>
+    <circle cx="-2.4" cy="-21" r="1.1" fill="#1e1828"/>
+    <circle cx="2.4" cy="-21" r="1.1" fill="#1e1828"/>
+    <circle cx="0" cy="-19" r="1" fill="#f07b8a"/>
+    <rect x="-4" y="-3" width="3" height="4" rx="1" fill="#d99a52"/>
+    <rect x="1" y="-3" width="3" height="4" rx="1" fill="#d99a52"/>
+  </g>`;
+}
+
 function buildSceneSvg(stageFile) {
   const themes = {
     poor: { sky1: '#53628a', sky2: '#b38b7d', ground: '#4e6c45', house: '#a47d5a', roof: '#7c4e32', door: '#4e3120', win: '#e9d38e', neighbor: '#6e5c57', w: 96, h: 52 },
@@ -779,6 +838,8 @@ function buildSceneSvg(stageFile) {
     if (S.flags.has('married')) people += personSvg(366, 152, 0.96, '#d9789e', isElder ? '#d8d5e0' : '#3a222b');
     if (S.flags.has('parent')) people += personSvg(272, 152, 0.68, '#f0a64b', '#2b2030');
   }
+  if (S.pets.has('dog')) people += dogSvg(232, 155);
+  if (S.pets.has('cat')) people += catSvg(408, 155);
   people += personSvg(320, 154, charScale, charShirt, charHair, '#f4c7a1', charExtra);
 
   const extraFloor = S.familyKey === 'wealthy'
@@ -829,7 +890,7 @@ function renderScene(stageFile, stageLabel) {
         : S.age < 18
           ? `Tuổi học trò · ${S.educationLevel}`
           : S.job;
-  const key = `${S.familyKey}|${stageFile}|${S.study ? S.study.school : ''}|${S.jobId || ''}|${S.flags.has('married')}|${S.flags.has('parent')}`;
+  const key = `${S.familyKey}|${stageFile}|${S.study ? S.study.school : ''}|${S.jobId || ''}|${S.flags.has('married')}|${S.flags.has('parent')}|${S.pets.has('dog')}|${S.pets.has('cat')}`;
   $('sceneCaption').textContent = `${stageLabel} · ${status}`;
   if (S.sceneKey === key) return;
   S.sceneKey = key;
@@ -867,11 +928,15 @@ function checkDeath(forced) {
   closeEduModal();
   const degreeText = S.degrees.length ? S.degrees.map(d => d.label).join(', ') : 'Không có';
   const statusText = S.flags.has('married') ? 'Đã kết hôn' : S.flags.has('divorced') ? 'Đã ly hôn' : 'Độc thân';
+  const petList = [];
+  if (S.pets.has('dog')) petList.push('Chó');
+  if (S.pets.has('cat')) petList.push('Mèo');
   const rows = [
     ['Tên', S.name],
     ['Tuổi thọ', `${S.age} tuổi`],
     ['Nguyên nhân mất', S.cause],
     ['Hôn nhân', statusText],
+    ['Thú cưng', petList.length ? petList.join(', ') : 'Không'],
     ['Học vấn', S.educationLevel],
     ['Bằng cấp', degreeText],
     ['Nghề nghiệp', S.job],
@@ -888,12 +953,18 @@ function checkDeath(forced) {
 }
 
 // 8. Hiển thị & Khởi động
+function updateLogCount() {
+  const n = $('log').children.length;
+  $('logCount').textContent = n ? `${n} sự kiện` : '';
+}
+
 function log(text, cls = '') {
   const li = document.createElement('li');
   if (cls) li.className = cls;
   li.textContent = `${S.age} tuổi: ${text}`;
   $('log').append(li);
   $('log').scrollTop = $('log').scrollHeight;
+  updateLogCount();
 }
 
 function render() {
@@ -932,6 +1003,21 @@ function render() {
       chip.textContent = d.label;
       degBox.append(chip);
     });
+  }
+
+  const petBox = $('pets');
+  petBox.replaceChildren();
+  if (S.pets.has('dog')) {
+    const p = document.createElement('span');
+    p.className = 'pet-chip';
+    p.textContent = '🐶 Nuôi chó';
+    petBox.append(p);
+  }
+  if (S.pets.has('cat')) {
+    const p = document.createElement('span');
+    p.className = 'pet-chip';
+    p.textContent = '🐱 Nuôi mèo';
+    petBox.append(p);
   }
 
   for (const k of Object.keys(STATS)) {
