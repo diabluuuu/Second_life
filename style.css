@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#191627;--panel:#242038;--panel2:#1e1a2f;--line:#3b355a;--text:#f1edfa;--muted:#aaa3c4;--gold:#f2b84b;--danger:#ef6a6a;--career:#4cd995;--turning:#f06a4b;--edu:#5eb3f6}
+:root{color-scheme:dark;--bg:#191627;--panel:#242038;--panel2:#1e1a2f;--line:#3b355a;--text:#f1edfa;--muted:#aaa3c4;--gold:#f2b84b;--danger:#ef6a6a;--career:#4cd995;--turning:#f06a4b;--edu:#5eb3f6;--family:#f07bb8}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:radial-gradient(circle at top,#282247 0%,var(--bg) 60%);color:var(--text);min-height:100dvh;display:grid;place-items:center;padding:16px}
@@ -51,18 +51,28 @@ input{flex:1;min-width:0}
 @keyframes logIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
 #log li.log-career{border-left-color:var(--career)}
 #log li.log-edu{border-left-color:var(--edu)}
+#log li.log-family{border-left-color:var(--family)}
 #log li.log-turning{border-left-color:var(--turning);color:#ffd79a}
 #log li:last-child{color:var(--text);border-color:var(--gold);background:#f2b84b14}
 #eventBox{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:7px;animation:fadeSlideIn .28s ease}
 #eventBox.is-career{border-color:#4cd99566;background:#1c2529}
 #eventBox.is-edu{border-color:#5eb3f666;background:#1a2233}
+#eventBox.is-family{border-color:#f07bb866;background:#2a1b29}
 #eventBox.is-turning{border-color:var(--gold);background:linear-gradient(135deg,#2a213d,#2e1e2c);box-shadow:0 0 18px #f2b84b26}
 #eventBox p{color:var(--text);font-size:.92rem;line-height:1.45}
+.outcome-box{padding:11px 13px;border-radius:12px;border:1px solid #f2b84b55;background:#262033;display:flex;flex-direction:column;gap:7px;animation:fadeSlideIn .28s ease}
+.outcome-box p{color:var(--text);font-size:.9rem;line-height:1.45}
+.delta-list{display:flex;flex-wrap:wrap;gap:6px}
+.delta-chip{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#ffffff12;color:var(--text);border:1px solid var(--line)}
+.delta-chip.pos{background:#4cd99522;color:#84f2bc;border-color:#4cd99555}
+.delta-chip.neg{background:#ef6a6a22;color:#ff9e9e;border-color:#ef6a6a55}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:.73rem;font-weight:700;padding:3px 9px;border-radius:999px;width:fit-content}
 .badge-life{background:#5eb3f622;color:#8fd0ff;border:1px solid #5eb3f655}
 .badge-edu{background:#5eb3f62a;color:#a8dbff;border:1px solid #5eb3f677}
+.badge-family{background:#f07bb826;color:#ffa8d6;border:1px solid #f07bb866}
 .badge-career{background:#4cd99522;color:#7ef0b8;border:1px solid #4cd99555}
 .badge-turning{background:linear-gradient(90deg,#f2b84b,#f06a4b);color:#1b1205;box-shadow:0 0 14px #f2b84b55}
+.badge-outcome{background:#f2b84b26;color:#ffd57a;border:1px solid #f2b84b66}
 #actions{display:flex;flex-direction:column;gap:8px}
 .sub-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 .sub-actions button{padding:9px 10px;font-size:.83rem}

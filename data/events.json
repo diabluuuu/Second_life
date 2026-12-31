@@ -1,273 +1,5111 @@
-{"events":[
-{"id":"first_step","at":1,"text":"Bạn đang tập đi.","choices":[
- {"label":"Tự đứng dậy bước tiếp","result":"Bạn ngã vài lần rồi đi được.","effects":{"health":3,"happiness":5}},
- {"label":"Khóc đòi bế","result":"Bạn được cưng nựng cả ngày.","effects":{"happiness":8,"health":-2}}]},
-{"id":"kindergarten","at":3,"category":"edu","text":"Bạn bắt đầu đi nhà trẻ.","choices":[
- {"label":"Hòa đồng với các bạn","result":"Bạn thích nghi rất nhanh.","effects":{"educationLevel":"Mẫu giáo","happiness":8}},
- {"label":"Khóc nhè đòi về","result":"Phải mất vài tuần bạn mới quen.","effects":{"educationLevel":"Mẫu giáo","happiness":-3}}]},
-{"id":"school","at":6,"category":"edu","text":"Ngày đầu tiên đi học lớp 1.","choices":[
- {"label":"Chăm chú nghe giảng","result":"Cô giáo khen bạn.","effects":{"educationLevel":"Tiểu học","school":"Trường Tiểu học","smarts":8}},
- {"label":"Kết bạn và nghịch ngợm","result":"Bạn có cả một hội bạn thân.","effects":{"educationLevel":"Tiểu học","school":"Trường Tiểu học","happiness":10,"smarts":-2}}]},
-{"id":"primary_monitor","minAge":7,"maxAge":11,"category":"edu","text":"Cô giáo muốn bầu bạn làm lớp trưởng.","choices":[
- {"label":"Nhận nhiệm vụ","result":"Bạn rèn được tính tự giác và được bạn bè quý mến.","effects":{"smarts":5,"happiness":6}},
- {"label":"Nhường cho bạn khác","result":"Bạn có thêm thời gian vui chơi thoải mái.","effects":{"happiness":8}}]},
-{"id":"talent","minAge":7,"maxAge":12,"category":"edu","text":"Trường mở câu lạc bộ năng khiếu.","choices":[
- {"label":"Tham gia đội tuyển toán","result":"Tư duy logic của bạn tiến bộ rõ rệt.","effects":{"smarts":7,"happiness":2}},
- {"label":"Tham gia lớp vẽ & âm nhạc","result":"Bạn khám phá ra khiếu nghệ thuật của mình.","effects":{"happiness":8,"looks":3}},
- {"label":"Gia nhập đội bóng đá","result":"Bạn khỏe mạnh và nhanh nhẹn hơn nhiều.","effects":{"health":6,"happiness":5}}]},
-{"id":"wallet","minAge":8,"maxAge":16,"text":"Bạn nhặt được một chiếc ví.","choices":[
- {"label":"Trả lại người mất","result":"Bạn được tuyên dương.","effects":{"happiness":10}},
- {"label":"Giữ lại","result":"Có tiền nhưng bạn áy náy.","effects":{"money":2,"happiness":-6}}]},
-{"id":"middle_school","at":12,"category":"edu","text":"Bạn chính thức bước vào bậc THCS (Cấp 2) với nhiều môn học mới.","choices":[
- {"label":"Tập trung học các môn tự nhiên","result":"Nền tảng tư duy phân tích của bạn rất vững.","effects":{"educationLevel":"THCS","school":"Trường THCS","smarts":8}},
- {"label":"Yêu thích văn chương & ngoại ngữ","result":"Bạn diễn đạt lưu loát và tự tin hơn.","effects":{"educationLevel":"THCS","school":"Trường THCS","smarts":5,"happiness":5}}]},
-{"id":"school_contest","minAge":10,"maxAge":17,"category":"edu","text":"Nhà trường tổ chức cuộc thi học sinh giỏi cấp thành phố.","choices":[
- {"label":"Ôn luyện nghiêm túc","odds":0.65,"result":"Bạn đạt giải cao và nhận học bổng nhỏ.","effects":{"smarts":9,"money":10,"happiness":6},"fail":{"result":"Bạn không đạt giải nhưng học được rất nhiều.","effects":{"smarts":5,"happiness":-3}}},
- {"label":"Bỏ qua để vui chơi","result":"Bạn có một kỳ nghỉ thư giãn.","effects":{"happiness":6}}]},
-{"id":"pet_adopt","minAge":8,"maxAge":60,"once":false,"text":"Bạn gặp một chú mèo đi lạc nhỏ nhắn ngoài ngõ.","choices":[
- {"label":"Đem về nuôi dưỡng","result":"Mỗi ngày về nhà đều có tiếng kêu chào đón ấm áp.","effects":{"happiness":11,"money":-5}},
- {"label":"Nhờ người tốt nhận nuôi","result":"Chú mèo sớm tìm được mái ấm mới.","effects":{"happiness":4}}]},
-{"id":"highschool_exam","at":15,"category":"edu","text":"Kỳ thi chuyển cấp vào THPT (Cấp 3) đang đến gần.","choices":[
- {"label":"Ôn thi ngày đêm vào trường chuyên","result":"Bạn đỗ trường chuyên với điểm cao.","effects":{"educationLevel":"THPT","school":"Trường THPT Chuyên","smarts":10,"health":-3}},
- {"label":"Học vừa sức ở trường gần nhà","result":"Bạn vào được ngôi trường gần nhà vui vẻ.","effects":{"educationLevel":"THPT","school":"Trường THPT","happiness":5,"smarts":3}},
- {"label":"Nghỉ học sớm đi làm F&B","result":"Bạn rời ghế nhà trường sớm để kiếm tiền phụ gia đình.","effects":{"jobId":"fb","job":"F&B / Nông nghiệp","salary":95,"happiness":-2},"setFlag":"dropout"}]},
-{"id":"smoke","at":16,"text":"Bạn bè rủ bạn thử hút thuốc.","choices":[
- {"label":"Từ chối","result":"Bạn đi đá bóng thay vào đó.","effects":{"health":6}},
- {"label":"Thử một điếu","result":"Bạn bắt đầu hút thuốc.","effects":{"health":-8,"happiness":3},"setFlag":"smoker"}]},
-{"id":"love_teen","minAge":16,"maxAge":19,"text":"Bạn có tình cảm đầu đời với một người bạn cùng lớp.","choices":[
- {"label":"Mạnh dạn tỏ tình","odds":0.6,"result":"Hai bạn có một mối tình học trò trong sáng.","effects":{"happiness":12,"looks":2},"fail":{"result":"Bạn bị từ chối nhẹ nhàng.","effects":{"happiness":-8}}},
- {"label":"Giữ kín trong lòng","result":"Bạn tập trung vào việc học.","effects":{"smarts":4}}]},
-{"id":"university","at":18,"notFlag":"dropout","category":"edu","text":"Tốt nghiệp cấp 3! Bạn chọn ngã rẽ nào?","choices":[
- {"label":"Tự chọn 1 trong 10 trường ĐH (Y, Luật, Kỹ thuật, Sư phạm...)","result":"Bạn mở danh sách tuyển sinh để chọn đúng ngành mơ ước.","effects":{"openEdu":true,"smarts":4}},
- {"label":"Xét tuyển ĐH Công nghệ (4 năm)","result":"Bạn nhập học ĐH Công nghệ với nhiều hoài bão.","effects":{"enroll":{"type":"uni","major":"it"},"smarts":8}},
- {"label":"Học Cao đẳng / Nghề Ẩm thực (2 năm)","result":"Bạn học thực hành nhanh để sớm ra nghề.","effects":{"enroll":{"type":"college","major":"fb"},"smarts":3}},
- {"label":"Đi làm F&B ngay chưa học tiếp","result":"Bạn bắt đầu đi làm sớm để tự lập tài chính.","effects":{"jobId":"fb","job":"F&B / Nông nghiệp","salary":115,"happiness":2}}]},
-{"id":"uni_scholarship","minAge":19,"maxAge":28,"studying":true,"once":false,"category":"edu","text":"Trường mở xét học bổng khuyến khích học tập kỳ này.","choices":[
- {"label":"Cày bài ngày đêm để đạt điểm A","odds":0.65,"result":"Bạn giành học bổng và được miễn giảm một khoản học phí!","effects":{"money":30,"smarts":6,"happiness":8,"health":-3},"fail":{"result":"Điểm thiếu một chút nhưng kiến thức vững hơn hẳn.","effects":{"smarts":4,"happiness":-3}}},
- {"label":"Học đều đặn để giữ sức khỏe","result":"Bạn cân bằng tốt giữa học tập và nghỉ ngơi.","effects":{"health":4,"happiness":4}}]},
-{"id":"uni_retake","minAge":19,"maxAge":28,"studying":true,"once":false,"category":"edu","text":"Một môn chuyên ngành khó nhằn khiến bạn có nguy cơ nợ môn!","choices":[
- {"label":"Nhờ bạn giỏi kèm và ôn gấp","odds":0.7,"result":"Bạn qua môn ngoạn mục!","effects":{"smarts":5,"happiness":6},"fail":{"result":"Phải đóng tiền học lại vào kỳ sau.","effects":{"money":-12,"happiness":-7}}},
- {"label":"Đăng ký lớp học phụ đạo","result":"Mất chút học phí nhưng bạn nắm chắc kiến thức.","effects":{"money":-8,"smarts":6}}]},
-{"id":"uni_internship","minAge":20,"maxAge":28,"studying":true,"category":"edu","text":"Doanh nghiệp mở đợt tuyển thực tập sinh đúng chuyên ngành bạn đang học.","choices":[
- {"label":"Nộp đơn thực tập tích lũy kinh nghiệm","result":"Bạn học được quy trình làm việc thực tế và có phụ cấp.","effects":{"money":25,"smarts":6,"happiness":4}},
- {"label":"Ở trường làm nghiên cứu cùng giảng viên","result":"Kỹ năng học thuật của bạn tiến bộ rõ rệt.","effects":{"smarts":9,"happiness":2}}]},
-{"id":"uni_thesis","minAge":21,"maxAge":30,"studying":true,"category":"edu","text":"Đã đến kỳ bảo vệ đồ án / khóa luận tốt nghiệp quan trọng!","choices":[
- {"label":"Làm đề tài mới lạ, táo bạo","odds":0.68,"result":"Hội đồng khen ngợi hết lời, bạn đạt điểm xuất sắc!","effects":{"smarts":10,"happiness":12,"money":15},"fail":{"result":"Hội đồng góp ý khá gắt nhưng bạn vẫn bảo vệ đạt.","effects":{"smarts":4,"happiness":-4}}},
- {"label":"Chọn đề tài an toàn, chắc chắn","result":"Bạn hoàn thành đúng tiến độ một cách nhẹ nhàng.","effects":{"smarts":5,"happiness":6}}]},
-{"id":"grad_seminar","minAge":24,"maxAge":45,"studying":true,"flag":"uni","category":"edu","text":"Bạn được mời báo cáo tham luận tại hội thảo học thuật chuyên ngành.","choices":[
- {"label":"Tự tin thuyết trình trước hội đồng","result":"Bài nghiên cứu nhận được đánh giá cao và mở ra nhiều mối quan hệ.","effects":{"smarts":8,"happiness":9,"money":20}},
- {"label":"Gửi bài đăng kỷ yếu thay vì lên sân khấu","result":"Bạn hoàn thành tốt chỉ tiêu nghiên cứu.","effects":{"smarts":5}}]},
-{"id":"first_career_fair","minAge":20,"maxAge":26,"flag":"uni","notFlag":"worker","category":"edu","text":"Ngày hội việc làm sinh viên diễn ra sôi nổi. Bạn muốn thử sức ở mảng nào trước?","choices":[
- {"label":"Thực tập ngành Công nghệ thông tin","result":"Bạn sớm tiếp cận dự án phần mềm thực tế.","effects":{"jobId":"it","job":"Công nghệ thông tin","salary":200}},
- {"label":"Thực tập ngành Kinh doanh","result":"Bạn bắt đầu rèn kỹ năng bán hàng và đàm phán.","effects":{"jobId":"business","job":"Kinh doanh","salary":180}},
- {"label":"Chờ tốt nghiệp rồi chọn ngành đúng bằng","result":"Bạn dành toàn tâm cho việc học và lấy bằng đẹp.","effects":{"smarts":6,"happiness":4}}]},
-{"id":"solo_travel","minAge":20,"maxAge":45,"once":false,"text":"Bạn có vài ngày nghỉ và nảy ra ý định đi du lịch một mình.","choices":[
- {"label":"Xách ba lô đi xa","result":"Chuyến đi giúp bạn mở mang tầm mắt và nạp lại năng lượng.","effects":{"money":-25,"happiness":13,"health":3}},
- {"label":"Nghỉ ngơi tại nhà","result":"Bạn tiết kiệm được chi phí và ngủ đủ giấc.","effects":{"health":4,"money":5}}]},
-{"id":"sports_injury","minAge":18,"maxAge":55,"once":false,"text":"Trong một buổi chơi thể thao, bạn bị trật khớp chân khá đau.","choices":[
- {"label":"Đi khám và vật lý trị liệu","result":"Bạn hồi phục hoàn toàn sau vài tuần.","effects":{"money":-18,"health":2}},
- {"label":"Tự dán cao ở nhà","odds":0.55,"result":"May mắn là chân bạn lành nhanh.","effects":{"health":-3},"fail":{"result":"Chấn thương tái phát nặng hơn.","effects":{"health":-14,"happiness":-6}}}]},
-{"id":"masters","minAge":24,"maxAge":36,"flag":"uni","notFlag":"master","category":"edu","text":"Một giáo sư đánh giá cao năng lực của bạn và khuyên bạn nên học nâng cao.","choices":[
- {"label":"Đăng ký Thạc sĩ trong mục Học vấn","result":"Bạn càng có động lực chinh phục tấm bằng cao hơn.","effects":{"smarts":6,"happiness":4}},
- {"label":"Tập trung đi làm kiếm tiền","result":"Bạn tích lũy thêm kinh nghiệm thực tế.","effects":{"salaryDelta":30,"money":40}}]},
-{"id":"scam_call","minAge":22,"maxAge":75,"once":false,"text":"Một số lạ gọi tới tự xưng là cơ quan chức năng yêu cầu chuyển tiền xác minh.","choices":[
- {"label":"Cúp máy và báo cảnh sát","result":"Bạn tránh được một vụ lừa đảo tinh vi.","effects":{"smarts":3,"happiness":4}},
- {"label":"Hoang mang làm theo","result":"Bạn mất một khoản tiền oan và rất bực bội.","effects":{"money":-60,"happiness":-14}}]},
-{"id":"stock_wave","minAge":24,"maxAge":60,"once":false,"text":"Thị trường chứng khoán đang nóng lên từng ngày, ai cũng bàn tán.","choices":[
- {"label":"Đầu tư 100 triệu","odds":0.5,"result":"Bạn chốt lời đúng đỉnh và thu về khoản lãi khá.","effects":{"money":180,"happiness":10},"fail":{"result":"Thị trường lao dốc khiến bạn lỗ nặng.","effects":{"money":-100,"happiness":-12}}},
- {"label":"Gửi tiết kiệm an toàn","result":"Bạn nhận lãi ổn định mà không mất ngủ.","effects":{"money":15,"happiness":2}},
- {"label":"Đứng ngoài quan sát","result":"Bạn học thêm kiến thức tài chính mà không rủi ro.","effects":{"smarts":3}}]},
-{"id":"old_friend","minAge":25,"maxAge":60,"once":false,"text":"Người bạn thân hồi cấp 3 rủ bạn đi họp lớp cuối tuần.","choices":[
- {"label":"Đi cùng và ôn chuyện cũ","result":"Cả nhóm cười nói tới khuya, tinh thần phấn chấn hẳn.","effects":{"happiness":10,"money":-8}},
- {"label":"Bận quá nên từ chối","result":"Bạn giữ được thời gian nghỉ ngơi riêng tư.","effects":{"health":2,"happiness":-2}}]},
-{"id":"neighbor_drama","minAge":26,"maxAge":65,"once":false,"text":"Hàng xóm liên tục mở loa hát karaoke đến nửa đêm.","choices":[
- {"label":"Sang nói chuyện nhẹ nhàng","odds":0.7,"result":"Họ xin lỗi và giảm âm lượng ngay.","effects":{"happiness":6},"fail":{"result":"Hai bên lời qua tiếng lại khó chịu.","effects":{"happiness":-9}}},
- {"label":"Đeo tai nghe chống ồn","result":"Bạn chọn cách nhẫn nhịn cho yên chuyện.","effects":{"money":-5,"happiness":2}},
- {"label":"Gọi tổ dân phố hỗ trợ","result":"Trật tự nhanh chóng được lập lại.","effects":{"happiness":5}}]},
-{"id":"promotion","minAge":26,"maxAge":45,"flag":"worker","text":"Sếp cân nhắc bạn cho vị trí quản lý nhóm.","choices":[
- {"label":"Nhận trọng trách","odds":0.7,"result":"Bạn trở thành quản lý với mức lương mới hấp dẫn.","effects":{"salaryDelta":100,"happiness":6,"health":-4},"fail":{"result":"Bạn chưa đủ thuyết phục trong buổi đánh giá.","effects":{"happiness":-6}}},
- {"label":"Từ chối để giữ sự thoải mái","result":"Bạn vẫn làm tốt công việc hiện tại.","effects":{"happiness":6}}]},
-{"id":"marry","at":28,"text":"Người bạn yêu muốn tiến tới hôn nhân.","choices":[
- {"label":"Kết hôn","result":"Một đám cưới ấm cúng.","effects":{"happiness":15,"money":-100},"setFlag":"married"},
- {"label":"Sống độc thân","result":"Bạn tận hưởng tự do.","effects":{"happiness":4,"money":30}}]},
-{"id":"child_birth","minAge":29,"maxAge":38,"flag":"married","text":"Vợ chồng bạn đón tin vui sắp có thành viên mới.","choices":[
- {"label":"Chào đón con đầu lòng","result":"Gia đình nhỏ tràn ngập tiếng cười dù khá bận rộn.","effects":{"happiness":16,"money":-80,"health":-3},"setFlag":"parent"},
- {"label":"Hoãn lại để ổn định kinh tế","result":"Hai bạn tập trung tiết kiệm thêm.","effects":{"money":50,"happiness":-4}}]},
-{"id":"buy_house","minAge":28,"maxAge":45,"text":"Bạn cân nhắc mua một căn nhà riêng.","choices":[
- {"label":"Mua nhà trả góp","result":"Bạn có tổ ấm riêng vững chắc.","effects":{"money":-400,"happiness":18}},
- {"label":"Tiếp tục thuê nhà","result":"Bạn giữ được dòng tiền linh hoạt để đầu tư.","effects":{"money":40}}]},
-{"id":"startup","minAge":25,"maxAge":50,"text":"Một người bạn rủ bạn góp 200 triệu khởi nghiệp.","choices":[
- {"label":"Góp vốn","odds":0.4,"result":"Dự án khởi động đầy hứa hẹn.","effects":{"money":-200},"next":"startup_win","fail":{"result":"Dự án phá sản.","effects":{"money":-200,"happiness":-15}}},
- {"label":"Từ chối","result":"Bạn giữ tiền an toàn.","effects":{}}]},
-{"id":"startup_win","queued":true,"text":"Công ty bạn góp vốn được mua lại!","choices":[
- {"label":"Nhận tiền","result":"Bạn thu về 2 tỷ đồng.","effects":{"money":2000,"happiness":15}}]},
-{"id":"inheritance","minAge":35,"maxAge":65,"text":"Một người họ hàng xa để lại cho bạn một khoản thừa kế bất ngờ.","choices":[
- {"label":"Giữ làm quỹ dự phòng","result":"Bạn cảm thấy an tâm hơn trước mọi biến cố.","effects":{"money":350,"happiness":10}},
- {"label":"Chia sẻ một phần cho người thân","result":"Cả đại gia đình đều trân trọng tấm lòng của bạn.","effects":{"money":180,"happiness":16}}]},
-{"id":"lottery","minAge":20,"maxAge":70,"once":false,"text":"Bạn đi ngang qua một quầy vé số.","choices":[
- {"label":"Mua thử một tờ","odds":0.1,"result":"Không thể tin được! Bạn trúng giải lớn!","effects":{"money":500,"happiness":25},"fail":{"result":"Chúc bạn may mắn lần sau.","effects":{"money":-1}}},
- {"label":"Bỏ qua","result":"Bạn không tin vào vận may kiểu này.","effects":{}}]},
-{"id":"midlife_crisis","minAge":40,"maxAge":52,"text":"Bạn bắt đầu cảm thấy áp lực ở tuổi trung niên.","choices":[
- {"label":"Đi du lịch dài ngày để tìm lại cân bằng","result":"Chuyến đi giúp bạn yêu đời trở lại.","effects":{"money":-50,"happiness":14,"health":5}},
- {"label":"Lao vào làm việc quên ngày đêm","result":"Bạn kiếm thêm thu nhập nhưng sức khỏe giảm sút.","effects":{"money":100,"health":-10,"happiness":-6}}]},
-{"id":"lung","minAge":40,"maxAge":70,"flag":"smoker","text":"Bạn ho kéo dài vì hút thuốc.","choices":[
- {"label":"Cai thuốc và chữa trị","result":"Bạn hồi phục dần.","effects":{"health":-5,"money":-60}},
- {"label":"Mặc kệ","odds":0.7,"result":"Phổi bạn yếu đi nhiều.","effects":{"health":-25},"fail":{"result":"Bệnh trở nặng.","death":"Ung thư phổi"}}]},
-{"id":"checkup","minAge":45,"maxAge":75,"once":false,"text":"Đến kỳ khám sức khỏe.","choices":[
- {"label":"Đi khám","result":"Phát hiện sớm và điều trị kịp thời.","effects":{"health":8,"money":-10}},
- {"label":"Bỏ qua","result":"Bạn thấy mệt hơn.","effects":{"health":-8}}]},
-{"id":"volunteer","minAge":55,"maxAge":80,"once":false,"text":"Địa phương kêu gọi tham gia hoạt động thiện nguyện.","choices":[
- {"label":"Tham gia nhiệt tình","result":"Giúp đỡ người khác khiến tâm hồn bạn thanh thản.","effects":{"happiness":12,"health":3}},
- {"label":"Ủng hộ một khoản nhỏ","result":"Bạn đóng góp tài chính từ xa.","effects":{"money":-20,"happiness":6}}]},
-{"id":"grandchild","minAge":58,"maxAge":85,"flag":"parent","text":"Con bạn báo tin bạn sắp lên chức ông/bà.","choices":[
- {"label":"Phụ chăm cháu mỗi ngày","result":"Ngôi nhà rộn ràng tiếng cười trẻ thơ.","effects":{"happiness":18,"health":2}},
- {"label":"Hỗ trợ tài chính cho gia đình con","result":"Con cái biết ơn sự chu đáo của bạn.","effects":{"money":-80,"happiness":12}}]},
-{"id":"retire","at":60,"text":"Đã đến tuổi nghỉ hưu.","choices":[
- {"label":"Nghỉ ngơi, làm vườn","result":"Cuộc sống thong thả.","effects":{"jobId":null,"job":"Đã nghỉ hưu","salary":50,"happiness":12,"health":6}},
- {"label":"Tiếp tục làm cố vấn","result":"Bạn kiếm thêm nhưng hơi mệt.","effects":{"jobId":null,"job":"Cố vấn","salary":140,"money":100,"health":-6}}]},
-{"id":"legacy","minAge":70,"maxAge":100,"text":"Con cháu muốn nghe chuyện đời bạn.","choices":[
- {"label":"Kể lại hành trình","result":"Cả nhà quây quần bên nhau.","effects":{"happiness":12}},
- {"label":"Viết hồi ký","result":"Bạn hoàn thành cuốn sách đời mình.","effects":{"smarts":5,"happiness":8}}]},
-
-{"id":"it_outage","job":"it","minAge":18,"maxAge":62,"once":false,"text":"Hệ thống production gặp lỗi nghiêm trọng lúc nửa đêm.","choices":[
- {"label":"Thức trắng đêm vá lỗi","result":"Dịch vụ khôi phục kịp giờ, sếp thưởng nóng.","effects":{"money":40,"smarts":4,"health":-6}},
- {"label":"Phối hợp đội trực xử lý","result":"Lỗi được khắc phục gọn gàng mà không quá kiệt sức.","effects":{"smarts":2,"happiness":3}},
- {"label":"Khôi phục bản sao lưu cũ","odds":0.6,"result":"Hệ thống ổn định trở lại nhanh chóng.","effects":{"money":20},"fail":{"result":"Mất dữ liệu vài giờ, bị trừ thưởng.","effects":{"money":-25,"happiness":-8}}}]},
-{"id":"it_ai_course","job":"it","minAge":18,"maxAge":62,"once":false,"text":"Công ty tài trợ một khóa đào tạo chuyên sâu về AI.","choices":[
- {"label":"Đăng ký học hết mình","result":"Trình độ tăng vọt, bạn được tăng lương.","effects":{"smarts":8,"salaryDelta":35,"health":-2}},
- {"label":"Nhường suất cho đồng nghiệp","result":"Bạn giữ được nhịp sống cân bằng.","effects":{"happiness":6}}]},
-{"id":"it_remote","job":"it","minAge":18,"maxAge":62,"once":false,"text":"Một công ty nước ngoài mời bạn làm việc từ xa bán thời gian.","choices":[
- {"label":"Nhận dự án freelance","result":"Thu nhập tăng mạnh nhưng khá áp lực.","effects":{"money":75,"health":-5,"smarts":3}},
- {"label":"Từ chối để tập trung việc chính","result":"Công việc hiện tại diễn ra rất trôi chảy.","effects":{"salaryDelta":20,"happiness":4}}]},
-{"id":"it_tp_startup","job":"it","isTurningPoint":true,"minAge":22,"maxAge":58,"text":"Mã nguồn sản phẩm AI do bạn viết bất ngờ gây sốt toàn cầu! Các quỹ đầu tư liên hệ dồn dập.","choices":[
- {"label":"Nghỉ việc, tự mở startup","odds":0.6,"result":"Công ty gọi vốn thành công vòng Series A! Tài sản và danh tiếng tăng vọt.","effects":{"job":"Founder công nghệ","money":1200,"salaryDelta":320,"happiness":18},"fail":{"result":"Thị trường quay lưng, công ty đóng cửa và bạn mất sạch vốn.","effects":{"jobId":null,"job":"Thất nghiệp","salary":0,"money":-180,"happiness":-18}}},
- {"label":"Bán bản quyền cho tập đoàn lớn","result":"Bạn ký hợp đồng triệu đô và sống thoải mái.","effects":{"money":850,"salaryDelta":120,"happiness":14}},
- {"label":"Ở lại làm Giám đốc kỹ thuật (CTO)","result":"Bạn nhận cổ phần và mức lương mơ ước.","effects":{"job":"Giám đốc kỹ thuật (CTO)","salaryDelta":240,"happiness":10}}]},
-
-{"id":"med_nightshift","job":"medical","minAge":18,"maxAge":62,"once":false,"text":"Bệnh viện quá tải, ca trực đêm kéo dài liên tục.","choices":[
- {"label":"Tăng cường thêm ca trực","result":"Bạn cứu được nhiều bệnh nhân và có thêm phụ cấp.","effects":{"money":45,"happiness":6,"health":-8}},
- {"label":"Chú ý giữ sức khỏe","result":"Bạn đảm bảo an toàn cho cả mình và người bệnh.","effects":{"health":3,"happiness":2}}]},
-{"id":"med_research","job":"medical","minAge":18,"maxAge":62,"once":false,"text":"Bạn được mời tham gia nhóm nghiên cứu phác đồ điều trị mới.","choices":[
- {"label":"Nhận lời tham gia","result":"Bài báo khoa học được đăng tạp chí uy tín.","effects":{"smarts":8,"salaryDelta":40,"money":30}},
- {"label":"Ưu tiên khám chữa bệnh thường ngày","result":"Bệnh nhân rất yêu mến sự tận tâm của bạn.","effects":{"happiness":8}}]},
-{"id":"med_patient_gift","job":"medical","minAge":18,"maxAge":62,"once":false,"text":"Một gia đình bệnh nhân khỏi bệnh muốn gửi phong bì cảm ơn rất lớn.","choices":[
- {"label":"Kiên quyết từ chối","result":"Lương tâm thanh thản và được đồng nghiệp kính trọng.","effects":{"happiness":12}},
- {"label":"Gợi ý họ ủng hộ quỹ bệnh nhân nghèo","result":"Nghĩa cử đẹp lan tỏa khắp khoa.","effects":{"happiness":15,"smarts":2}},
- {"label":"Nhận cho đỡ khó xử","odds":0.6,"result":"Không ai hay biết nhưng bạn hơi áy náy.","effects":{"money":35,"happiness":-5},"fail":{"result":"Bị kiểm điểm nội bộ vì vi phạm quy định.","effects":{"money":-30,"happiness":-14}}}]},
-{"id":"med_tp_epidemic","job":"medical","isTurningPoint":true,"minAge":22,"maxAge":58,"text":"Một đợt dịch bệnh lớn bùng phát, bệnh viện cần người dẫn dắt tuyến đầu.","choices":[
- {"label":"Tình nguyện làm trưởng nhóm chống dịch","odds":0.7,"result":"Bạn trở thành người hùng của ngành y, được bổ nhiệm Phó Giám đốc bệnh viện.","effects":{"job":"Phó Giám đốc bệnh viện","salaryDelta":220,"money":350,"happiness":20,"health":-8},"fail":{"result":"Bạn kiệt sức và nhiễm bệnh nặng, phải nghỉ dài ngày.","effects":{"health":-25,"money":-120,"happiness":-10}}},
- {"label":"Mở phòng khám tư riêng","result":"Nhu cầu khám chữa bệnh tăng cao giúp phòng khám đông nghịt.","effects":{"job":"Chủ phòng khám tư","money":700,"salaryDelta":180,"happiness":10}},
- {"label":"Chuyển sang làm cố vấn y tế quốc tế","result":"Thu nhập ổn định, ít áp lực trực đêm hơn.","effects":{"job":"Cố vấn y tế","salaryDelta":150,"health":6}}]},
-
-{"id":"edu_student","job":"education","minAge":18,"maxAge":62,"once":false,"text":"Một học sinh cá biệt liên tục bỏ tiết và sắp bỏ học.","choices":[
- {"label":"Kiên nhẫn trò chuyện và giúp đỡ","result":"Em ấy quay lại lớp và đỗ tốt nghiệp.","effects":{"happiness":12,"smarts":2}},
- {"label":"Phối hợp chặt chẽ với phụ huynh","result":"Tình hình học tập của học sinh dần cải thiện.","effects":{"happiness":5}}]},
-{"id":"edu_tutor","job":"education","minAge":18,"maxAge":62,"once":false,"text":"Nhiều phụ huynh muốn bạn mở lớp bồi dưỡng ngoài giờ.","choices":[
- {"label":"Mở lớp nhỏ chất lượng cao","result":"Học sinh tiến bộ nhanh, thu nhập của bạn cải thiện rõ.","effects":{"money":55,"health":-3,"happiness":4}},
- {"label":"Giữ nguyên lịch giảng dạy","result":"Bạn có thêm thời gian bên gia đình và đọc sách.","effects":{"happiness":7,"smarts":3}}]},
-{"id":"edu_curriculum","job":"education","minAge":18,"maxAge":62,"once":false,"text":"Bộ phận chuyên môn mời bạn biên soạn tài liệu giảng dạy mới.","choices":[
- {"label":"Dồn tâm huyết viết sách","result":"Sách được đón nhận và mang lại nhuận bút đều đặn.","effects":{"smarts":7,"money":60,"salaryDelta":25}},
- {"label":"Ứng dụng bài giảng số miễn phí","result":"Học trò cả nước yêu thích phương pháp của bạn.","effects":{"happiness":12,"smarts":4}}]},
-{"id":"edu_tp_school","job":"education","isTurningPoint":true,"minAge":22,"maxAge":58,"text":"Uy tín giảng dạy của bạn vang xa, một tập đoàn giáo dục muốn hợp tác lớn.","choices":[
- {"label":"Đồng sáng lập chuỗi trường học riêng","odds":0.65,"result":"Hệ thống trường mở rộng thành công, bạn trở nên rất giàu có.","effects":{"job":"Nhà sáng lập giáo dục","money":900,"salaryDelta":200,"happiness":16},"fail":{"result":"Chi phí mặt bằng quá cao khiến dự án lỗ nặng, bạn phải rút lui.","effects":{"jobId":null,"job":"Thất nghiệp","salary":0,"money":-160,"happiness":-16}}},
- {"label":"Nhận ghế Hiệu trưởng trường quốc tế","result":"Bạn đạt đỉnh cao sự nghiệp trong môi trường mơ ước.","effects":{"job":"Hiệu trưởng","salaryDelta":180,"happiness":14}},
- {"label":"Chuyển thành chuyên gia đào tạo trực tuyến","result":"Hàng chục nghìn học viên theo dõi bài giảng của bạn.","effects":{"money":500,"salaryDelta":110,"happiness":12}}]},
-
-{"id":"biz_client","job":"business","minAge":18,"maxAge":62,"once":false,"text":"Khách hàng lớn đòi giảm giá sâu mới chịu ký hợp đồng.","choices":[
- {"label":"Đàm phán giá trị gia tăng thay vì giảm giá","odds":0.65,"result":"Khách đồng ý ký với mức giá ban đầu!","effects":{"money":65,"salaryDelta":30,"happiness":8},"fail":{"result":"Thương vụ đổ bể phút chót.","effects":{"happiness":-7}}},
- {"label":"Chấp nhận giảm giá để giữ thị phần","result":"Bạn đạt doanh số quý nhưng biên lợi nhuận mỏng.","effects":{"money":25,"smarts":2}}]},
-{"id":"biz_networking","job":"business","minAge":18,"maxAge":62,"once":false,"text":"Có một buổi tiệc kết nối doanh nhân vào cuối tuần.","choices":[
- {"label":"Tham dự và chủ động làm quen","result":"Bạn có thêm nhiều đối tác tiềm năng.","effects":{"money":30,"happiness":5,"looks":2}},
- {"label":"Ở nhà nghỉ ngơi","result":"Bạn nạp lại năng lượng cho tuần mới.","effects":{"health":4}}]},
-{"id":"biz_rival","job":"business","minAge":18,"maxAge":62,"once":false,"text":"Đối thủ tung chương trình khuyến mãi cực sốc cạnh tranh trực tiếp.","choices":[
- {"label":"Tập trung chăm sóc khách hàng trung thành","result":"Khách cũ vẫn tin tưởng lựa chọn dịch vụ của bạn.","effects":{"salaryDelta":20,"happiness":6}},
- {"label":"Chạy chiến dịch phản công mạnh mẽ","odds":0.55,"result":"Bạn giành lại thị phần ấn tượng.","effects":{"money":80,"happiness":8},"fail":{"result":"Đốt tiền quảng cáo nhưng hiệu quả thấp.","effects":{"money":-45,"happiness":-8}}}]},
-{"id":"biz_tp_merger","job":"business","isTurningPoint":true,"minAge":22,"maxAge":58,"text":"Cơ hội thâu tóm một công ty nhỏ cùng ngành đang ở ngay trước mắt!","choices":[
- {"label":"Vay vốn thâu tóm và mở rộng","odds":0.55,"result":"Thương vụ M&A thành công vang dội, bạn lên chức Tổng Giám đốc.","effects":{"job":"Tổng Giám đốc (CEO)","money":1400,"salaryDelta":300,"happiness":18},"fail":{"result":"Gánh nặng nợ khiến bạn phá sản và rời khỏi công ty.","effects":{"jobId":null,"job":"Thất nghiệp","salary":0,"money":-250,"happiness":-20}}},
- {"label":"Nhận lời mời làm Giám đốc khu vực","result":"Vị trí an toàn với đãi ngộ cao ngất ngưởng.","effects":{"job":"Giám đốc khu vực","salaryDelta":210,"money":200,"happiness":10}},
- {"label":"Bán cổ phần rồi nghỉ xả hơi","result":"Bạn bỏ túi khoản tiền lớn và có thời gian tận hưởng.","effects":{"money":650,"happiness":16}}]},
-
-{"id":"fin_audit","job":"finance","minAge":18,"maxAge":62,"once":false,"text":"Bạn phát hiện một sai lệch số liệu nhỏ trong báo cáo quý.","choices":[
- {"label":"Báo cáo thẳng thắn và sửa ngay","result":"Lãnh đạo đánh giá rất cao tính minh bạch của bạn.","effects":{"salaryDelta":35,"happiness":6}},
- {"label":"Kiểm tra lại suốt đêm","result":"Bạn tìm ra nguyên nhân gốc rễ và được khen thưởng.","effects":{"money":40,"smarts":4,"health":-4}}]},
-{"id":"fin_crypto","job":"finance","minAge":18,"maxAge":62,"once":false,"text":"Đồng nghiệp rủ bạn tham gia một đợt đầu tư tài sản số rủi ro cao.","choices":[
- {"label":"Bỏ 80 triệu lướt sóng","odds":0.45,"result":"Bạn bắt đúng sóng và nhân ba tài khoản!","effects":{"money":160,"happiness":12},"fail":{"result":"Giá sập bất ngờ, bạn mất sạch khoản đầu tư.","effects":{"money":-80,"happiness":-12}}},
- {"label":"Phân tích kỹ rồi từ chối","result":"Bạn giữ vững kỷ luật quản lý rủi ro.","effects":{"smarts":5,"happiness":2}}]},
-{"id":"fin_cert","job":"finance","minAge":18,"maxAge":62,"once":false,"text":"Bạn dự định thi lấy chứng chỉ tài chính quốc tế (CFA).","choices":[
- {"label":"Ôn thi nghiêm túc","odds":0.7,"result":"Bạn đỗ chứng chỉ, giá trị bản thân tăng mạnh.","effects":{"smarts":10,"salaryDelta":50,"money":-25},"fail":{"result":"Thi trượt sát nút nhưng kiến thức vững hơn.","effects":{"smarts":4,"money":-25,"happiness":-5}}},
- {"label":"Để năm sau tính tiếp","result":"Bạn tránh được áp lực thi cử.","effects":{"happiness":4}}]},
-{"id":"fin_tp_fund","job":"finance","isTurningPoint":true,"minAge":22,"maxAge":58,"text":"Một cơn biến động tài chính toàn cầu ập đến. Toàn bộ thị trường chao đảo!","choices":[
- {"label":"Đặt cược ngược chiều thị trường","odds":0.5,"result":"Cú đánh lịch sử! Quỹ của bạn lãi đậm và bạn trở thành huyền thoại.","effects":{"job":"Giám đốc quỹ đầu tư","money":1800,"salaryDelta":350,"happiness":22},"fail":{"result":"Nhận định sai lầm gây thua lỗ nặng, bạn bị sa thải ngay lập tức.","effects":{"jobId":null,"job":"Thất nghiệp","salary":0,"money":-280,"happiness":-22}}},
- {"label":"Phòng hộ an toàn, bảo toàn vốn","result":"Khi đối thủ gục ngã, bạn vẫn đứng vững và được thăng chức.","effects":{"salaryDelta":180,"money":280,"happiness":12}},
- {"label":"Rút sang làm cố vấn tài chính cá nhân","result":"Cuộc sống nhẹ nhàng hơn nhiều với nguồn thu ổn định.","effects":{"job":"Cố vấn tài chính","salaryDelta":90,"health":8,"happiness":10}}]},
-
-{"id":"cre_deadline","job":"creative","minAge":18,"maxAge":62,"once":false,"text":"Khách hàng liên tục yêu cầu sửa thiết kế tới lần thứ 10 sát giờ giao bài.","choices":[
- {"label":"Kiên nhẫn chỉnh sửa tới hoàn hảo","result":"Khách cực kỳ ưng ý và giới thiệu thêm hợp đồng lớn.","effects":{"money":45,"salaryDelta":20,"health":-4}},
- {"label":"Bảo vệ quan điểm sáng tạo","odds":0.6,"result":"Khách bị thuyết phục bởi bản thiết kế ban đầu!","effects":{"happiness":10,"smarts":3},"fail":{"result":"Khách khó chịu và hủy hợp đồng phụ.","effects":{"money":-20,"happiness":-8}}}]},
-{"id":"cre_award","job":"creative","minAge":18,"maxAge":62,"once":false,"text":"Một giải thưởng thiết kế quốc gia đang mở cổng dự thi.","choices":[
- {"label":"Gửi tác phẩm tâm đắc nhất","odds":0.55,"result":"Bạn giành giải thưởng danh giá!","effects":{"money":60,"happiness":14,"looks":3},"fail":{"result":"Chưa có giải nhưng hồ sơ năng lực đẹp hơn hẳn.","effects":{"smarts":3,"happiness":-3}}},
- {"label":"Bỏ qua vì bận dự án","result":"Bạn hoàn thành công việc đúng hạn.","effects":{"money":20}}]},
-{"id":"cre_burnout","job":"creative","minAge":18,"maxAge":62,"once":false,"text":"Bạn rơi vào trạng thái bí ý tưởng kéo dài.","choices":[
- {"label":"Đi bảo tàng và cà phê đổi gió","result":"Cảm hứng ùa về bất ngờ.","effects":{"happiness":10,"money":-10}},
- {"label":"Học thêm công cụ thiết kế mới","result":"Kỹ năng hiện đại hơn giúp bạn làm việc nhanh gấp đôi.","effects":{"smarts":6,"salaryDelta":20}}]},
-{"id":"cre_tp_viral","job":"creative","isTurningPoint":true,"minAge":22,"maxAge":58,"text":"Bộ nhận diện thương hiệu do bạn sáng tạo bỗng trở thành biểu tượng văn hóa!","choices":[
- {"label":"Thành lập agency sáng tạo riêng","odds":0.65,"result":"Hàng loạt thương hiệu lớn xếp hàng mời bạn hợp tác.","effects":{"job":"Giám đốc sáng tạo","money":1000,"salaryDelta":220,"happiness":20},"fail":{"result":"Vận hành agency quá tải khiến bạn mất khách và phải đóng cửa.","effects":{"jobId":null,"job":"Thất nghiệp","salary":0,"money":-150,"happiness":-16}}},
- {"label":"Nhận lời mời sang studio quốc tế","result":"Bạn vươn tầm thế giới với đãi ngộ khủng.","effects":{"money":550,"salaryDelta":190,"happiness":14}},
- {"label":"Bán bộ sưu tập tác phẩm độc bản","result":"Bạn thu về khoản tiền lớn và tự do sáng tác.","effects":{"money":720,"happiness":18}}]},
-
-{"id":"eng_site","job":"engineering","minAge":18,"maxAge":62,"once":false,"text":"Công trường gặp đợt mưa bão lớn khiến tiến độ có nguy cơ chậm trễ.","choices":[
- {"label":"Trực tiếp giám sát gia cố an toàn","result":"Công trình an toàn tuyệt đối, chủ đầu tư khen ngợi.","effects":{"money":40,"salaryDelta":25,"health":-5}},
- {"label":"Điều chỉnh lại kế hoạch thi công","result":"Mọi việc vẫn đúng hạn mà công nhân không quá vất vả.","effects":{"smarts":4,"happiness":5}}]},
-{"id":"eng_safety","job":"engineering","minAge":18,"maxAge":62,"once":false,"text":"Bạn phát hiện một lô vật tư chưa đạt chuẩn chất lượng.","choices":[
- {"label":"Yêu cầu thay thế toàn bộ","result":"Uy tín nghề nghiệp của bạn tăng cao.","effects":{"happiness":10,"salaryDelta":20}},
- {"label":"Báo cáo ban quản lý xử lý","result":"Công ty cảm kích vì giúp tránh rủi ro lớn.","effects":{"money":35,"smarts":3}}]},
-{"id":"eng_blueprint","job":"engineering","minAge":18,"maxAge":62,"once":false,"text":"Bạn nghĩ ra giải pháp kết cấu tiết kiệm 15% chi phí xây dựng.","choices":[
- {"label":"Trình bày trước hội đồng kỹ thuật","result":"Sáng kiến được áp dụng và bạn nhận thưởng lớn.","effects":{"money":70,"smarts":5,"salaryDelta":30}},
- {"label":"Giữ lại cho dự án tiếp theo","result":"Bạn tiếp tục hoàn thiện bản vẽ kỹ hơn.","effects":{"smarts":4}}]},
-{"id":"eng_tp_mega","job":"engineering","isTurningPoint":true,"minAge":22,"maxAge":58,"text":"Bạn được chọn làm Kỹ sư trưởng cho siêu dự án cầu đường mang tính biểu tượng!","choices":[
- {"label":"Nhận trách nhiệm dẫn dắt toàn dự án","odds":0.68,"result":"Công trình hoàn thành ngoạn mục! Tên tuổi bạn đi vào lịch sử ngành.","effects":{"job":"Tổng kỹ sư dự án","money":950,"salaryDelta":230,"happiness":18},"fail":{"result":"Sự cố kỹ thuật nghiêm trọng khiến dự án đình trệ và bạn mất chức.","effects":{"jobId":null,"job":"Thất nghiệp","salary":0,"money":-180,"happiness":-18}}},
- {"label":"Tách ra mở nhà thầu riêng","result":"Nhờ danh tiếng sẵn có, bạn trúng liên tiếp nhiều gói thầu.","effects":{"job":"Chủ thầu xây dựng","money":1100,"salaryDelta":190,"happiness":12}},
- {"label":"Chuyển sang làm chuyên gia kiểm định","result":"Công việc nhẹ nhàng, thu nhập rất vững.","effects":{"job":"Chuyên gia kiểm định","salaryDelta":130,"health":6}}]},
-
-{"id":"law_case","job":"law","minAge":18,"maxAge":62,"once":false,"text":"Bạn nhận một vụ kiện dân sự phức tạp giữa hai gia đình.","choices":[
- {"label":"Nghiên cứu kỹ hồ sơ và hòa giải","result":"Hai bên đạt thỏa thuận êm đẹp, bạn được trả thù lao hậu hĩnh.","effects":{"money":50,"happiness":8,"smarts":4}},
- {"label":"Đưa ra tòa tranh tụng quyết liệt","odds":0.65,"result":"Bạn thắng kiện thuyết phục!","effects":{"money":75,"salaryDelta":30,"happiness":6},"fail":{"result":"Kết quả không như mong đợi.","effects":{"happiness":-8}}}]},
-{"id":"law_probono","job":"law","minAge":18,"maxAge":62,"once":false,"text":"Một người lao động nghèo tìm đến nhờ bạn trợ giúp pháp lý miễn phí.","choices":[
- {"label":"Nhận bảo vệ miễn phí","result":"Bạn giúp họ đòi lại công lý và được báo chí ca ngợi.","effects":{"happiness":14,"smarts":3}},
- {"label":"Hướng dẫn họ tự nộp đơn đúng luật","result":"Họ rất cảm kích sự tận tình của bạn.","effects":{"happiness":6}}]},
-{"id":"law_contract","job":"law","minAge":18,"maxAge":62,"once":false,"text":"Một doanh nghiệp lớn thuê bạn rà soát bộ hợp đồng xuất khẩu.","choices":[
- {"label":"Soát kỹ từng điều khoản","result":"Bạn chặn đứng một điều khoản bất lợi trị giá hàng tỷ đồng.","effects":{"money":80,"salaryDelta":25,"health":-3}},
- {"label":"Phối hợp cùng trợ lý chia nhỏ việc","result":"Hoàn thành đúng hạn mà vẫn còn sức khỏe.","effects":{"money":40,"happiness":4}}]},
-{"id":"law_tp_trial","job":"law","isTurningPoint":true,"minAge":22,"maxAge":58,"text":"Bạn được mời đại diện trong một vụ kiện kinh tế chấn động cả nước!","choices":[
- {"label":"Nhận vụ án để khẳng định tên tuổi","odds":0.6,"result":"Bạn thắng kiện vẻ vang và được mời làm Luật sư thành viên (Partner)!","effects":{"job":"Luật sư thành viên (Partner)","money":1250,"salaryDelta":290,"happiness":18},"fail":{"result":"Áp lực dư luận quá lớn và thua kiện khiến bạn mất uy tín, rời hãng luật.","effects":{"jobId":null,"job":"Thất nghiệp","salary":0,"money":-200,"happiness":-20}}},
- {"label":"Mở văn phòng luật riêng","result":"Khách hàng doanh nghiệp tìm đến bạn nườm nượp.","effects":{"job":"Trưởng văn phòng luật","money":880,"salaryDelta":210,"happiness":14}},
- {"label":"Chuyển sang làm cố vấn pháp chế tập đoàn","result":"Chế độ tốt, giờ giấc ổn định hơn nhiều.","effects":{"job":"Giám đốc pháp chế","salaryDelta":160,"health":6}}]},
-
-{"id":"media_trend","job":"media","minAge":18,"maxAge":62,"once":false,"text":"Một trào lưu mạng xã hội mới bất ngờ bùng nổ chỉ sau một đêm.","choices":[
- {"label":"Bắt trend sản xuất video ngay","odds":0.65,"result":"Video triệu view giúp bạn nhận thêm nhiều hợp đồng quảng cáo.","effects":{"money":60,"happiness":10,"looks":2},"fail":{"result":"Nội dung không hợp thị hiếu, phản hồi khá trái chiều.","effects":{"happiness":-7}}},
- {"label":"Giữ phong cách nội dung riêng","result":"Tệp khán giả trung thành tiếp tục ủng hộ bạn.","effects":{"happiness":6,"salaryDelta":20}}]},
-{"id":"media_event","job":"media","minAge":18,"maxAge":62,"once":false,"text":"Bạn được mời dẫn chương trình/phụ trách truyền thông cho một sự kiện lớn.","choices":[
- {"label":"Nhận lời chuẩn bị chu đáo","result":"Sự kiện thành công rực rỡ, danh tiếng bạn tăng mạnh.","effects":{"money":55,"looks":3,"happiness":8}},
- {"label":"Lùi về hậu trường điều phối","result":"Bạn rèn được kỹ năng quản lý ê-kíp.","effects":{"smarts":4,"money":35}}]},
-{"id":"media_rumor","job":"media","minAge":18,"maxAge":62,"once":false,"text":"Một tin đồn thất thiệt về bạn bất ngờ lan truyền trên mạng.","choices":[
- {"label":"Lên tiếng minh bạch bằng bằng chứng","result":"Cộng đồng mạng quay xe ủng hộ bạn nhiệt tình.","effects":{"happiness":10,"salaryDelta":20}},
- {"label":"Im lặng chờ sóng gió qua đi","result":"Mọi chuyện dần lắng xuống sau vài tuần.","effects":{"happiness":-3}}]},
-{"id":"media_tp_fame","job":"media","isTurningPoint":true,"minAge":22,"maxAge":58,"text":"Chiến dịch nội dung của bạn tạo hiệu ứng bùng nổ, bạn bất ngờ nổi tiếng toàn quốc!","choices":[
- {"label":"Tận dụng hào quang, ký loạt hợp đồng lớn","odds":0.65,"result":"Bạn trở thành gương mặt đại diện đắt giá, thu nhập tăng vọt!","effects":{"job":"Ngôi sao / KOL hàng đầu","money":1300,"salaryDelta":260,"happiness":16,"looks":4},"fail":{"result":"Scandal truyền thông ập đến khiến nhãn hàng đồng loạt hủy hợp đồng.","effects":{"jobId":null,"job":"Thất nghiệp","salary":0,"money":-200,"happiness":-20}}},
- {"label":"Thành lập công ty sản xuất truyền thông","result":"Bạn đứng sau hàng loạt chương trình ăn khách.","effects":{"job":"Nhà sản xuất truyền thông","money":920,"salaryDelta":210,"happiness":14}},
- {"label":"Rút lui kín tiếng, làm biên tập tự do","result":"Bạn giữ được sự bình yên và tài sản vững chắc.","effects":{"money":480,"happiness":16,"health":6}}]},
-
-{"id":"fb_recipe","job":"fb","minAge":18,"maxAge":62,"once":false,"text":"Bạn thử nghiệm một món ăn/thức uống mới cho thực đơn.","choices":[
- {"label":"Mời khách quen ăn thử miễn phí","result":"Khách khen nức nở, món mới nhanh chóng cháy hàng.","effects":{"money":35,"salaryDelta":20,"happiness":10}},
- {"label":"Đăng công thức lên mạng xã hội","result":"Nhiều người tìm đến quán để thưởng thức.","effects":{"money":45,"happiness":6}}]},
-{"id":"fb_supply","job":"fb","minAge":18,"maxAge":62,"once":false,"text":"Nguồn nguyên liệu tươi tăng giá đột ngột vì thời tiết xấu.","choices":[
- {"label":"Tìm trực tiếp nông trại địa phương","result":"Nguyên liệu vừa tươi hơn vừa giữ được giá tốt.","effects":{"money":25,"smarts":4,"health":2}},
- {"label":"Giữ chất lượng, điều chỉnh nhẹ giá bán","result":"Khách hiểu và vẫn ủng hộ quán đều đặn.","effects":{"happiness":4,"money":10}}]},
-{"id":"fb_rush","job":"fb","minAge":18,"maxAge":62,"once":false,"text":"Dịp lễ lượng khách đổ về đông gấp ba ngày thường.","choices":[
- {"label":"Xắn tay đứng bếp cùng cả đội","result":"Doanh thu kỷ lục dù chân tay rã rời.","effects":{"money":60,"health":-6,"happiness":5}},
- {"label":"Thuê thêm nhân sự thời vụ","result":"Dịch vụ trơn tru, mọi người đều vui vẻ.","effects":{"money":35,"happiness":8}}]},
-{"id":"fb_tp_chain","job":"fb","isTurningPoint":true,"minAge":22,"maxAge":58,"text":"Món đặc trưng của bạn lọt top ẩm thực được yêu thích, nhà đầu tư muốn mở chuỗi nhượng quyền!","choices":[
- {"label":"Nhận vốn, mở rộng chuỗi toàn quốc","odds":0.6,"result":"Chuỗi cửa hàng bùng nổ với hàng chục chi nhánh thành công!","effects":{"job":"Chủ chuỗi F&B","money":1100,"salaryDelta":240,"happiness":18},"fail":{"result":"Mở rộng quá nóng khiến chất lượng đi xuống, bạn phải đóng cửa và chịu lỗ.","effects":{"jobId":null,"job":"Thất nghiệp","salary":0,"money":-180,"happiness":-18}}},
- {"label":"Giữ mô hình nhỏ tinh gọn, nâng tầm cao cấp","result":"Khách đặt bàn trước cả tháng, lợi nhuận cực cao.","effects":{"job":"Bếp trưởng / Chủ nhà hàng","money":680,"salaryDelta":160,"happiness":16}},
- {"label":"Bán thương hiệu và công thức độc quyền","result":"Bạn thu về khoản tiền lớn để an nhàn.","effects":{"money":800,"happiness":18}}]}
-]}
+{
+  "events": [
+    {
+      "id": "first_step",
+      "text": "Bạn đang tập đi.",
+      "choices": [
+        {
+          "label": "Tự đứng dậy bước tiếp",
+          "result": "Bạn ngã vài lần rồi đi được.",
+          "effects": {
+            "health": 3,
+            "happiness": 5
+          }
+        },
+        {
+          "label": "Khóc đòi bế",
+          "result": "Bạn được cưng nựng cả ngày.",
+          "effects": {
+            "happiness": 8,
+            "health": -2
+          }
+        }
+      ],
+      "minAge": 1,
+      "maxAge": 2
+    },
+    {
+      "id": "kindergarten",
+      "category": "edu",
+      "text": "Bạn bắt đầu đi nhà trẻ.",
+      "choices": [
+        {
+          "label": "Hòa đồng với các bạn",
+          "result": "Bạn thích nghi rất nhanh.",
+          "effects": {
+            "educationLevel": "Mẫu giáo",
+            "happiness": 8
+          }
+        },
+        {
+          "label": "Khóc nhè đòi về",
+          "result": "Phải mất vài tuần bạn mới quen.",
+          "effects": {
+            "educationLevel": "Mẫu giáo",
+            "happiness": -3
+          }
+        }
+      ],
+      "minAge": 3,
+      "maxAge": 4
+    },
+    {
+      "id": "school",
+      "category": "edu",
+      "text": "Ngày đầu tiên đi học lớp 1.",
+      "choices": [
+        {
+          "label": "Chăm chú nghe giảng",
+          "result": "Cô giáo khen bạn.",
+          "effects": {
+            "educationLevel": "Tiểu học",
+            "school": "Trường Tiểu học",
+            "smarts": 8
+          }
+        },
+        {
+          "label": "Kết bạn và nghịch ngợm",
+          "result": "Bạn có cả một hội bạn thân.",
+          "effects": {
+            "educationLevel": "Tiểu học",
+            "school": "Trường Tiểu học",
+            "happiness": 10,
+            "smarts": -2
+          }
+        }
+      ],
+      "minAge": 6,
+      "maxAge": 7
+    },
+    {
+      "id": "primary_monitor",
+      "minAge": 7,
+      "maxAge": 11,
+      "category": "edu",
+      "text": "Cô giáo muốn bầu bạn làm lớp trưởng.",
+      "choices": [
+        {
+          "label": "Nhận nhiệm vụ",
+          "result": "Bạn rèn được tính tự giác và được bạn bè quý mến.",
+          "effects": {
+            "smarts": 5,
+            "happiness": 6
+          }
+        },
+        {
+          "label": "Nhường cho bạn khác",
+          "result": "Bạn có thêm thời gian vui chơi thoải mái.",
+          "effects": {
+            "happiness": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "talent",
+      "minAge": 7,
+      "maxAge": 12,
+      "category": "edu",
+      "text": "Trường mở câu lạc bộ năng khiếu.",
+      "choices": [
+        {
+          "label": "Tham gia đội tuyển toán",
+          "result": "Tư duy logic của bạn tiến bộ rõ rệt.",
+          "effects": {
+            "smarts": 7,
+            "happiness": 2
+          }
+        },
+        {
+          "label": "Tham gia lớp vẽ & âm nhạc",
+          "result": "Bạn khám phá ra khiếu nghệ thuật của mình.",
+          "effects": {
+            "happiness": 8,
+            "looks": 3
+          }
+        },
+        {
+          "label": "Gia nhập đội bóng đá",
+          "result": "Bạn khỏe mạnh và nhanh nhẹn hơn nhiều.",
+          "effects": {
+            "health": 6,
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "wallet",
+      "minAge": 8,
+      "maxAge": 16,
+      "text": "Bạn nhặt được một chiếc ví.",
+      "choices": [
+        {
+          "label": "Trả lại người mất",
+          "result": "Bạn được tuyên dương.",
+          "effects": {
+            "happiness": 10
+          }
+        },
+        {
+          "label": "Giữ lại",
+          "result": "Có tiền nhưng bạn áy náy.",
+          "effects": {
+            "money": 2,
+            "happiness": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "middle_school",
+      "category": "edu",
+      "text": "Bạn chính thức bước vào bậc THCS (Cấp 2) với nhiều môn học mới.",
+      "choices": [
+        {
+          "label": "Tập trung học các môn tự nhiên",
+          "result": "Nền tảng tư duy phân tích của bạn rất vững.",
+          "effects": {
+            "educationLevel": "THCS",
+            "school": "Trường THCS",
+            "smarts": 8
+          }
+        },
+        {
+          "label": "Yêu thích văn chương & ngoại ngữ",
+          "result": "Bạn diễn đạt lưu loát và tự tin hơn.",
+          "effects": {
+            "educationLevel": "THCS",
+            "school": "Trường THCS",
+            "smarts": 5,
+            "happiness": 5
+          }
+        }
+      ],
+      "minAge": 11,
+      "maxAge": 12
+    },
+    {
+      "id": "school_contest",
+      "minAge": 10,
+      "maxAge": 17,
+      "category": "edu",
+      "text": "Nhà trường tổ chức cuộc thi học sinh giỏi cấp thành phố.",
+      "choices": [
+        {
+          "label": "Ôn luyện nghiêm túc",
+          "odds": 0.65,
+          "result": "Bạn đạt giải cao và nhận học bổng nhỏ.",
+          "effects": {
+            "smarts": 9,
+            "money": 10,
+            "happiness": 6
+          },
+          "fail": {
+            "result": "Bạn không đạt giải nhưng học được rất nhiều.",
+            "effects": {
+              "smarts": 5,
+              "happiness": -3
+            }
+          }
+        },
+        {
+          "label": "Bỏ qua để vui chơi",
+          "result": "Bạn có một kỳ nghỉ thư giãn.",
+          "effects": {
+            "happiness": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "pet_adopt",
+      "minAge": 8,
+      "maxAge": 60,
+      "once": false,
+      "text": "Bạn gặp một chú mèo đi lạc nhỏ nhắn ngoài ngõ.",
+      "choices": [
+        {
+          "label": "Đem về nuôi dưỡng",
+          "result": "Mỗi ngày về nhà đều có tiếng kêu chào đón ấm áp.",
+          "effects": {
+            "happiness": 11,
+            "money": -5
+          }
+        },
+        {
+          "label": "Nhờ người tốt nhận nuôi",
+          "result": "Chú mèo sớm tìm được mái ấm mới.",
+          "effects": {
+            "happiness": 4
+          },
+          "results": [
+            "Bạn nhờ người quen yêu động vật nhận nuôi. Chú mèo được chăm bẵm béo tròn ở nhà mới.",
+            "Bạn gửi thông tin lên hội cứu hộ. Chỉ vài tiếng sau đã có gia đình tốt bụng tới đón chú mèo về."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "highschool_exam",
+      "at": 15,
+      "category": "edu",
+      "text": "Kỳ thi chuyển cấp vào THPT (Cấp 3) đang đến gần.",
+      "choices": [
+        {
+          "label": "Ôn thi ngày đêm vào trường chuyên",
+          "result": "Bạn đỗ trường chuyên với điểm cao.",
+          "effects": {
+            "educationLevel": "THPT",
+            "school": "Trường THPT Chuyên",
+            "smarts": 10,
+            "health": -3
+          }
+        },
+        {
+          "label": "Học vừa sức ở trường gần nhà",
+          "result": "Bạn vào được ngôi trường gần nhà vui vẻ.",
+          "effects": {
+            "educationLevel": "THPT",
+            "school": "Trường THPT",
+            "happiness": 5,
+            "smarts": 3
+          }
+        },
+        {
+          "label": "Nghỉ học sớm đi làm F&B",
+          "result": "Bạn rời ghế nhà trường sớm để kiếm tiền phụ gia đình.",
+          "effects": {
+            "jobId": "fb",
+            "job": "F&B / Nông nghiệp",
+            "salary": 95,
+            "happiness": -2
+          },
+          "setFlag": "dropout"
+        }
+      ]
+    },
+    {
+      "id": "smoke",
+      "text": "Bạn bè rủ bạn thử hút thuốc.",
+      "choices": [
+        {
+          "label": "Từ chối",
+          "result": "Bạn đi đá bóng thay vào đó.",
+          "effects": {
+            "health": 6
+          },
+          "results": [
+            "Bạn dứt khoát từ chối và đi đá bóng. Vài năm sau bạn bè nể phục vì bạn giữ được thể lực rất tốt.",
+            "Bạn lắc đầu bỏ qua. Tuy có người trêu chọc nhưng phổi bạn luôn khỏe mạnh."
+          ]
+        },
+        {
+          "label": "Thử một điếu",
+          "result": "Bạn bắt đầu hút thuốc.",
+          "effects": {
+            "health": -8,
+            "happiness": 3
+          },
+          "setFlag": "smoker"
+        }
+      ],
+      "minAge": 14,
+      "maxAge": 17
+    },
+    {
+      "id": "love_teen",
+      "minAge": 16,
+      "maxAge": 19,
+      "text": "Bạn có tình cảm đầu đời với một người bạn cùng lớp.",
+      "choices": [
+        {
+          "label": "Mạnh dạn tỏ tình",
+          "odds": 0.6,
+          "result": "Hai bạn có một mối tình học trò trong sáng.",
+          "effects": {
+            "happiness": 12,
+            "looks": 2
+          },
+          "fail": {
+            "result": "Bạn bị từ chối nhẹ nhàng.",
+            "effects": {
+              "happiness": -8
+            }
+          }
+        },
+        {
+          "label": "Giữ kín trong lòng",
+          "result": "Bạn tập trung vào việc học.",
+          "effects": {
+            "smarts": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "university",
+      "at": 18,
+      "notFlag": "dropout",
+      "category": "edu",
+      "text": "Tốt nghiệp cấp 3! Bạn chọn ngã rẽ nào?",
+      "choices": [
+        {
+          "label": "Tự chọn 1 trong 10 trường ĐH (Y, Luật, Kỹ thuật, Sư phạm...)",
+          "result": "Bạn mở danh sách tuyển sinh để chọn đúng ngành mơ ước.",
+          "effects": {
+            "openEdu": true,
+            "smarts": 4
+          }
+        },
+        {
+          "label": "Xét tuyển ĐH Công nghệ (4 năm)",
+          "result": "Bạn nhập học ĐH Công nghệ với nhiều hoài bão.",
+          "effects": {
+            "enroll": {
+              "type": "uni",
+              "major": "it"
+            },
+            "smarts": 8
+          }
+        },
+        {
+          "label": "Học Cao đẳng / Nghề Ẩm thực (2 năm)",
+          "result": "Bạn học thực hành nhanh để sớm ra nghề.",
+          "effects": {
+            "enroll": {
+              "type": "college",
+              "major": "fb"
+            },
+            "smarts": 3
+          }
+        },
+        {
+          "label": "Đi làm F&B ngay chưa học tiếp",
+          "result": "Bạn bắt đầu đi làm sớm để tự lập tài chính.",
+          "effects": {
+            "jobId": "fb",
+            "job": "F&B / Nông nghiệp",
+            "salary": 115,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_scholarship",
+      "minAge": 19,
+      "maxAge": 28,
+      "studying": true,
+      "once": false,
+      "category": "edu",
+      "text": "Trường mở xét học bổng khuyến khích học tập kỳ này.",
+      "choices": [
+        {
+          "label": "Cày bài ngày đêm để đạt điểm A",
+          "odds": 0.65,
+          "result": "Bạn giành học bổng và được miễn giảm một khoản học phí!",
+          "effects": {
+            "money": 30,
+            "smarts": 6,
+            "happiness": 8,
+            "health": -3
+          },
+          "fail": {
+            "result": "Điểm thiếu một chút nhưng kiến thức vững hơn hẳn.",
+            "effects": {
+              "smarts": 4,
+              "happiness": -3
+            }
+          }
+        },
+        {
+          "label": "Học đều đặn để giữ sức khỏe",
+          "result": "Bạn cân bằng tốt giữa học tập và nghỉ ngơi.",
+          "effects": {
+            "health": 4,
+            "happiness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_retake",
+      "minAge": 19,
+      "maxAge": 28,
+      "studying": true,
+      "once": false,
+      "category": "edu",
+      "text": "Một môn chuyên ngành khó nhằn khiến bạn có nguy cơ nợ môn!",
+      "choices": [
+        {
+          "label": "Nhờ bạn giỏi kèm và ôn gấp",
+          "odds": 0.7,
+          "result": "Bạn qua môn ngoạn mục!",
+          "effects": {
+            "smarts": 5,
+            "happiness": 6
+          },
+          "fail": {
+            "result": "Phải đóng tiền học lại vào kỳ sau.",
+            "effects": {
+              "money": -12,
+              "happiness": -7
+            }
+          }
+        },
+        {
+          "label": "Đăng ký lớp học phụ đạo",
+          "result": "Mất chút học phí nhưng bạn nắm chắc kiến thức.",
+          "effects": {
+            "money": -8,
+            "smarts": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_internship",
+      "minAge": 20,
+      "maxAge": 28,
+      "studying": true,
+      "category": "edu",
+      "text": "Doanh nghiệp mở đợt tuyển thực tập sinh đúng chuyên ngành bạn đang học.",
+      "choices": [
+        {
+          "label": "Nộp đơn thực tập tích lũy kinh nghiệm",
+          "result": "Bạn học được quy trình làm việc thực tế và có phụ cấp.",
+          "effects": {
+            "money": 25,
+            "smarts": 6,
+            "happiness": 4
+          }
+        },
+        {
+          "label": "Ở trường làm nghiên cứu cùng giảng viên",
+          "result": "Kỹ năng học thuật của bạn tiến bộ rõ rệt.",
+          "effects": {
+            "smarts": 9,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_thesis",
+      "minAge": 21,
+      "maxAge": 30,
+      "studying": true,
+      "category": "edu",
+      "text": "Đã đến kỳ bảo vệ đồ án / khóa luận tốt nghiệp quan trọng!",
+      "choices": [
+        {
+          "label": "Làm đề tài mới lạ, táo bạo",
+          "odds": 0.68,
+          "result": "Hội đồng khen ngợi hết lời, bạn đạt điểm xuất sắc!",
+          "effects": {
+            "smarts": 10,
+            "happiness": 12,
+            "money": 15
+          },
+          "fail": {
+            "result": "Hội đồng góp ý khá gắt nhưng bạn vẫn bảo vệ đạt.",
+            "effects": {
+              "smarts": 4,
+              "happiness": -4
+            }
+          }
+        },
+        {
+          "label": "Chọn đề tài an toàn, chắc chắn",
+          "result": "Bạn hoàn thành đúng tiến độ một cách nhẹ nhàng.",
+          "effects": {
+            "smarts": 5,
+            "happiness": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "grad_seminar",
+      "minAge": 24,
+      "maxAge": 45,
+      "studying": true,
+      "flag": "uni",
+      "category": "edu",
+      "text": "Bạn được mời báo cáo tham luận tại hội thảo học thuật chuyên ngành.",
+      "choices": [
+        {
+          "label": "Tự tin thuyết trình trước hội đồng",
+          "result": "Bài nghiên cứu nhận được đánh giá cao và mở ra nhiều mối quan hệ.",
+          "effects": {
+            "smarts": 8,
+            "happiness": 9,
+            "money": 20
+          }
+        },
+        {
+          "label": "Gửi bài đăng kỷ yếu thay vì lên sân khấu",
+          "result": "Bạn hoàn thành tốt chỉ tiêu nghiên cứu.",
+          "effects": {
+            "smarts": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "first_career_fair",
+      "minAge": 20,
+      "maxAge": 26,
+      "flag": "uni",
+      "notFlag": "worker",
+      "category": "edu",
+      "text": "Ngày hội việc làm sinh viên diễn ra sôi nổi. Bạn muốn thử sức ở mảng nào trước?",
+      "choices": [
+        {
+          "label": "Thực tập ngành Công nghệ thông tin",
+          "result": "Bạn sớm tiếp cận dự án phần mềm thực tế.",
+          "effects": {
+            "jobId": "it",
+            "job": "Công nghệ thông tin",
+            "salary": 200
+          }
+        },
+        {
+          "label": "Thực tập ngành Kinh doanh",
+          "result": "Bạn bắt đầu rèn kỹ năng bán hàng và đàm phán.",
+          "effects": {
+            "jobId": "business",
+            "job": "Kinh doanh",
+            "salary": 180
+          }
+        },
+        {
+          "label": "Chờ tốt nghiệp rồi chọn ngành đúng bằng",
+          "result": "Bạn dành toàn tâm cho việc học và lấy bằng đẹp.",
+          "effects": {
+            "smarts": 6,
+            "happiness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "solo_travel",
+      "minAge": 20,
+      "maxAge": 45,
+      "once": false,
+      "text": "Bạn có vài ngày nghỉ và nảy ra ý định đi du lịch một mình.",
+      "choices": [
+        {
+          "label": "Xách ba lô đi xa",
+          "result": "Chuyến đi giúp bạn mở mang tầm mắt và nạp lại năng lượng.",
+          "effects": {
+            "money": -25,
+            "happiness": 13,
+            "health": 3
+          }
+        },
+        {
+          "label": "Nghỉ ngơi tại nhà",
+          "result": "Bạn tiết kiệm được chi phí và ngủ đủ giấc.",
+          "effects": {
+            "health": 4,
+            "money": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "sports_injury",
+      "minAge": 18,
+      "maxAge": 55,
+      "once": false,
+      "text": "Trong một buổi chơi thể thao, bạn bị trật khớp chân khá đau.",
+      "choices": [
+        {
+          "label": "Đi khám và vật lý trị liệu",
+          "result": "Bạn hồi phục hoàn toàn sau vài tuần.",
+          "effects": {
+            "money": -18,
+            "health": 2
+          }
+        },
+        {
+          "label": "Tự dán cao ở nhà",
+          "odds": 0.55,
+          "result": "May mắn là chân bạn lành nhanh.",
+          "effects": {
+            "health": -3
+          },
+          "fail": {
+            "result": "Chấn thương tái phát nặng hơn.",
+            "effects": {
+              "health": -14,
+              "happiness": -6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "masters",
+      "minAge": 24,
+      "maxAge": 36,
+      "flag": "uni",
+      "notFlag": "master",
+      "category": "edu",
+      "text": "Một giáo sư đánh giá cao năng lực của bạn và khuyên bạn nên học nâng cao.",
+      "choices": [
+        {
+          "label": "Đăng ký Thạc sĩ trong mục Học vấn",
+          "result": "Bạn càng có động lực chinh phục tấm bằng cao hơn.",
+          "effects": {
+            "smarts": 6,
+            "happiness": 4
+          }
+        },
+        {
+          "label": "Tập trung đi làm kiếm tiền",
+          "result": "Bạn tích lũy thêm kinh nghiệm thực tế.",
+          "effects": {
+            "salaryDelta": 30,
+            "money": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "scam_call",
+      "minAge": 22,
+      "maxAge": 75,
+      "once": false,
+      "text": "Một số lạ gọi tới tự xưng là cơ quan chức năng yêu cầu chuyển tiền xác minh.",
+      "choices": [
+        {
+          "label": "Cúp máy và báo cảnh sát",
+          "result": "Bạn tránh được một vụ lừa đảo tinh vi.",
+          "effects": {
+            "smarts": 3,
+            "happiness": 4
+          }
+        },
+        {
+          "label": "Hoang mang làm theo",
+          "result": "Bạn mất một khoản tiền oan và rất bực bội.",
+          "effects": {
+            "money": -60,
+            "happiness": -14
+          }
+        }
+      ]
+    },
+    {
+      "id": "stock_wave",
+      "minAge": 24,
+      "maxAge": 60,
+      "once": false,
+      "text": "Thị trường chứng khoán đang nóng lên từng ngày, ai cũng bàn tán.",
+      "choices": [
+        {
+          "label": "Đầu tư 100 triệu",
+          "odds": 0.5,
+          "result": "Bạn chốt lời đúng đỉnh và thu về khoản lãi khá.",
+          "effects": {
+            "money": 180,
+            "happiness": 10
+          },
+          "fail": {
+            "result": "Thị trường lao dốc khiến bạn lỗ nặng.",
+            "effects": {
+              "money": -100,
+              "happiness": -12
+            }
+          }
+        },
+        {
+          "label": "Gửi tiết kiệm an toàn",
+          "result": "Bạn nhận lãi ổn định mà không mất ngủ.",
+          "effects": {
+            "money": 15,
+            "happiness": 2
+          }
+        },
+        {
+          "label": "Đứng ngoài quan sát",
+          "result": "Bạn học thêm kiến thức tài chính mà không rủi ro.",
+          "effects": {
+            "smarts": 3
+          },
+          "results": [
+            "Bạn đứng ngoài quan sát. Tháng sau thị trường rung lắc mạnh, nhiều người tiếc nuối vì vào đỉnh.",
+            "Bạn không xuống tiền. Cuối năm nhìn bảng điện tăng dựng đứng, bạn tự nhủ lần sau sẽ chuẩn bị kỹ hơn."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old_friend",
+      "minAge": 25,
+      "maxAge": 60,
+      "once": false,
+      "text": "Người bạn thân hồi cấp 3 rủ bạn đi họp lớp cuối tuần.",
+      "choices": [
+        {
+          "label": "Đi cùng và ôn chuyện cũ",
+          "result": "Cả nhóm cười nói tới khuya, tinh thần phấn chấn hẳn.",
+          "effects": {
+            "happiness": 10,
+            "money": -8
+          }
+        },
+        {
+          "label": "Bận quá nên từ chối",
+          "result": "Bạn giữ được thời gian nghỉ ngơi riêng tư.",
+          "effects": {
+            "health": 2,
+            "happiness": -2
+          },
+          "results": [
+            "Bạn từ chối vì quá bận. Tối đó lướt xem ảnh cả nhóm tụ tập đông vui, bạn hơi tiếc vì lỡ hẹn.",
+            "Bạn ở nhà nghỉ ngơi cho lại sức. Bạn bè gửi lời hỏi thăm và hẹn dịp lễ sau gặp lại."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neighbor_drama",
+      "minAge": 26,
+      "maxAge": 65,
+      "once": false,
+      "text": "Hàng xóm liên tục mở loa hát karaoke đến nửa đêm.",
+      "choices": [
+        {
+          "label": "Sang nói chuyện nhẹ nhàng",
+          "odds": 0.7,
+          "result": "Họ xin lỗi và giảm âm lượng ngay.",
+          "effects": {
+            "happiness": 6
+          },
+          "fail": {
+            "result": "Hai bên lời qua tiếng lại khó chịu.",
+            "effects": {
+              "happiness": -9
+            }
+          }
+        },
+        {
+          "label": "Đeo tai nghe chống ồn",
+          "result": "Bạn chọn cách nhẫn nhịn cho yên chuyện.",
+          "effects": {
+            "money": -5,
+            "happiness": 2
+          }
+        },
+        {
+          "label": "Gọi tổ dân phố hỗ trợ",
+          "result": "Trật tự nhanh chóng được lập lại.",
+          "effects": {
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "promotion",
+      "minAge": 26,
+      "maxAge": 45,
+      "flag": "worker",
+      "text": "Sếp cân nhắc bạn cho vị trí quản lý nhóm.",
+      "choices": [
+        {
+          "label": "Nhận trọng trách",
+          "odds": 0.7,
+          "result": "Bạn trở thành quản lý với mức lương mới hấp dẫn.",
+          "effects": {
+            "salaryDelta": 100,
+            "happiness": 6,
+            "health": -4
+          },
+          "fail": {
+            "result": "Bạn chưa đủ thuyết phục trong buổi đánh giá.",
+            "effects": {
+              "happiness": -6
+            }
+          }
+        },
+        {
+          "label": "Từ chối để giữ sự thoải mái",
+          "result": "Bạn vẫn làm tốt công việc hiện tại.",
+          "effects": {
+            "happiness": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry",
+      "text": "Người bạn yêu muốn tiến tới hôn nhân.",
+      "choices": [
+        {
+          "label": "Kết hôn",
+          "result": "Một đám cưới ấm cúng.",
+          "effects": {
+            "happiness": 15,
+            "money": -100
+          },
+          "setFlag": "married"
+        },
+        {
+          "label": "Sống độc thân",
+          "result": "Bạn tận hưởng tự do.",
+          "effects": {
+            "happiness": 4,
+            "money": 30
+          },
+          "results": [
+            "Bạn chọn tiếp tục cuộc sống độc thân tự do. Nhờ đó bạn có thêm thời gian và tiền bạc chăm lo bản thân.",
+            "Bạn từ chối lời cầu hôn. Hai người chia tay êm đẹp, bạn vừa nhẹ nhõm vừa đôi chút bâng khuâng."
+          ]
+        }
+      ],
+      "minAge": 24,
+      "maxAge": 34,
+      "notFlag": "married"
+    },
+    {
+      "id": "child_birth",
+      "minAge": 29,
+      "maxAge": 38,
+      "flag": "married",
+      "text": "Vợ chồng bạn đón tin vui sắp có thành viên mới.",
+      "choices": [
+        {
+          "label": "Chào đón con đầu lòng",
+          "result": "Gia đình nhỏ tràn ngập tiếng cười dù khá bận rộn.",
+          "effects": {
+            "happiness": 16,
+            "money": -80,
+            "health": -3
+          },
+          "setFlag": "parent"
+        },
+        {
+          "label": "Hoãn lại để ổn định kinh tế",
+          "result": "Hai bạn tập trung tiết kiệm thêm.",
+          "effects": {
+            "money": 50,
+            "happiness": -4
+          },
+          "results": [
+            "Hai bạn quyết định chờ thêm cho vững kinh tế. Nhờ vậy năm nay gia đình tích lũy được khoản khá.",
+            "Bạn hoãn kế hoạch sinh con. Nhìn bạn bè bồng bế con nhỏ, thỉnh thoảng bạn cũng thấy chạnh lòng."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buy_house",
+      "minAge": 28,
+      "maxAge": 45,
+      "text": "Bạn cân nhắc mua một căn nhà riêng.",
+      "choices": [
+        {
+          "label": "Mua nhà trả góp",
+          "result": "Bạn có tổ ấm riêng vững chắc.",
+          "effects": {
+            "money": -400,
+            "happiness": 18
+          }
+        },
+        {
+          "label": "Tiếp tục thuê nhà",
+          "result": "Bạn giữ được dòng tiền linh hoạt để đầu tư.",
+          "effects": {
+            "money": 40
+          },
+          "results": [
+            "Bạn tiếp tục thuê nhà. Chủ nhà bất ngờ giữ nguyên giá thuê thêm 2 năm giúp bạn thở phào nhẹ nhõm.",
+            "Bạn chưa mua vội. Giá nhà khu đó tăng nhẹ khiến bạn hơi chạnh lòng, nhưng dòng tiền vẫn rất thoải mái."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "startup",
+      "minAge": 25,
+      "maxAge": 50,
+      "text": "Một người bạn rủ bạn góp 200 triệu khởi nghiệp.",
+      "choices": [
+        {
+          "label": "Góp vốn",
+          "odds": 0.4,
+          "result": "Dự án khởi động đầy hứa hẹn.",
+          "effects": {
+            "money": -200
+          },
+          "next": "startup_win",
+          "fail": {
+            "result": "Dự án phá sản.",
+            "effects": {
+              "money": -200,
+              "happiness": -15
+            }
+          }
+        },
+        {
+          "label": "Từ chối",
+          "result": "Bạn giữ tiền an toàn.",
+          "effects": {},
+          "results": [
+            "Bạn từ chối lời mời. Vài tháng sau nghe tin dự án đó thua lỗ nặng, may mà bạn tỉnh táo!",
+            "Bạn giữ tiền an toàn. Một năm sau dự án gọi vốn thành công lớn, bạn hơi tiếc nuối nhưng vẫn thấy nhẹ lòng."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "startup_win",
+      "queued": true,
+      "text": "Công ty bạn góp vốn được mua lại!",
+      "choices": [
+        {
+          "label": "Nhận tiền",
+          "result": "Bạn thu về 2 tỷ đồng.",
+          "effects": {
+            "money": 2000,
+            "happiness": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "inheritance",
+      "minAge": 35,
+      "maxAge": 65,
+      "text": "Một người họ hàng xa để lại cho bạn một khoản thừa kế bất ngờ.",
+      "choices": [
+        {
+          "label": "Giữ làm quỹ dự phòng",
+          "result": "Bạn cảm thấy an tâm hơn trước mọi biến cố.",
+          "effects": {
+            "money": 350,
+            "happiness": 10
+          }
+        },
+        {
+          "label": "Chia sẻ một phần cho người thân",
+          "result": "Cả đại gia đình đều trân trọng tấm lòng của bạn.",
+          "effects": {
+            "money": 180,
+            "happiness": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "lottery",
+      "minAge": 20,
+      "maxAge": 70,
+      "once": false,
+      "text": "Bạn đi ngang qua một quầy vé số.",
+      "choices": [
+        {
+          "label": "Mua thử một tờ",
+          "odds": 0.1,
+          "result": "Không thể tin được! Bạn trúng giải lớn!",
+          "effects": {
+            "money": 500,
+            "happiness": 25
+          },
+          "fail": {
+            "result": "Chúc bạn may mắn lần sau.",
+            "effects": {
+              "money": -1
+            }
+          }
+        },
+        {
+          "label": "Bỏ qua",
+          "result": "Bạn không tin vào vận may kiểu này.",
+          "effects": {},
+          "results": [
+            "Bạn bỏ qua quầy vé số. Chiều đó không có ai trúng giải gần khu bạn, bạn tiết kiệm được một khoản nhỏ.",
+            "Bạn không mua. Tối về nghe tin dãy số sát vé quầy đó trúng giải an ủi, bạn cười trừ cho qua."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midlife_crisis",
+      "minAge": 40,
+      "maxAge": 52,
+      "text": "Bạn bắt đầu cảm thấy áp lực ở tuổi trung niên.",
+      "choices": [
+        {
+          "label": "Đi du lịch dài ngày để tìm lại cân bằng",
+          "result": "Chuyến đi giúp bạn yêu đời trở lại.",
+          "effects": {
+            "money": -50,
+            "happiness": 14,
+            "health": 5
+          }
+        },
+        {
+          "label": "Lao vào làm việc quên ngày đêm",
+          "result": "Bạn kiếm thêm thu nhập nhưng sức khỏe giảm sút.",
+          "effects": {
+            "money": 100,
+            "health": -10,
+            "happiness": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "lung",
+      "minAge": 40,
+      "maxAge": 70,
+      "flag": "smoker",
+      "text": "Bạn ho kéo dài vì hút thuốc.",
+      "choices": [
+        {
+          "label": "Cai thuốc và chữa trị",
+          "result": "Bạn hồi phục dần.",
+          "effects": {
+            "health": -5,
+            "money": -60
+          }
+        },
+        {
+          "label": "Mặc kệ",
+          "odds": 0.7,
+          "result": "Phổi bạn yếu đi nhiều.",
+          "effects": {
+            "health": -25
+          },
+          "fail": {
+            "result": "Bệnh trở nặng.",
+            "death": "Ung thư phổi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "checkup",
+      "minAge": 45,
+      "maxAge": 75,
+      "once": false,
+      "text": "Đến kỳ khám sức khỏe.",
+      "choices": [
+        {
+          "label": "Đi khám",
+          "result": "Phát hiện sớm và điều trị kịp thời.",
+          "effects": {
+            "health": 8,
+            "money": -10
+          }
+        },
+        {
+          "label": "Bỏ qua",
+          "result": "Bạn thấy mệt hơn.",
+          "effects": {
+            "health": -8
+          },
+          "results": [
+            "Bạn bỏ qua kỳ khám sức khỏe. Mấy tuần sau thấy hơi uể oải nên tự nhủ năm tới nhất định phải đi.",
+            "Bạn không đi khám. Cơ thể mệt mỏi kéo dài hơn bình thường, nhắc bạn đừng chủ quan với sức khỏe."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volunteer",
+      "minAge": 55,
+      "maxAge": 80,
+      "once": false,
+      "text": "Địa phương kêu gọi tham gia hoạt động thiện nguyện.",
+      "choices": [
+        {
+          "label": "Tham gia nhiệt tình",
+          "result": "Giúp đỡ người khác khiến tâm hồn bạn thanh thản.",
+          "effects": {
+            "happiness": 12,
+            "health": 3
+          }
+        },
+        {
+          "label": "Ủng hộ một khoản nhỏ",
+          "result": "Bạn đóng góp tài chính từ xa.",
+          "effects": {
+            "money": -20,
+            "happiness": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "grandchild",
+      "minAge": 58,
+      "maxAge": 85,
+      "flag": "parent",
+      "text": "Con bạn báo tin bạn sắp lên chức ông/bà.",
+      "choices": [
+        {
+          "label": "Phụ chăm cháu mỗi ngày",
+          "result": "Ngôi nhà rộn ràng tiếng cười trẻ thơ.",
+          "effects": {
+            "happiness": 18,
+            "health": 2
+          }
+        },
+        {
+          "label": "Hỗ trợ tài chính cho gia đình con",
+          "result": "Con cái biết ơn sự chu đáo của bạn.",
+          "effects": {
+            "money": -80,
+            "happiness": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "retire",
+      "at": 60,
+      "text": "Đã đến tuổi nghỉ hưu.",
+      "choices": [
+        {
+          "label": "Nghỉ ngơi, làm vườn",
+          "result": "Cuộc sống thong thả.",
+          "effects": {
+            "jobId": null,
+            "job": "Đã nghỉ hưu",
+            "salary": 50,
+            "happiness": 12,
+            "health": 6
+          }
+        },
+        {
+          "label": "Tiếp tục làm cố vấn",
+          "result": "Bạn kiếm thêm nhưng hơi mệt.",
+          "effects": {
+            "jobId": null,
+            "job": "Cố vấn",
+            "salary": 140,
+            "money": 100,
+            "health": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "legacy",
+      "minAge": 70,
+      "maxAge": 100,
+      "text": "Con cháu muốn nghe chuyện đời bạn.",
+      "choices": [
+        {
+          "label": "Kể lại hành trình",
+          "result": "Cả nhà quây quần bên nhau.",
+          "effects": {
+            "happiness": 12
+          }
+        },
+        {
+          "label": "Viết hồi ký",
+          "result": "Bạn hoàn thành cuốn sách đời mình.",
+          "effects": {
+            "smarts": 5,
+            "happiness": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "it_outage",
+      "job": "it",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Hệ thống production gặp lỗi nghiêm trọng lúc nửa đêm.",
+      "choices": [
+        {
+          "label": "Thức trắng đêm vá lỗi",
+          "result": "Dịch vụ khôi phục kịp giờ, sếp thưởng nóng.",
+          "effects": {
+            "money": 40,
+            "smarts": 4,
+            "health": -6
+          }
+        },
+        {
+          "label": "Phối hợp đội trực xử lý",
+          "result": "Lỗi được khắc phục gọn gàng mà không quá kiệt sức.",
+          "effects": {
+            "smarts": 2,
+            "happiness": 3
+          }
+        },
+        {
+          "label": "Khôi phục bản sao lưu cũ",
+          "odds": 0.6,
+          "result": "Hệ thống ổn định trở lại nhanh chóng.",
+          "effects": {
+            "money": 20
+          },
+          "fail": {
+            "result": "Mất dữ liệu vài giờ, bị trừ thưởng.",
+            "effects": {
+              "money": -25,
+              "happiness": -8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "it_ai_course",
+      "job": "it",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Công ty tài trợ một khóa đào tạo chuyên sâu về AI.",
+      "choices": [
+        {
+          "label": "Đăng ký học hết mình",
+          "result": "Trình độ tăng vọt, bạn được tăng lương.",
+          "effects": {
+            "smarts": 8,
+            "salaryDelta": 35,
+            "health": -2
+          }
+        },
+        {
+          "label": "Nhường suất cho đồng nghiệp",
+          "result": "Bạn giữ được nhịp sống cân bằng.",
+          "effects": {
+            "happiness": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "it_remote",
+      "job": "it",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Một công ty nước ngoài mời bạn làm việc từ xa bán thời gian.",
+      "choices": [
+        {
+          "label": "Nhận dự án freelance",
+          "result": "Thu nhập tăng mạnh nhưng khá áp lực.",
+          "effects": {
+            "money": 75,
+            "health": -5,
+            "smarts": 3
+          }
+        },
+        {
+          "label": "Từ chối để tập trung việc chính",
+          "result": "Công việc hiện tại diễn ra rất trôi chảy.",
+          "effects": {
+            "salaryDelta": 20,
+            "happiness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "it_tp_startup",
+      "job": "it",
+      "isTurningPoint": true,
+      "minAge": 22,
+      "maxAge": 58,
+      "text": "Mã nguồn sản phẩm AI do bạn viết bất ngờ gây sốt toàn cầu! Các quỹ đầu tư liên hệ dồn dập.",
+      "choices": [
+        {
+          "label": "Nghỉ việc, tự mở startup",
+          "odds": 0.6,
+          "result": "Công ty gọi vốn thành công vòng Series A! Tài sản và danh tiếng tăng vọt.",
+          "effects": {
+            "job": "Founder công nghệ",
+            "money": 1200,
+            "salaryDelta": 320,
+            "happiness": 18
+          },
+          "fail": {
+            "result": "Thị trường quay lưng, công ty đóng cửa và bạn mất sạch vốn.",
+            "effects": {
+              "jobId": null,
+              "job": "Thất nghiệp",
+              "salary": 0,
+              "money": -180,
+              "happiness": -18
+            }
+          }
+        },
+        {
+          "label": "Bán bản quyền cho tập đoàn lớn",
+          "result": "Bạn ký hợp đồng triệu đô và sống thoải mái.",
+          "effects": {
+            "money": 850,
+            "salaryDelta": 120,
+            "happiness": 14
+          }
+        },
+        {
+          "label": "Ở lại làm Giám đốc kỹ thuật (CTO)",
+          "result": "Bạn nhận cổ phần và mức lương mơ ước.",
+          "effects": {
+            "job": "Giám đốc kỹ thuật (CTO)",
+            "salaryDelta": 240,
+            "happiness": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "med_nightshift",
+      "job": "medical",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Bệnh viện quá tải, ca trực đêm kéo dài liên tục.",
+      "choices": [
+        {
+          "label": "Tăng cường thêm ca trực",
+          "result": "Bạn cứu được nhiều bệnh nhân và có thêm phụ cấp.",
+          "effects": {
+            "money": 45,
+            "happiness": 6,
+            "health": -8
+          }
+        },
+        {
+          "label": "Chú ý giữ sức khỏe",
+          "result": "Bạn đảm bảo an toàn cho cả mình và người bệnh.",
+          "effects": {
+            "health": 3,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "med_research",
+      "job": "medical",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Bạn được mời tham gia nhóm nghiên cứu phác đồ điều trị mới.",
+      "choices": [
+        {
+          "label": "Nhận lời tham gia",
+          "result": "Bài báo khoa học được đăng tạp chí uy tín.",
+          "effects": {
+            "smarts": 8,
+            "salaryDelta": 40,
+            "money": 30
+          }
+        },
+        {
+          "label": "Ưu tiên khám chữa bệnh thường ngày",
+          "result": "Bệnh nhân rất yêu mến sự tận tâm của bạn.",
+          "effects": {
+            "happiness": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "med_patient_gift",
+      "job": "medical",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Một gia đình bệnh nhân khỏi bệnh muốn gửi phong bì cảm ơn rất lớn.",
+      "choices": [
+        {
+          "label": "Kiên quyết từ chối",
+          "result": "Lương tâm thanh thản và được đồng nghiệp kính trọng.",
+          "effects": {
+            "happiness": 12
+          }
+        },
+        {
+          "label": "Gợi ý họ ủng hộ quỹ bệnh nhân nghèo",
+          "result": "Nghĩa cử đẹp lan tỏa khắp khoa.",
+          "effects": {
+            "happiness": 15,
+            "smarts": 2
+          }
+        },
+        {
+          "label": "Nhận cho đỡ khó xử",
+          "odds": 0.6,
+          "result": "Không ai hay biết nhưng bạn hơi áy náy.",
+          "effects": {
+            "money": 35,
+            "happiness": -5
+          },
+          "fail": {
+            "result": "Bị kiểm điểm nội bộ vì vi phạm quy định.",
+            "effects": {
+              "money": -30,
+              "happiness": -14
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "med_tp_epidemic",
+      "job": "medical",
+      "isTurningPoint": true,
+      "minAge": 22,
+      "maxAge": 58,
+      "text": "Một đợt dịch bệnh lớn bùng phát, bệnh viện cần người dẫn dắt tuyến đầu.",
+      "choices": [
+        {
+          "label": "Tình nguyện làm trưởng nhóm chống dịch",
+          "odds": 0.7,
+          "result": "Bạn trở thành người hùng của ngành y, được bổ nhiệm Phó Giám đốc bệnh viện.",
+          "effects": {
+            "job": "Phó Giám đốc bệnh viện",
+            "salaryDelta": 220,
+            "money": 350,
+            "happiness": 20,
+            "health": -8
+          },
+          "fail": {
+            "result": "Bạn kiệt sức và nhiễm bệnh nặng, phải nghỉ dài ngày.",
+            "effects": {
+              "health": -25,
+              "money": -120,
+              "happiness": -10
+            }
+          }
+        },
+        {
+          "label": "Mở phòng khám tư riêng",
+          "result": "Nhu cầu khám chữa bệnh tăng cao giúp phòng khám đông nghịt.",
+          "effects": {
+            "job": "Chủ phòng khám tư",
+            "money": 700,
+            "salaryDelta": 180,
+            "happiness": 10
+          }
+        },
+        {
+          "label": "Chuyển sang làm cố vấn y tế quốc tế",
+          "result": "Thu nhập ổn định, ít áp lực trực đêm hơn.",
+          "effects": {
+            "job": "Cố vấn y tế",
+            "salaryDelta": 150,
+            "health": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "edu_student",
+      "job": "education",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Một học sinh cá biệt liên tục bỏ tiết và sắp bỏ học.",
+      "choices": [
+        {
+          "label": "Kiên nhẫn trò chuyện và giúp đỡ",
+          "result": "Em ấy quay lại lớp và đỗ tốt nghiệp.",
+          "effects": {
+            "happiness": 12,
+            "smarts": 2
+          }
+        },
+        {
+          "label": "Phối hợp chặt chẽ với phụ huynh",
+          "result": "Tình hình học tập của học sinh dần cải thiện.",
+          "effects": {
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "edu_tutor",
+      "job": "education",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Nhiều phụ huynh muốn bạn mở lớp bồi dưỡng ngoài giờ.",
+      "choices": [
+        {
+          "label": "Mở lớp nhỏ chất lượng cao",
+          "result": "Học sinh tiến bộ nhanh, thu nhập của bạn cải thiện rõ.",
+          "effects": {
+            "money": 55,
+            "health": -3,
+            "happiness": 4
+          }
+        },
+        {
+          "label": "Giữ nguyên lịch giảng dạy",
+          "result": "Bạn có thêm thời gian bên gia đình và đọc sách.",
+          "effects": {
+            "happiness": 7,
+            "smarts": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "edu_curriculum",
+      "job": "education",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Bộ phận chuyên môn mời bạn biên soạn tài liệu giảng dạy mới.",
+      "choices": [
+        {
+          "label": "Dồn tâm huyết viết sách",
+          "result": "Sách được đón nhận và mang lại nhuận bút đều đặn.",
+          "effects": {
+            "smarts": 7,
+            "money": 60,
+            "salaryDelta": 25
+          }
+        },
+        {
+          "label": "Ứng dụng bài giảng số miễn phí",
+          "result": "Học trò cả nước yêu thích phương pháp của bạn.",
+          "effects": {
+            "happiness": 12,
+            "smarts": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "edu_tp_school",
+      "job": "education",
+      "isTurningPoint": true,
+      "minAge": 22,
+      "maxAge": 58,
+      "text": "Uy tín giảng dạy của bạn vang xa, một tập đoàn giáo dục muốn hợp tác lớn.",
+      "choices": [
+        {
+          "label": "Đồng sáng lập chuỗi trường học riêng",
+          "odds": 0.65,
+          "result": "Hệ thống trường mở rộng thành công, bạn trở nên rất giàu có.",
+          "effects": {
+            "job": "Nhà sáng lập giáo dục",
+            "money": 900,
+            "salaryDelta": 200,
+            "happiness": 16
+          },
+          "fail": {
+            "result": "Chi phí mặt bằng quá cao khiến dự án lỗ nặng, bạn phải rút lui.",
+            "effects": {
+              "jobId": null,
+              "job": "Thất nghiệp",
+              "salary": 0,
+              "money": -160,
+              "happiness": -16
+            }
+          }
+        },
+        {
+          "label": "Nhận ghế Hiệu trưởng trường quốc tế",
+          "result": "Bạn đạt đỉnh cao sự nghiệp trong môi trường mơ ước.",
+          "effects": {
+            "job": "Hiệu trưởng",
+            "salaryDelta": 180,
+            "happiness": 14
+          }
+        },
+        {
+          "label": "Chuyển thành chuyên gia đào tạo trực tuyến",
+          "result": "Hàng chục nghìn học viên theo dõi bài giảng của bạn.",
+          "effects": {
+            "money": 500,
+            "salaryDelta": 110,
+            "happiness": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "biz_client",
+      "job": "business",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Khách hàng lớn đòi giảm giá sâu mới chịu ký hợp đồng.",
+      "choices": [
+        {
+          "label": "Đàm phán giá trị gia tăng thay vì giảm giá",
+          "odds": 0.65,
+          "result": "Khách đồng ý ký với mức giá ban đầu!",
+          "effects": {
+            "money": 65,
+            "salaryDelta": 30,
+            "happiness": 8
+          },
+          "fail": {
+            "result": "Thương vụ đổ bể phút chót.",
+            "effects": {
+              "happiness": -7
+            }
+          }
+        },
+        {
+          "label": "Chấp nhận giảm giá để giữ thị phần",
+          "result": "Bạn đạt doanh số quý nhưng biên lợi nhuận mỏng.",
+          "effects": {
+            "money": 25,
+            "smarts": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "biz_networking",
+      "job": "business",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Có một buổi tiệc kết nối doanh nhân vào cuối tuần.",
+      "choices": [
+        {
+          "label": "Tham dự và chủ động làm quen",
+          "result": "Bạn có thêm nhiều đối tác tiềm năng.",
+          "effects": {
+            "money": 30,
+            "happiness": 5,
+            "looks": 2
+          }
+        },
+        {
+          "label": "Ở nhà nghỉ ngơi",
+          "result": "Bạn nạp lại năng lượng cho tuần mới.",
+          "effects": {
+            "health": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "biz_rival",
+      "job": "business",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Đối thủ tung chương trình khuyến mãi cực sốc cạnh tranh trực tiếp.",
+      "choices": [
+        {
+          "label": "Tập trung chăm sóc khách hàng trung thành",
+          "result": "Khách cũ vẫn tin tưởng lựa chọn dịch vụ của bạn.",
+          "effects": {
+            "salaryDelta": 20,
+            "happiness": 6
+          }
+        },
+        {
+          "label": "Chạy chiến dịch phản công mạnh mẽ",
+          "odds": 0.55,
+          "result": "Bạn giành lại thị phần ấn tượng.",
+          "effects": {
+            "money": 80,
+            "happiness": 8
+          },
+          "fail": {
+            "result": "Đốt tiền quảng cáo nhưng hiệu quả thấp.",
+            "effects": {
+              "money": -45,
+              "happiness": -8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "biz_tp_merger",
+      "job": "business",
+      "isTurningPoint": true,
+      "minAge": 22,
+      "maxAge": 58,
+      "text": "Cơ hội thâu tóm một công ty nhỏ cùng ngành đang ở ngay trước mắt!",
+      "choices": [
+        {
+          "label": "Vay vốn thâu tóm và mở rộng",
+          "odds": 0.55,
+          "result": "Thương vụ M&A thành công vang dội, bạn lên chức Tổng Giám đốc.",
+          "effects": {
+            "job": "Tổng Giám đốc (CEO)",
+            "money": 1400,
+            "salaryDelta": 300,
+            "happiness": 18
+          },
+          "fail": {
+            "result": "Gánh nặng nợ khiến bạn phá sản và rời khỏi công ty.",
+            "effects": {
+              "jobId": null,
+              "job": "Thất nghiệp",
+              "salary": 0,
+              "money": -250,
+              "happiness": -20
+            }
+          }
+        },
+        {
+          "label": "Nhận lời mời làm Giám đốc khu vực",
+          "result": "Vị trí an toàn với đãi ngộ cao ngất ngưởng.",
+          "effects": {
+            "job": "Giám đốc khu vực",
+            "salaryDelta": 210,
+            "money": 200,
+            "happiness": 10
+          }
+        },
+        {
+          "label": "Bán cổ phần rồi nghỉ xả hơi",
+          "result": "Bạn bỏ túi khoản tiền lớn và có thời gian tận hưởng.",
+          "effects": {
+            "money": 650,
+            "happiness": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "fin_audit",
+      "job": "finance",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Bạn phát hiện một sai lệch số liệu nhỏ trong báo cáo quý.",
+      "choices": [
+        {
+          "label": "Báo cáo thẳng thắn và sửa ngay",
+          "result": "Lãnh đạo đánh giá rất cao tính minh bạch của bạn.",
+          "effects": {
+            "salaryDelta": 35,
+            "happiness": 6
+          }
+        },
+        {
+          "label": "Kiểm tra lại suốt đêm",
+          "result": "Bạn tìm ra nguyên nhân gốc rễ và được khen thưởng.",
+          "effects": {
+            "money": 40,
+            "smarts": 4,
+            "health": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "fin_crypto",
+      "job": "finance",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Đồng nghiệp rủ bạn tham gia một đợt đầu tư tài sản số rủi ro cao.",
+      "choices": [
+        {
+          "label": "Bỏ 80 triệu lướt sóng",
+          "odds": 0.45,
+          "result": "Bạn bắt đúng sóng và nhân ba tài khoản!",
+          "effects": {
+            "money": 160,
+            "happiness": 12
+          },
+          "fail": {
+            "result": "Giá sập bất ngờ, bạn mất sạch khoản đầu tư.",
+            "effects": {
+              "money": -80,
+              "happiness": -12
+            }
+          }
+        },
+        {
+          "label": "Phân tích kỹ rồi từ chối",
+          "result": "Bạn giữ vững kỷ luật quản lý rủi ro.",
+          "effects": {
+            "smarts": 5,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "fin_cert",
+      "job": "finance",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Bạn dự định thi lấy chứng chỉ tài chính quốc tế (CFA).",
+      "choices": [
+        {
+          "label": "Ôn thi nghiêm túc",
+          "odds": 0.7,
+          "result": "Bạn đỗ chứng chỉ, giá trị bản thân tăng mạnh.",
+          "effects": {
+            "smarts": 10,
+            "salaryDelta": 50,
+            "money": -25
+          },
+          "fail": {
+            "result": "Thi trượt sát nút nhưng kiến thức vững hơn.",
+            "effects": {
+              "smarts": 4,
+              "money": -25,
+              "happiness": -5
+            }
+          }
+        },
+        {
+          "label": "Để năm sau tính tiếp",
+          "result": "Bạn tránh được áp lực thi cử.",
+          "effects": {
+            "happiness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "fin_tp_fund",
+      "job": "finance",
+      "isTurningPoint": true,
+      "minAge": 22,
+      "maxAge": 58,
+      "text": "Một cơn biến động tài chính toàn cầu ập đến. Toàn bộ thị trường chao đảo!",
+      "choices": [
+        {
+          "label": "Đặt cược ngược chiều thị trường",
+          "odds": 0.5,
+          "result": "Cú đánh lịch sử! Quỹ của bạn lãi đậm và bạn trở thành huyền thoại.",
+          "effects": {
+            "job": "Giám đốc quỹ đầu tư",
+            "money": 1800,
+            "salaryDelta": 350,
+            "happiness": 22
+          },
+          "fail": {
+            "result": "Nhận định sai lầm gây thua lỗ nặng, bạn bị sa thải ngay lập tức.",
+            "effects": {
+              "jobId": null,
+              "job": "Thất nghiệp",
+              "salary": 0,
+              "money": -280,
+              "happiness": -22
+            }
+          }
+        },
+        {
+          "label": "Phòng hộ an toàn, bảo toàn vốn",
+          "result": "Khi đối thủ gục ngã, bạn vẫn đứng vững và được thăng chức.",
+          "effects": {
+            "salaryDelta": 180,
+            "money": 280,
+            "happiness": 12
+          }
+        },
+        {
+          "label": "Rút sang làm cố vấn tài chính cá nhân",
+          "result": "Cuộc sống nhẹ nhàng hơn nhiều với nguồn thu ổn định.",
+          "effects": {
+            "job": "Cố vấn tài chính",
+            "salaryDelta": 90,
+            "health": 8,
+            "happiness": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "cre_deadline",
+      "job": "creative",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Khách hàng liên tục yêu cầu sửa thiết kế tới lần thứ 10 sát giờ giao bài.",
+      "choices": [
+        {
+          "label": "Kiên nhẫn chỉnh sửa tới hoàn hảo",
+          "result": "Khách cực kỳ ưng ý và giới thiệu thêm hợp đồng lớn.",
+          "effects": {
+            "money": 45,
+            "salaryDelta": 20,
+            "health": -4
+          }
+        },
+        {
+          "label": "Bảo vệ quan điểm sáng tạo",
+          "odds": 0.6,
+          "result": "Khách bị thuyết phục bởi bản thiết kế ban đầu!",
+          "effects": {
+            "happiness": 10,
+            "smarts": 3
+          },
+          "fail": {
+            "result": "Khách khó chịu và hủy hợp đồng phụ.",
+            "effects": {
+              "money": -20,
+              "happiness": -8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cre_award",
+      "job": "creative",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Một giải thưởng thiết kế quốc gia đang mở cổng dự thi.",
+      "choices": [
+        {
+          "label": "Gửi tác phẩm tâm đắc nhất",
+          "odds": 0.55,
+          "result": "Bạn giành giải thưởng danh giá!",
+          "effects": {
+            "money": 60,
+            "happiness": 14,
+            "looks": 3
+          },
+          "fail": {
+            "result": "Chưa có giải nhưng hồ sơ năng lực đẹp hơn hẳn.",
+            "effects": {
+              "smarts": 3,
+              "happiness": -3
+            }
+          }
+        },
+        {
+          "label": "Bỏ qua vì bận dự án",
+          "result": "Bạn hoàn thành công việc đúng hạn.",
+          "effects": {
+            "money": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "cre_burnout",
+      "job": "creative",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Bạn rơi vào trạng thái bí ý tưởng kéo dài.",
+      "choices": [
+        {
+          "label": "Đi bảo tàng và cà phê đổi gió",
+          "result": "Cảm hứng ùa về bất ngờ.",
+          "effects": {
+            "happiness": 10,
+            "money": -10
+          }
+        },
+        {
+          "label": "Học thêm công cụ thiết kế mới",
+          "result": "Kỹ năng hiện đại hơn giúp bạn làm việc nhanh gấp đôi.",
+          "effects": {
+            "smarts": 6,
+            "salaryDelta": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "cre_tp_viral",
+      "job": "creative",
+      "isTurningPoint": true,
+      "minAge": 22,
+      "maxAge": 58,
+      "text": "Bộ nhận diện thương hiệu do bạn sáng tạo bỗng trở thành biểu tượng văn hóa!",
+      "choices": [
+        {
+          "label": "Thành lập agency sáng tạo riêng",
+          "odds": 0.65,
+          "result": "Hàng loạt thương hiệu lớn xếp hàng mời bạn hợp tác.",
+          "effects": {
+            "job": "Giám đốc sáng tạo",
+            "money": 1000,
+            "salaryDelta": 220,
+            "happiness": 20
+          },
+          "fail": {
+            "result": "Vận hành agency quá tải khiến bạn mất khách và phải đóng cửa.",
+            "effects": {
+              "jobId": null,
+              "job": "Thất nghiệp",
+              "salary": 0,
+              "money": -150,
+              "happiness": -16
+            }
+          }
+        },
+        {
+          "label": "Nhận lời mời sang studio quốc tế",
+          "result": "Bạn vươn tầm thế giới với đãi ngộ khủng.",
+          "effects": {
+            "money": 550,
+            "salaryDelta": 190,
+            "happiness": 14
+          }
+        },
+        {
+          "label": "Bán bộ sưu tập tác phẩm độc bản",
+          "result": "Bạn thu về khoản tiền lớn và tự do sáng tác.",
+          "effects": {
+            "money": 720,
+            "happiness": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "eng_site",
+      "job": "engineering",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Công trường gặp đợt mưa bão lớn khiến tiến độ có nguy cơ chậm trễ.",
+      "choices": [
+        {
+          "label": "Trực tiếp giám sát gia cố an toàn",
+          "result": "Công trình an toàn tuyệt đối, chủ đầu tư khen ngợi.",
+          "effects": {
+            "money": 40,
+            "salaryDelta": 25,
+            "health": -5
+          }
+        },
+        {
+          "label": "Điều chỉnh lại kế hoạch thi công",
+          "result": "Mọi việc vẫn đúng hạn mà công nhân không quá vất vả.",
+          "effects": {
+            "smarts": 4,
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "eng_safety",
+      "job": "engineering",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Bạn phát hiện một lô vật tư chưa đạt chuẩn chất lượng.",
+      "choices": [
+        {
+          "label": "Yêu cầu thay thế toàn bộ",
+          "result": "Uy tín nghề nghiệp của bạn tăng cao.",
+          "effects": {
+            "happiness": 10,
+            "salaryDelta": 20
+          }
+        },
+        {
+          "label": "Báo cáo ban quản lý xử lý",
+          "result": "Công ty cảm kích vì giúp tránh rủi ro lớn.",
+          "effects": {
+            "money": 35,
+            "smarts": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "eng_blueprint",
+      "job": "engineering",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Bạn nghĩ ra giải pháp kết cấu tiết kiệm 15% chi phí xây dựng.",
+      "choices": [
+        {
+          "label": "Trình bày trước hội đồng kỹ thuật",
+          "result": "Sáng kiến được áp dụng và bạn nhận thưởng lớn.",
+          "effects": {
+            "money": 70,
+            "smarts": 5,
+            "salaryDelta": 30
+          }
+        },
+        {
+          "label": "Giữ lại cho dự án tiếp theo",
+          "result": "Bạn tiếp tục hoàn thiện bản vẽ kỹ hơn.",
+          "effects": {
+            "smarts": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "eng_tp_mega",
+      "job": "engineering",
+      "isTurningPoint": true,
+      "minAge": 22,
+      "maxAge": 58,
+      "text": "Bạn được chọn làm Kỹ sư trưởng cho siêu dự án cầu đường mang tính biểu tượng!",
+      "choices": [
+        {
+          "label": "Nhận trách nhiệm dẫn dắt toàn dự án",
+          "odds": 0.68,
+          "result": "Công trình hoàn thành ngoạn mục! Tên tuổi bạn đi vào lịch sử ngành.",
+          "effects": {
+            "job": "Tổng kỹ sư dự án",
+            "money": 950,
+            "salaryDelta": 230,
+            "happiness": 18
+          },
+          "fail": {
+            "result": "Sự cố kỹ thuật nghiêm trọng khiến dự án đình trệ và bạn mất chức.",
+            "effects": {
+              "jobId": null,
+              "job": "Thất nghiệp",
+              "salary": 0,
+              "money": -180,
+              "happiness": -18
+            }
+          }
+        },
+        {
+          "label": "Tách ra mở nhà thầu riêng",
+          "result": "Nhờ danh tiếng sẵn có, bạn trúng liên tiếp nhiều gói thầu.",
+          "effects": {
+            "job": "Chủ thầu xây dựng",
+            "money": 1100,
+            "salaryDelta": 190,
+            "happiness": 12
+          }
+        },
+        {
+          "label": "Chuyển sang làm chuyên gia kiểm định",
+          "result": "Công việc nhẹ nhàng, thu nhập rất vững.",
+          "effects": {
+            "job": "Chuyên gia kiểm định",
+            "salaryDelta": 130,
+            "health": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "law_case",
+      "job": "law",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Bạn nhận một vụ kiện dân sự phức tạp giữa hai gia đình.",
+      "choices": [
+        {
+          "label": "Nghiên cứu kỹ hồ sơ và hòa giải",
+          "result": "Hai bên đạt thỏa thuận êm đẹp, bạn được trả thù lao hậu hĩnh.",
+          "effects": {
+            "money": 50,
+            "happiness": 8,
+            "smarts": 4
+          }
+        },
+        {
+          "label": "Đưa ra tòa tranh tụng quyết liệt",
+          "odds": 0.65,
+          "result": "Bạn thắng kiện thuyết phục!",
+          "effects": {
+            "money": 75,
+            "salaryDelta": 30,
+            "happiness": 6
+          },
+          "fail": {
+            "result": "Kết quả không như mong đợi.",
+            "effects": {
+              "happiness": -8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "law_probono",
+      "job": "law",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Một người lao động nghèo tìm đến nhờ bạn trợ giúp pháp lý miễn phí.",
+      "choices": [
+        {
+          "label": "Nhận bảo vệ miễn phí",
+          "result": "Bạn giúp họ đòi lại công lý và được báo chí ca ngợi.",
+          "effects": {
+            "happiness": 14,
+            "smarts": 3
+          }
+        },
+        {
+          "label": "Hướng dẫn họ tự nộp đơn đúng luật",
+          "result": "Họ rất cảm kích sự tận tình của bạn.",
+          "effects": {
+            "happiness": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "law_contract",
+      "job": "law",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Một doanh nghiệp lớn thuê bạn rà soát bộ hợp đồng xuất khẩu.",
+      "choices": [
+        {
+          "label": "Soát kỹ từng điều khoản",
+          "result": "Bạn chặn đứng một điều khoản bất lợi trị giá hàng tỷ đồng.",
+          "effects": {
+            "money": 80,
+            "salaryDelta": 25,
+            "health": -3
+          }
+        },
+        {
+          "label": "Phối hợp cùng trợ lý chia nhỏ việc",
+          "result": "Hoàn thành đúng hạn mà vẫn còn sức khỏe.",
+          "effects": {
+            "money": 40,
+            "happiness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "law_tp_trial",
+      "job": "law",
+      "isTurningPoint": true,
+      "minAge": 22,
+      "maxAge": 58,
+      "text": "Bạn được mời đại diện trong một vụ kiện kinh tế chấn động cả nước!",
+      "choices": [
+        {
+          "label": "Nhận vụ án để khẳng định tên tuổi",
+          "odds": 0.6,
+          "result": "Bạn thắng kiện vẻ vang và được mời làm Luật sư thành viên (Partner)!",
+          "effects": {
+            "job": "Luật sư thành viên (Partner)",
+            "money": 1250,
+            "salaryDelta": 290,
+            "happiness": 18
+          },
+          "fail": {
+            "result": "Áp lực dư luận quá lớn và thua kiện khiến bạn mất uy tín, rời hãng luật.",
+            "effects": {
+              "jobId": null,
+              "job": "Thất nghiệp",
+              "salary": 0,
+              "money": -200,
+              "happiness": -20
+            }
+          }
+        },
+        {
+          "label": "Mở văn phòng luật riêng",
+          "result": "Khách hàng doanh nghiệp tìm đến bạn nườm nượp.",
+          "effects": {
+            "job": "Trưởng văn phòng luật",
+            "money": 880,
+            "salaryDelta": 210,
+            "happiness": 14
+          }
+        },
+        {
+          "label": "Chuyển sang làm cố vấn pháp chế tập đoàn",
+          "result": "Chế độ tốt, giờ giấc ổn định hơn nhiều.",
+          "effects": {
+            "job": "Giám đốc pháp chế",
+            "salaryDelta": 160,
+            "health": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "media_trend",
+      "job": "media",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Một trào lưu mạng xã hội mới bất ngờ bùng nổ chỉ sau một đêm.",
+      "choices": [
+        {
+          "label": "Bắt trend sản xuất video ngay",
+          "odds": 0.65,
+          "result": "Video triệu view giúp bạn nhận thêm nhiều hợp đồng quảng cáo.",
+          "effects": {
+            "money": 60,
+            "happiness": 10,
+            "looks": 2
+          },
+          "fail": {
+            "result": "Nội dung không hợp thị hiếu, phản hồi khá trái chiều.",
+            "effects": {
+              "happiness": -7
+            }
+          }
+        },
+        {
+          "label": "Giữ phong cách nội dung riêng",
+          "result": "Tệp khán giả trung thành tiếp tục ủng hộ bạn.",
+          "effects": {
+            "happiness": 6,
+            "salaryDelta": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "media_event",
+      "job": "media",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Bạn được mời dẫn chương trình/phụ trách truyền thông cho một sự kiện lớn.",
+      "choices": [
+        {
+          "label": "Nhận lời chuẩn bị chu đáo",
+          "result": "Sự kiện thành công rực rỡ, danh tiếng bạn tăng mạnh.",
+          "effects": {
+            "money": 55,
+            "looks": 3,
+            "happiness": 8
+          }
+        },
+        {
+          "label": "Lùi về hậu trường điều phối",
+          "result": "Bạn rèn được kỹ năng quản lý ê-kíp.",
+          "effects": {
+            "smarts": 4,
+            "money": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "media_rumor",
+      "job": "media",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Một tin đồn thất thiệt về bạn bất ngờ lan truyền trên mạng.",
+      "choices": [
+        {
+          "label": "Lên tiếng minh bạch bằng bằng chứng",
+          "result": "Cộng đồng mạng quay xe ủng hộ bạn nhiệt tình.",
+          "effects": {
+            "happiness": 10,
+            "salaryDelta": 20
+          }
+        },
+        {
+          "label": "Im lặng chờ sóng gió qua đi",
+          "result": "Mọi chuyện dần lắng xuống sau vài tuần.",
+          "effects": {
+            "happiness": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "media_tp_fame",
+      "job": "media",
+      "isTurningPoint": true,
+      "minAge": 22,
+      "maxAge": 58,
+      "text": "Chiến dịch nội dung của bạn tạo hiệu ứng bùng nổ, bạn bất ngờ nổi tiếng toàn quốc!",
+      "choices": [
+        {
+          "label": "Tận dụng hào quang, ký loạt hợp đồng lớn",
+          "odds": 0.65,
+          "result": "Bạn trở thành gương mặt đại diện đắt giá, thu nhập tăng vọt!",
+          "effects": {
+            "job": "Ngôi sao / KOL hàng đầu",
+            "money": 1300,
+            "salaryDelta": 260,
+            "happiness": 16,
+            "looks": 4
+          },
+          "fail": {
+            "result": "Scandal truyền thông ập đến khiến nhãn hàng đồng loạt hủy hợp đồng.",
+            "effects": {
+              "jobId": null,
+              "job": "Thất nghiệp",
+              "salary": 0,
+              "money": -200,
+              "happiness": -20
+            }
+          }
+        },
+        {
+          "label": "Thành lập công ty sản xuất truyền thông",
+          "result": "Bạn đứng sau hàng loạt chương trình ăn khách.",
+          "effects": {
+            "job": "Nhà sản xuất truyền thông",
+            "money": 920,
+            "salaryDelta": 210,
+            "happiness": 14
+          }
+        },
+        {
+          "label": "Rút lui kín tiếng, làm biên tập tự do",
+          "result": "Bạn giữ được sự bình yên và tài sản vững chắc.",
+          "effects": {
+            "money": 480,
+            "happiness": 16,
+            "health": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "fb_recipe",
+      "job": "fb",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Bạn thử nghiệm một món ăn/thức uống mới cho thực đơn.",
+      "choices": [
+        {
+          "label": "Mời khách quen ăn thử miễn phí",
+          "result": "Khách khen nức nở, món mới nhanh chóng cháy hàng.",
+          "effects": {
+            "money": 35,
+            "salaryDelta": 20,
+            "happiness": 10
+          }
+        },
+        {
+          "label": "Đăng công thức lên mạng xã hội",
+          "result": "Nhiều người tìm đến quán để thưởng thức.",
+          "effects": {
+            "money": 45,
+            "happiness": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "fb_supply",
+      "job": "fb",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Nguồn nguyên liệu tươi tăng giá đột ngột vì thời tiết xấu.",
+      "choices": [
+        {
+          "label": "Tìm trực tiếp nông trại địa phương",
+          "result": "Nguyên liệu vừa tươi hơn vừa giữ được giá tốt.",
+          "effects": {
+            "money": 25,
+            "smarts": 4,
+            "health": 2
+          }
+        },
+        {
+          "label": "Giữ chất lượng, điều chỉnh nhẹ giá bán",
+          "result": "Khách hiểu và vẫn ủng hộ quán đều đặn.",
+          "effects": {
+            "happiness": 4,
+            "money": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "fb_rush",
+      "job": "fb",
+      "minAge": 18,
+      "maxAge": 62,
+      "once": false,
+      "text": "Dịp lễ lượng khách đổ về đông gấp ba ngày thường.",
+      "choices": [
+        {
+          "label": "Xắn tay đứng bếp cùng cả đội",
+          "result": "Doanh thu kỷ lục dù chân tay rã rời.",
+          "effects": {
+            "money": 60,
+            "health": -6,
+            "happiness": 5
+          }
+        },
+        {
+          "label": "Thuê thêm nhân sự thời vụ",
+          "result": "Dịch vụ trơn tru, mọi người đều vui vẻ.",
+          "effects": {
+            "money": 35,
+            "happiness": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "fb_tp_chain",
+      "job": "fb",
+      "isTurningPoint": true,
+      "minAge": 22,
+      "maxAge": 58,
+      "text": "Món đặc trưng của bạn lọt top ẩm thực được yêu thích, nhà đầu tư muốn mở chuỗi nhượng quyền!",
+      "choices": [
+        {
+          "label": "Nhận vốn, mở rộng chuỗi toàn quốc",
+          "odds": 0.6,
+          "result": "Chuỗi cửa hàng bùng nổ với hàng chục chi nhánh thành công!",
+          "effects": {
+            "job": "Chủ chuỗi F&B",
+            "money": 1100,
+            "salaryDelta": 240,
+            "happiness": 18
+          },
+          "fail": {
+            "result": "Mở rộng quá nóng khiến chất lượng đi xuống, bạn phải đóng cửa và chịu lỗ.",
+            "effects": {
+              "jobId": null,
+              "job": "Thất nghiệp",
+              "salary": 0,
+              "money": -180,
+              "happiness": -18
+            }
+          }
+        },
+        {
+          "label": "Giữ mô hình nhỏ tinh gọn, nâng tầm cao cấp",
+          "result": "Khách đặt bàn trước cả tháng, lợi nhuận cực cao.",
+          "effects": {
+            "job": "Bếp trưởng / Chủ nhà hàng",
+            "money": 680,
+            "salaryDelta": 160,
+            "happiness": 16
+          }
+        },
+        {
+          "label": "Bán thương hiệu và công thức độc quyền",
+          "result": "Bạn thu về khoản tiền lớn để an nhàn.",
+          "effects": {
+            "money": 800,
+            "happiness": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "toddler_word",
+      "minAge": 1,
+      "maxAge": 3,
+      "text": "Bạn bập bẹ nói được từ đầu tiên trong đời.",
+      "choices": [
+        {
+          "label": "Gọi 'Ba' trước",
+          "results": [
+            "Ba bạn cười tít mắt, bế bạn đi khoe khắp xóm.",
+            "Cả nhà vỡ òa vui sướng vì từ đầu tiên thật rõ ràng."
+          ],
+          "effects": {
+            "happiness": 8
+          }
+        },
+        {
+          "label": "Gọi 'Mẹ' trước",
+          "results": [
+            "Mẹ bạn rưng rưng hạnh phúc cả buổi tối.",
+            "Bạn được mẹ thưởng thêm một bữa sữa thơm ngon."
+          ],
+          "effects": {
+            "happiness": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "toddler_vase",
+      "minAge": 2,
+      "maxAge": 5,
+      "text": "Bạn lỡ tay làm vỡ chiếc bình hoa nhỏ ở phòng khách.",
+      "choices": [
+        {
+          "label": "Thật thà nhận lỗi",
+          "results": [
+            "Ba mẹ khen bạn dũng cảm và chỉ nhắc cẩn thận hơn.",
+            "Bạn hơi run nhưng được ôm an ủi vì dám nhận sai."
+          ],
+          "effects": {
+            "happiness": 5,
+            "smarts": 3
+          }
+        },
+        {
+          "label": "Đổ lỗi cho chú mèo",
+          "results": [
+            "Ba mẹ bật cười vì nhà làm gì có mèo, nhắc bạn không được nói dối.",
+            "Mọi người hiểu ngay thủ phạm là ai và dặn bạn rút kinh nghiệm."
+          ],
+          "effects": {
+            "happiness": 2,
+            "smarts": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "toddler_food",
+      "minAge": 2,
+      "maxAge": 5,
+      "text": "Bữa tối hôm nay có món rau xanh mà bạn chẳng thích chút nào.",
+      "choices": [
+        {
+          "label": "Cố ăn hết để được khen",
+          "results": [
+            "Bạn ăn sạch bát và cao lớn khỏe mạnh hơn.",
+            "Mẹ vỗ tay khen bạn ngoan ngoãn hết lời."
+          ],
+          "effects": {
+            "health": 6,
+            "happiness": 3
+          }
+        },
+        {
+          "label": "Đẩy bát rau ra xa",
+          "results": [
+            "Bạn được ăn thêm thịt nhưng hơi thiếu chất.",
+            "Cả nhà phải dỗ mãi bạn mới chịu ăn thêm vài thìa."
+          ],
+          "effects": {
+            "health": -2,
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "toddler_dark",
+      "minAge": 3,
+      "maxAge": 5,
+      "text": "Đêm nay trời mưa to, bỗng nhiên nhà bị mất điện tối om.",
+      "choices": [
+        {
+          "label": "Chui vào lòng ba mẹ kể chuyện",
+          "results": [
+            "Ánh đèn pin ấm áp biến cơn sợ thành kỷ niệm khó quên.",
+            "Bạn ngủ ngon lành giữa tiếng mưa rơi rả rích."
+          ],
+          "effects": {
+            "happiness": 8
+          }
+        },
+        {
+          "label": "Tò mò nhìn ánh chớp ngoài cửa sổ",
+          "results": [
+            "Bạn hỏi hàng tá câu hỏi về sấm sét khiến ba mẹ bật cười.",
+            "Bạn dạn dĩ hơn hẳn với bóng tối."
+          ],
+          "effects": {
+            "smarts": 4,
+            "happiness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "toddler_slide",
+      "minAge": 3,
+      "maxAge": 5,
+      "text": "Ở công viên có chiếc cầu trượt cao hơn mọi khi.",
+      "choices": [
+        {
+          "label": "Leo lên trượt thử ngay",
+          "results": [
+            "Bạn cười khanh khách khi lao vút xuống dưới!",
+            "Bạn hơi sượt nhẹ nhưng tự tin hơn nhiều."
+          ],
+          "effects": {
+            "health": 3,
+            "happiness": 9
+          }
+        },
+        {
+          "label": "Chơi bập bênh ở dưới",
+          "results": [
+            "Bạn có buổi chiều vui vẻ và an toàn cùng bạn nhỏ.",
+            "Không có vết trầy xước nào, mẹ rất yên tâm."
+          ],
+          "effects": {
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "toddler_toy",
+      "minAge": 2,
+      "maxAge": 5,
+      "text": "Một em bé hàng xóm đòi mượn món đồ chơi yêu thích của bạn.",
+      "choices": [
+        {
+          "label": "Chia sẻ chơi cùng nhau",
+          "results": [
+            "Hai đứa chơi thân với nhau cả buổi chiều.",
+            "Ba mẹ tự hào vì bạn rất biết nhường nhịn."
+          ],
+          "effects": {
+            "happiness": 8,
+            "looks": 1
+          }
+        },
+        {
+          "label": "Ôm chặt không cho mượn",
+          "results": [
+            "Bạn giữ được đồ chơi nhưng bầu không khí hơi gượng.",
+            "Mẹ nhẹ nhàng giải thích rằng chia sẻ sẽ vui hơn."
+          ],
+          "effects": {
+            "happiness": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "toddler_bday",
+      "minAge": 1,
+      "maxAge": 5,
+      "text": "Hôm nay là sinh nhật đáng nhớ của bạn với chiếc bánh kem rực rỡ.",
+      "choices": [
+        {
+          "label": "Ước mau lớn để khám phá thế giới",
+          "results": [
+            "Nến tắt phụt trong tiếng vỗ tay rộn rã của cả nhà.",
+            "Bạn háo hức mong chờ những năm tháng phía trước."
+          ],
+          "effects": {
+            "happiness": 10,
+            "smarts": 2
+          }
+        },
+        {
+          "label": "Chấm kem trét lên má ba mẹ",
+          "results": [
+            "Cả nhà cười nghiêng ngả, bức ảnh sinh nhật cực kỳ lầy lội!",
+            "Không khí ấm áp tràn ngập khắp căn nhà."
+          ],
+          "effects": {
+            "happiness": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "toddler_fever",
+      "minAge": 1,
+      "maxAge": 5,
+      "text": "Thời tiết giao mùa khiến bạn bị sốt nhẹ cả đêm.",
+      "choices": [
+        {
+          "label": "Ngoan ngoãn uống thuốc theo lời mẹ",
+          "results": [
+            "Sáng hôm sau bạn hạ sốt và chạy nhảy bình thường.",
+            "Bác sĩ khen bạn rất hợp tác."
+          ],
+          "effects": {
+            "health": 4,
+            "happiness": 2
+          }
+        },
+        {
+          "label": "Khóc nhè không chịu uống",
+          "results": [
+            "Phải mất hai ngày bạn mới khỏi hẳn.",
+            "Ba mẹ thức trắng đêm chườm mát cho bạn."
+          ],
+          "effects": {
+            "health": -4,
+            "happiness": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "toddler_wall",
+      "minAge": 2,
+      "maxAge": 5,
+      "text": "Bạn tìm thấy hộp bút sáp màu và một bức tường trắng tinh.",
+      "choices": [
+        {
+          "label": "Vẽ cả bầu trời lên tường",
+          "results": [
+            "Bức tranh khá trừu tượng! Ba mẹ vừa buồn cười vừa cất công sơn lại.",
+            "Tài năng hội họa nhí được phát hiện rất sớm."
+          ],
+          "effects": {
+            "happiness": 10,
+            "looks": 2
+          }
+        },
+        {
+          "label": "Vẽ ngoan vào quyển giấy nháp",
+          "results": [
+            "Bạn có một tập tranh nhỏ đáng yêu để treo tủ lạnh.",
+            "Ba mẹ khen bạn giữ nhà cửa sạch sẽ."
+          ],
+          "effects": {
+            "smarts": 4,
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "toddler_bike",
+      "minAge": 4,
+      "maxAge": 5,
+      "text": "Ba mua cho bạn chiếc xe đạp ba bánh đầu tiên.",
+      "choices": [
+        {
+          "label": "Đạp vòng quanh sân cả chiều",
+          "results": [
+            "Bạn nhanh chóng làm chủ tay lái và khỏe khoắn hơn.",
+            "Hàng xóm ai đi qua cũng khen bạn lanh lợi."
+          ],
+          "effects": {
+            "health": 6,
+            "happiness": 8
+          }
+        },
+        {
+          "label": "Ngồi lên bấm chuông kính coong",
+          "results": [
+            "Bạn thích thú với tiếng chuông vui tai hơn là đạp xe.",
+            "Không khí cả xóm rộn ràng hẳn lên."
+          ],
+          "effects": {
+            "happiness": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_homework",
+      "minAge": 6,
+      "maxAge": 14,
+      "once": false,
+      "category": "edu",
+      "text": "Tối nay bài tập về nhà khá nhiều nhưng trên TV đang chiếu phim hoạt hình hay.",
+      "choices": [
+        {
+          "label": "Làm xong bài rồi mới xem",
+          "results": [
+            "Hôm sau bạn được điểm 10 tròn trĩnh.",
+            "Thầy cô khen bạn chăm chỉ và tự giác."
+          ],
+          "effects": {
+            "smarts": 6,
+            "happiness": 2
+          }
+        },
+        {
+          "label": "Xem TV trước rồi thức khuya chép bài",
+          "results": [
+            "Bạn xem phim rất đã nhưng sáng hôm sau ngáp ngắn ngáp dài.",
+            "Bạn kịp nộp bài nhưng chữ viết hơi nguệch ngoạc."
+          ],
+          "effects": {
+            "happiness": 6,
+            "health": -2,
+            "smarts": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_bully",
+      "minAge": 7,
+      "maxAge": 15,
+      "text": "Một bạn lớn hơn trong trường cứ trêu chọc và chắn đường bạn.",
+      "choices": [
+        {
+          "label": "Báo thầy cô và gia đình xử lý",
+          "results": [
+            "Nhà trường kịp thời can thiệp, từ đó không ai dám bắt nạt bạn nữa.",
+            "Vấn đề được giải quyết văn minh và an toàn."
+          ],
+          "effects": {
+            "happiness": 7,
+            "smarts": 2
+          }
+        },
+        {
+          "label": "Tự tin phản đối trước cả lớp",
+          "odds": 0.6,
+          "results": [
+            "Bạn bè đứng về phía bạn, kẻ bắt nạt phải lùi bước.",
+            "Sự quả cảm khiến bạn trở nên nổi bật trong lớp."
+          ],
+          "effects": {
+            "happiness": 10,
+            "looks": 2
+          },
+          "fail": {
+            "results": [
+              "Hai bên xô xát nhẹ, bạn hơi bầm tím.",
+              "Mọi chuyện căng thẳng hơn một chút nhưng thầy cô đã giảng hòa."
+            ],
+            "effects": {
+              "health": -6,
+              "happiness": -5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_camp",
+      "minAge": 8,
+      "maxAge": 17,
+      "category": "edu",
+      "text": "Trường tổ chức chuyến dã ngoại cắm trại qua đêm.",
+      "choices": [
+        {
+          "label": "Tham gia nhiệt tình mọi trò chơi",
+          "results": [
+            "Bạn có thêm nhiều bạn thân và kỷ niệm lửa trại tuyệt đẹp.",
+            "Cả nhóm chụp hàng trăm bức ảnh đáng nhớ."
+          ],
+          "effects": {
+            "happiness": 11,
+            "health": 3
+          }
+        },
+        {
+          "label": "Ở nhà ôn bài và nghỉ ngơi",
+          "results": [
+            "Bạn tiết kiệm được chi phí nhưng nghe bạn kể lại hơi tiếc.",
+            "Bạn đọc xong một quyển sách hay trong yên tĩnh."
+          ],
+          "effects": {
+            "smarts": 4,
+            "happiness": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_bike_fall",
+      "minAge": 7,
+      "maxAge": 15,
+      "text": "Đường trơn sau cơn mưa khiến bạn bị ngã xe đạp trên đường đi học về.",
+      "choices": [
+        {
+          "label": "Tự phủi bụi, ghé tiệm thuốc sát trùng",
+          "results": [
+            "Vết xước nhanh lành, bạn thấy mình trưởng thành hơn.",
+            "Bạn cẩn thận hơn hẳn mỗi khi đi đường mưa."
+          ],
+          "effects": {
+            "health": -2,
+            "smarts": 2
+          }
+        },
+        {
+          "label": "Gọi ba mẹ ra đón",
+          "results": [
+            "Ba mẹ ân cần chăm sóc bạn ngay lập tức.",
+            "Chiếc xe được ba sửa lại bon bon như mới."
+          ],
+          "effects": {
+            "happiness": 6,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_cheat",
+      "minAge": 9,
+      "maxAge": 17,
+      "category": "edu",
+      "text": "Trong giờ kiểm tra khó, bạn ngồi cạnh chìa tờ nháp đáp án sang cho bạn.",
+      "choices": [
+        {
+          "label": "Từ chối, tự làm bằng sức mình",
+          "results": [
+            "Điểm số tuy vừa phải nhưng bạn hoàn toàn ngẩng cao đầu.",
+            "Giám thị đánh giá cao sự trung thực của bạn."
+          ],
+          "effects": {
+            "smarts": 5,
+            "happiness": 5
+          }
+        },
+        {
+          "label": "Liếc xem một chút",
+          "odds": 0.6,
+          "results": [
+            "Bạn qua cửa trót lọt nhưng trong lòng hơi cắn rứt.",
+            "Điểm cao bất ngờ nhưng bạn tự nhủ lần sau phải học kỹ hơn."
+          ],
+          "effects": {
+            "smarts": -2,
+            "happiness": -3
+          },
+          "fail": {
+            "results": [
+              "Giám thị bắt gặp và trừ nặng điểm bài kiểm tra.",
+              "Bạn bị mời phụ huynh lên nói chuyện rất xấu hổ."
+            ],
+            "effects": {
+              "happiness": -12,
+              "smarts": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_phone",
+      "minAge": 11,
+      "maxAge": 17,
+      "text": "Bạn đang rất muốn có chiếc điện thoại thông minh đầu tiên.",
+      "choices": [
+        {
+          "label": "Hứa đạt học sinh giỏi để được thưởng",
+          "results": [
+            "Nỗ lực học tập giúp bạn nhận được món quà mơ ước!",
+            "Cả nhà đều vui vì bạn biết đặt mục tiêu rõ ràng."
+          ],
+          "effects": {
+            "smarts": 7,
+            "happiness": 9
+          }
+        },
+        {
+          "label": "Nhịn ăn sáng tiết kiệm dần",
+          "results": [
+            "Bạn học được cách quản lý tiền bạc từ rất sớm.",
+            "Số tiền tích góp khiến bạn thấy cực kỳ tự hào."
+          ],
+          "effects": {
+            "money": 5,
+            "smarts": 3,
+            "health": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_arcade",
+      "minAge": 8,
+      "maxAge": 16,
+      "once": false,
+      "text": "Hội bạn rủ bạn ra khu trò chơi điện tử gần trường.",
+      "choices": [
+        {
+          "label": "Đi chơi một lát cho khuây khỏa",
+          "results": [
+            "Cả đám hò hét phá kỷ lục trò đua xe cực vui.",
+            "Bạn xả hết căng thẳng sau tuần kiểm tra."
+          ],
+          "effects": {
+            "happiness": 10,
+            "money": -2
+          }
+        },
+        {
+          "label": "Từ chối về nhà giúp mẹ nấu cơm",
+          "results": [
+            "Mẹ cảm động lắm và nấu toàn món bạn thích.",
+            "Bạn học thêm được vài món ăn ngon từ mẹ."
+          ],
+          "effects": {
+            "happiness": 6,
+            "health": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_festival",
+      "minAge": 6,
+      "maxAge": 17,
+      "text": "Dịp Trung thu / Lễ hội, khu phố tổ chức rước đèn rất rộn ràng.",
+      "choices": [
+        {
+          "label": "Tự làm chiếc đèn lồng thủ công",
+          "results": [
+            "Đèn hơi méo một chút nhưng ai cũng khen sáng tạo!",
+            "Bạn có một đêm hội đáng nhớ cùng cả xóm."
+          ],
+          "effects": {
+            "happiness": 10,
+            "smarts": 3
+          }
+        },
+        {
+          "label": "Đi xem múa lân cùng gia đình",
+          "results": [
+            "Tiếng trống lân giòn giã khiến bạn cười suốt tối.",
+            "Cả nhà mua kẹo bông và dạo phố rất vui."
+          ],
+          "effects": {
+            "happiness": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_puppy",
+      "minAge": 7,
+      "maxAge": 17,
+      "text": "Bạn thấy một chú cún con vẫy đuôi chạy theo bạn về tận cổng.",
+      "choices": [
+        {
+          "label": "Xin ba mẹ cho nuôi thử",
+          "odds": 0.6,
+          "results": [
+            "Chú cún trở thành người bạn bốn chân trung thành nhất!",
+            "Cả nhà ai cũng cưng chiều thành viên mới này."
+          ],
+          "effects": {
+            "happiness": 13,
+            "money": -4
+          },
+          "fail": {
+            "results": [
+              "Ba mẹ chưa đồng ý nhưng giúp bạn tìm chủ cho chú cún.",
+              "Bạn hơi buồn một chút nhưng mừng vì chú cún có nhà mới."
+            ],
+            "effects": {
+              "happiness": -3
+            }
+          }
+        },
+        {
+          "label": "Đi hỏi quanh xóm tìm chủ nhân",
+          "results": [
+            "Người chủ cảm ơn rối rít và thưởng cho bạn hộp bánh.",
+            "Bạn thấy ấm lòng vì làm được việc tốt."
+          ],
+          "effects": {
+            "happiness": 8,
+            "money": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_crush_note",
+      "minAge": 11,
+      "maxAge": 16,
+      "text": "Bạn nhặt được mẩu giấy gấp hình trái tim trong hộc bàn.",
+      "choices": [
+        {
+          "label": "Hồi âm bằng một lời nhắn dễ thương",
+          "results": [
+            "Hai bạn trở thành đôi bạn cùng tiến rất ăn ý.",
+            "Mỗi ngày đi học bỗng nhiên vui hơn hẳn."
+          ],
+          "effects": {
+            "happiness": 10,
+            "looks": 2
+          }
+        },
+        {
+          "label": "Cất vào hộp kỷ niệm tuổi học trò",
+          "results": [
+            "Nhiều năm sau nhìn lại bạn vẫn sẽ mỉm cười.",
+            "Bạn giữ tập trung cho việc học hành."
+          ],
+          "effects": {
+            "happiness": 5,
+            "smarts": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_club",
+      "minAge": 12,
+      "maxAge": 17,
+      "category": "edu",
+      "text": "CLB nghệ thuật và thể thao của trường đang tuyển thành viên khóa mới.",
+      "choices": [
+        {
+          "label": "Thử sức làm MC / Diễn kịch",
+          "results": [
+            "Bạn tự tin trước đám đông và giao tiếp sắc sảo hơn.",
+            "Khán giả vỗ tay rần rần trong buổi diễn ra mắt."
+          ],
+          "effects": {
+            "looks": 5,
+            "happiness": 8
+          }
+        },
+        {
+          "label": "Tham gia đội tình nguyện xanh",
+          "results": [
+            "Bạn góp phần giữ trường lớp xanh sạch đẹp.",
+            "Cả nhóm gắn kết như anh em một nhà."
+          ],
+          "effects": {
+            "happiness": 7,
+            "health": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_summer_job",
+      "minAge": 14,
+      "maxAge": 17,
+      "text": "Kỳ nghỉ hè dài, bạn muốn thử kiếm vài đồng tiêu vặt đầu đời.",
+      "choices": [
+        {
+          "label": "Phụ bán nước giải khát cho cô chú gần nhà",
+          "results": [
+            "Bạn học được giá trị của đồng tiền lao động.",
+            "Cô chủ quý tính còn thưởng thêm chút tiền lẻ."
+          ],
+          "effects": {
+            "money": 8,
+            "smarts": 3,
+            "health": -1
+          }
+        },
+        {
+          "label": "Học bơi và đọc sách ở thư viện",
+          "results": [
+            "Hè trôi qua bổ ích, cơ thể khỏe và đầu óc sáng hơn.",
+            "Bạn sẵn sàng đầy năng lượng cho năm học mới."
+          ],
+          "effects": {
+            "health": 5,
+            "smarts": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_curfew",
+      "minAge": 13,
+      "maxAge": 17,
+      "text": "Đi chơi sinh nhật bạn về trễ hơn giờ giới nghiêm 1 tiếng.",
+      "choices": [
+        {
+          "label": "Xin lỗi chân thành và giải thích rõ",
+          "results": [
+            "Ba mẹ bớt giận và nhắc lần sau nhớ gọi điện báo trước.",
+            "Không khí gia đình nhanh chóng dịu lại."
+          ],
+          "effects": {
+            "happiness": 4,
+            "smarts": 2
+          }
+        },
+        {
+          "label": "Lén mở cửa bước vào nhẹ nhàng",
+          "odds": 0.5,
+          "results": [
+            "May quá không ai phát hiện, bạn thở phào nhẹ nhõm!",
+            "Bạn lọt vào phòng êm ru nhưng tim đập thình thịch."
+          ],
+          "effects": {
+            "happiness": 5
+          },
+          "fail": {
+            "results": [
+              "Ba ngồi chờ sẵn ngay phòng khách! Bạn bị cấm túc cả tuần.",
+              "Bạn nhận một bài học nhớ đời về chữ tín."
+            ],
+            "effects": {
+              "happiness": -9
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kid_rain",
+      "minAge": 6,
+      "maxAge": 17,
+      "text": "Tan học trời đổ mưa rào bất ngờ mà bạn quên mang áo mưa.",
+      "choices": [
+        {
+          "label": "Chạy trú mưa cùng bạn bè",
+          "results": [
+            "Cả nhóm vừa chờ mưa vừa chơi caro rôm rả.",
+            "Một buổi chiều tuy ướt nhẹ nhưng ngập tiếng cười."
+          ],
+          "effects": {
+            "happiness": 8
+          }
+        },
+        {
+          "label": "Đội cặp chạy thẳng về nhà",
+          "odds": 0.55,
+          "results": [
+            "Bạn về tới nhà an toàn trước khi mưa nặng hạt.",
+            "Mẹ khen bạn nhanh trí, không bị cảm lạnh."
+          ],
+          "effects": {
+            "health": 1
+          },
+          "fail": {
+            "results": [
+              "Bạn bị ướt sũng và hắt hơi sổ mũi mất vài ngày.",
+              "Mẹ nấu cháo nóng chăm bạn cả tối."
+            ],
+            "effects": {
+              "health": -6,
+              "happiness": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_roommate",
+      "minAge": 18,
+      "maxAge": 25,
+      "text": "Bạn cùng phòng thường xuyên để đồ đạc bừa bộn và thức khuya bật đèn.",
+      "choices": [
+        {
+          "label": "Ngồi lại lập nội quy chung rõ ràng",
+          "results": [
+            "Hai bên hiểu ý nhau hơn, phòng ở gọn gàng hẳn.",
+            "Cả hai trở thành cặp bạn thân đáng tin cậy."
+          ],
+          "effects": {
+            "happiness": 8,
+            "smarts": 2
+          }
+        },
+        {
+          "label": "Tự dọn giúp và mua bịt mắt ngủ",
+          "results": [
+            "Bạn nhẫn nhịn cho êm chuyện dù đôi khi hơi khó chịu.",
+            "Không khí trong phòng vẫn giữ được hòa khí."
+          ],
+          "effects": {
+            "money": -5,
+            "happiness": -2
+          }
+        },
+        {
+          "label": "Chuyển sang thuê phòng riêng",
+          "results": [
+            "Không gian yên tĩnh tuyệt đối nhưng chi phí tăng lên.",
+            "Bạn tận hưởng sự tự lập hoàn toàn."
+          ],
+          "effects": {
+            "money": -25,
+            "happiness": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_allnight",
+      "minAge": 18,
+      "maxAge": 25,
+      "once": false,
+      "text": "Bạn bè rủ đi cà phê xuyên đêm trò chuyện và chạy deadline.",
+      "choices": [
+        {
+          "label": "Tham gia hết mình",
+          "results": [
+            "Một đêm tuổi trẻ đầy năng lượng, dù sáng hôm sau hơi vật vờ.",
+            "Ý tưởng nảy ra tới tấp bên ly cà phê nóng."
+          ],
+          "effects": {
+            "happiness": 9,
+            "smarts": 2,
+            "health": -5
+          }
+        },
+        {
+          "label": "Về sớm ngủ đủ 8 tiếng",
+          "results": [
+            "Sáng mai bạn tỉnh táo gấp đôi cả nhóm.",
+            "Đầu óc minh mẫn giúp công việc trôi chảy hơn."
+          ],
+          "effects": {
+            "health": 5,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_motorbike",
+      "minAge": 18,
+      "maxAge": 25,
+      "text": "Bạn cân nhắc mua một chiếc xe máy để đi học / đi làm thuận tiện.",
+      "choices": [
+        {
+          "label": "Mua xe cũ giá mềm",
+          "results": [
+            "Bạn tiết kiệm được khá nhiều tiền mà vẫn đi lại chủ động.",
+            "Chiếc xe bền bỉ theo bạn qua nhiều chặng đường."
+          ],
+          "effects": {
+            "money": -20,
+            "happiness": 7
+          }
+        },
+        {
+          "label": "Trả góp xe mới tinh",
+          "results": [
+            "Chạy xe êm ru cực thích, dù mỗi tháng phải cân đối chi tiêu.",
+            "Ngoại hình bạn cũng chỉn chu hơn hẳn."
+          ],
+          "effects": {
+            "money": -45,
+            "happiness": 10,
+            "looks": 3
+          }
+        },
+        {
+          "label": "Tiếp tục đi xe buýt / tàu điện",
+          "results": [
+            "Bạn tranh thủ nghe podcast và tiết kiệm được khoản tiền lớn.",
+            "Ví tiền cuối tháng luôn dễ thở."
+          ],
+          "effects": {
+            "money": 15,
+            "smarts": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_streetfood",
+      "minAge": 18,
+      "maxAge": 25,
+      "once": false,
+      "text": "Khu phố gần chỗ ở mở loạt quán ăn đêm thơm nức mũi.",
+      "choices": [
+        {
+          "label": "Đi ăn thử cùng nhóm bạn",
+          "results": [
+            "Món ăn ngon bá cháy, tình bạn càng thêm khăng khít.",
+            "Đôi khi chiều chuộng bản thân chút cũng thật xứng đáng."
+          ],
+          "effects": {
+            "money": -6,
+            "happiness": 10,
+            "health": -2
+          }
+        },
+        {
+          "label": "Tự nấu ăn ở nhà cho lành mạnh",
+          "results": [
+            "Tay nghề nấu nướng của bạn lên rõ rệt, ví tiền cũng rủng rỉnh.",
+            "Cơ thể khỏe khoắn và nhẹ nhàng hơn."
+          ],
+          "effects": {
+            "money": 10,
+            "health": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_hackathon",
+      "minAge": 18,
+      "maxAge": 26,
+      "text": "Một cuộc thi sáng tạo ý tưởng / khởi nghiệp trẻ đang mở đăng ký.",
+      "choices": [
+        {
+          "label": "Rủ bạn lập đội tham gia",
+          "odds": 0.6,
+          "results": [
+            "Đội bạn lọt top cao và nhận giải thưởng ấn tượng!",
+            "Hồ sơ cá nhân của bạn sáng rực sau cuộc thi."
+          ],
+          "effects": {
+            "money": 40,
+            "smarts": 8,
+            "happiness": 10
+          },
+          "fail": {
+            "results": [
+              "Chưa có giải nhưng bạn quen thêm nhiều người giỏi.",
+              "Kinh nghiệm thực chiến rất đáng giá cho sau này."
+            ],
+            "effects": {
+              "smarts": 5,
+              "happiness": -2
+            }
+          }
+        },
+        {
+          "label": "Bỏ qua vì bận lịch cá nhân",
+          "results": [
+            "Bạn không bị quá tải và giữ được nhịp sinh hoạt ổn định.",
+            "Thấy bạn bè thi cũng hơi tiếc nhưng bạn vẫn hài lòng."
+          ],
+          "effects": {
+            "happiness": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_concert",
+      "minAge": 18,
+      "maxAge": 28,
+      "once": false,
+      "text": "Thần tượng bạn thích sắp tổ chức đêm nhạc lớn tại thành phố.",
+      "choices": [
+        {
+          "label": "Săn vé đi quẩy hết mình",
+          "results": [
+            "Khoảnh khắc hát cùng hàng nghìn khán giả khiến bạn nổi da gà!",
+            "Đó là đêm thanh xuân bạn sẽ nhớ mãi."
+          ],
+          "effects": {
+            "money": -15,
+            "happiness": 15
+          }
+        },
+        {
+          "label": "Xem livestream tại nhà",
+          "results": [
+            "Bạn giữ được tiền mà vẫn nghe đủ những bài tủ.",
+            "Ngồi trên giường xem cũng thoải mái phết."
+          ],
+          "effects": {
+            "money": 5,
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_lost_id",
+      "minAge": 18,
+      "maxAge": 28,
+      "text": "Bạn hoảng hốt phát hiện ví giấy tờ tùy thân rơi đâu mất.",
+      "choices": [
+        {
+          "label": "Đăng tin tìm kiếm và báo công an",
+          "odds": 0.6,
+          "results": [
+            "Người tốt bụng nhặt được và trả lại nguyên vẹn!",
+            "Bạn mừng rơi nước mắt và gửi quà cảm ơn họ."
+          ],
+          "effects": {
+            "happiness": 10,
+            "money": -3
+          },
+          "fail": {
+            "results": [
+              "Không tìm thấy, bạn tốn công đi làm lại toàn bộ giấy tờ.",
+              "Một bài học đắt giá về việc giữ đồ cẩn thận."
+            ],
+            "effects": {
+              "money": -10,
+              "happiness": -9
+            }
+          }
+        },
+        {
+          "label": "Đi làm lại ngay từ đầu",
+          "results": [
+            "Hơi mất thời gian nhưng mọi thủ tục xong xuôi nhanh chóng.",
+            "Bạn mua thêm dây đeo giữ ví chắc chắn hơn."
+          ],
+          "effects": {
+            "money": -8,
+            "smarts": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_creditcard",
+      "minAge": 20,
+      "maxAge": 32,
+      "text": "Nhân viên ngân hàng mời bạn mở thẻ tín dụng với hạn mức cao.",
+      "choices": [
+        {
+          "label": "Mở thẻ nhưng chi tiêu kỷ luật",
+          "results": [
+            "Bạn tích lũy được điểm tín dụng đẹp và nhiều ưu đãi hoàn tiền.",
+            "Quản lý tài chính cá nhân chuyên nghiệp hơn hẳn."
+          ],
+          "effects": {
+            "money": 15,
+            "smarts": 4
+          }
+        },
+        {
+          "label": "Quẹt thẻ mua sắm quá tay",
+          "results": [
+            "Đồ mới rất đẹp nhưng cuối tháng nhìn sao kê bạn toát mồ hôi.",
+            "Bạn phải thắt lưng buộc bụng mấy tháng sau đó."
+          ],
+          "effects": {
+            "money": -35,
+            "happiness": 4,
+            "looks": 3
+          }
+        },
+        {
+          "label": "Từ chối, chỉ dùng tiền mặt / ghi nợ",
+          "results": [
+            "Bạn tránh hoàn toàn nguy cơ nợ thẻ tín dụng.",
+            "Tâm trí luôn nhẹ nhàng, không lo ngày sao kê."
+          ],
+          "effects": {
+            "happiness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_gym",
+      "minAge": 18,
+      "maxAge": 35,
+      "once": false,
+      "text": "Bạn thấy dạo này mình ít vận động và muốn cải thiện vóc dáng.",
+      "choices": [
+        {
+          "label": "Đăng ký phòng tập nghiêm túc",
+          "results": [
+            "Sau vài tháng, vóc dáng và tinh thần của bạn khác hẳn!",
+            "Nhiều người khen bạn trông năng động và tự tin hơn."
+          ],
+          "effects": {
+            "money": -12,
+            "health": 9,
+            "looks": 6,
+            "happiness": 5
+          }
+        },
+        {
+          "label": "Chạy bộ miễn phí ở công viên",
+          "results": [
+            "Không tốn một xu mà vẫn đổ mồ hôi sảng khoái mỗi sáng.",
+            "Sức bền của bạn tăng lên rõ rệt."
+          ],
+          "effects": {
+            "health": 7,
+            "looks": 3
+          }
+        },
+        {
+          "label": "Hứa 'để thứ Hai tuần sau bắt đầu'",
+          "results": [
+            "Thứ Hai đã qua rất nhiều tuần rồi bạn vẫn chưa xỏ giày...",
+            "Bạn cười trừ và ăn thêm một miếng bánh."
+          ],
+          "effects": {
+            "happiness": 2,
+            "health": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_backpack",
+      "minAge": 19,
+      "maxAge": 30,
+      "text": "Một nhóm bạn rủ đi phượt xuyên vùng trong 1 tuần.",
+      "choices": [
+        {
+          "label": "Xách ba lô lên và đi",
+          "results": [
+            "Cung đường tuyệt đẹp khiến bạn yêu cuộc đời hơn bao giờ hết.",
+            "Những câu chuyện bên đèo mây thật khó quên."
+          ],
+          "effects": {
+            "money": -20,
+            "happiness": 14,
+            "health": 3
+          }
+        },
+        {
+          "label": "Ở lại làm thêm kiếm thêm tiền",
+          "results": [
+            "Bạn tích lũy thêm khoản nhỏ trong lúc bạn bè đi chơi.",
+            "Tài khoản tăng lên khiến bạn an tâm hơn."
+          ],
+          "effects": {
+            "money": 25,
+            "happiness": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_car_break",
+      "minAge": 26,
+      "maxAge": 58,
+      "once": false,
+      "text": "Phương tiện đi lại của bạn bất ngờ hỏng nặng giữa giờ cao điểm.",
+      "choices": [
+        {
+          "label": "Gọi cứu hộ và sửa triệt để",
+          "results": [
+            "Xe chạy êm ru trở lại, an toàn tuyệt đối.",
+            "Bạn tốn một khoản nhưng đỡ phải lo nằm đường lần nữa."
+          ],
+          "effects": {
+            "money": -35,
+            "happiness": -3
+          }
+        },
+        {
+          "label": "Sửa tạm rồi tính sau",
+          "odds": 0.55,
+          "results": [
+            "May mắn là xe vẫn hoạt động ổn thêm cả năm.",
+            "Bạn tiết kiệm được một khoản chi phí lớn."
+          ],
+          "effects": {
+            "money": -10
+          },
+          "fail": {
+            "results": [
+              "Xe lại chết máy tuần sau, tốn gấp đôi tiền sửa.",
+              "Bạn bực bội vì tiết kiệm không đúng chỗ."
+            ],
+            "effects": {
+              "money": -55,
+              "happiness": -10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_friend_loan",
+      "minAge": 26,
+      "maxAge": 59,
+      "text": "Một người bạn cũ nhắn tin hỏi mượn 50 triệu xoay sở công việc.",
+      "choices": [
+        {
+          "label": "Cho mượn vì tin tưởng",
+          "odds": 0.55,
+          "results": [
+            "Vài tháng sau bạn ấy trả đủ kèm giỏ quà cảm ơn!",
+            "Tình bạn càng thêm bền chặt qua lúc khó khăn."
+          ],
+          "effects": {
+            "money": 10,
+            "happiness": 12
+          },
+          "fail": {
+            "results": [
+              "Người bạn đó bặt vô âm tín, bạn mất trắng khoản tiền.",
+              "Bạn nhận ra bài học đắt giá về chuyện tiền bạc."
+            ],
+            "effects": {
+              "money": -50,
+              "happiness": -14
+            }
+          }
+        },
+        {
+          "label": "Từ chối khéo và chỉ hỗ trợ ít",
+          "results": [
+            "Bạn tránh được rủi ro mất lớn mà vẫn giữ tình cảm.",
+            "Người bạn hiểu và cảm ơn tấm lòng của bạn."
+          ],
+          "effects": {
+            "money": -10,
+            "happiness": 4
+          }
+        },
+        {
+          "label": "Từ chối thẳng thắn",
+          "results": [
+            "Bạn giữ an toàn tài chính. Mối quan hệ hơi nguội đi một chút nhưng bạn không hối hận.",
+            "Có lúc nghe tin người ấy vay nợ khắp nơi, bạn mừng vì mình tỉnh táo."
+          ],
+          "effects": {
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_side_shop",
+      "minAge": 26,
+      "maxAge": 55,
+      "text": "Bạn nảy ra ý tưởng bán hàng online nhỏ kiếm thêm thu nhập ngoài giờ.",
+      "choices": [
+        {
+          "label": "Bỏ 40 triệu nhập hàng thử sức",
+          "odds": 0.6,
+          "results": [
+            "Đơn hàng nổ đều đặn, bạn lãi một khoản kha khá!",
+            "Bạn khám phá thêm năng khiếu kinh doanh của mình."
+          ],
+          "effects": {
+            "money": 110,
+            "smarts": 4,
+            "happiness": 9
+          },
+          "fail": {
+            "results": [
+              "Hàng tồn kho khó bán, bạn phải xả lỗ.",
+              "Dù lỗ nhẹ nhưng bạn tích lũy được nhiều kinh nghiệm thực tế."
+            ],
+            "effects": {
+              "money": -35,
+              "happiness": -6
+            }
+          }
+        },
+        {
+          "label": "Thôi, giữ sức cho công việc chính",
+          "results": [
+            "Bạn tránh được cảnh thức khuya đóng đơn vất vả.",
+            "Cuộc sống cân bằng và nhẹ đầu hơn nhiều."
+          ],
+          "effects": {
+            "health": 3,
+            "happiness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_insomnia",
+      "minAge": 28,
+      "maxAge": 59,
+      "once": false,
+      "text": "Công việc và lo toan khiến bạn bị mất ngủ triền miên.",
+      "choices": [
+        {
+          "label": "Khám bác sĩ và đổi nếp sinh hoạt",
+          "results": [
+            "Giấc ngủ ngon quay trở lại sau vài tuần.",
+            "Tinh thần bạn sáng suốt và khỏe khoắn hẳn."
+          ],
+          "effects": {
+            "money": -15,
+            "health": 8,
+            "happiness": 6
+          }
+        },
+        {
+          "label": "Bỏ điện thoại sớm, tập thiền mỗi tối",
+          "results": [
+            "Phương pháp đơn giản nhưng cực kỳ hiệu quả.",
+            "Bạn ngủ sâu hơn mà không tốn đồng nào."
+          ],
+          "effects": {
+            "health": 6,
+            "happiness": 7
+          }
+        },
+        {
+          "label": "Uống cà phê đậm để gồng tiếp",
+          "results": [
+            "Bạn tỉnh táo tạm thời nhưng cơ thể rệu rã dần.",
+            "Cơn đau đầu xuất hiện thường xuyên hơn."
+          ],
+          "effects": {
+            "health": -7,
+            "happiness": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_renovate",
+      "minAge": 28,
+      "maxAge": 59,
+      "text": "Ngôi nhà đã cũ kỹ, bạn muốn sửa sang lại cho khang trang hơn.",
+      "choices": [
+        {
+          "label": "Cải tạo toàn bộ hiện đại",
+          "results": [
+            "Căn nhà sáng bừng như mới, về nhà là thấy thư giãn!",
+            "Hàng xóm ai cũng trầm trồ khen ngợi."
+          ],
+          "effects": {
+            "money": -120,
+            "happiness": 16
+          }
+        },
+        {
+          "label": "Tự sơn sửa vài góc nhỏ",
+          "results": [
+            "Chi phí cực rẻ mà nhìn góc phòng ấm cúng hẳn lên.",
+            "Bạn tự hào với thành quả lao động của mình."
+          ],
+          "effects": {
+            "money": -15,
+            "happiness": 9,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_reunion",
+      "minAge": 30,
+      "maxAge": 59,
+      "text": "Buổi họp mặt gia đình lớn dịp cuối năm đang tới gần.",
+      "choices": [
+        {
+          "label": "Đứng ra tổ chức chu đáo",
+          "results": [
+            "Cả nhà quây quần rôm rả, tiếng cười tràn ngập.",
+            "Mọi người đều khen bạn hiếu thảo và khéo lo."
+          ],
+          "effects": {
+            "money": -20,
+            "happiness": 12
+          }
+        },
+        {
+          "label": "Phụ góp quà bánh đơn giản",
+          "results": [
+            "Không khí ấm áp mà không quá áp lực chi tiêu.",
+            "Bạn có thời gian trò chuyện sâu với ba mẹ."
+          ],
+          "effects": {
+            "money": -5,
+            "happiness": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_marathon",
+      "minAge": 26,
+      "maxAge": 55,
+      "text": "Thành phố tổ chức giải chạy marathon gây quỹ cộng đồng.",
+      "choices": [
+        {
+          "label": "Tập luyện và hoàn thành 21km",
+          "results": [
+            "Khoảnh khắc về đích nhận huy chương thật khó quên!",
+            "Cơ thể săn chắc và tinh thần đầy kiêu hãnh."
+          ],
+          "effects": {
+            "health": 10,
+            "looks": 3,
+            "happiness": 11,
+            "money": -5
+          }
+        },
+        {
+          "label": "Đi cổ vũ và quyên góp nhỏ",
+          "results": [
+            "Bạn tận hưởng bầu không khí sôi nổi mà không đau cơ.",
+            "Khoản ủng hộ nhỏ khiến bạn thấy vui vẻ."
+          ],
+          "effects": {
+            "money": -8,
+            "happiness": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_tax_refund",
+      "minAge": 26,
+      "maxAge": 59,
+      "text": "Bạn bất ngờ nhận được khoản hoàn thuế / thưởng bất thường cuối năm.",
+      "choices": [
+        {
+          "label": "Cất vào quỹ tiết kiệm",
+          "results": [
+            "Tài sản tích lũy dày thêm một lớp an toàn.",
+            "Bạn mỉm cười hài lòng với thói quen kỷ luật."
+          ],
+          "effects": {
+            "money": 60,
+            "happiness": 7
+          }
+        },
+        {
+          "label": "Dẫn cả nhà đi ăn một bữa thật ngon",
+          "results": [
+            "Mọi người vui vẻ hết nấc, kỷ niệm ấm áp đong đầy.",
+            "Tiền kiếm ra là để tạo niềm vui mà!"
+          ],
+          "effects": {
+            "money": 20,
+            "happiness": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_roof_leak",
+      "minAge": 30,
+      "maxAge": 59,
+      "once": false,
+      "text": "Mùa mưa bão khiến trần nhà bị dột một mảng lớn.",
+      "choices": [
+        {
+          "label": "Thuê thợ chống thấm chuyên nghiệp",
+          "results": [
+            "Nhà khô ráo tuyệt đối suốt nhiều mùa mưa sau.",
+            "Bạn yên tâm hẳn mỗi khi trời chuyển giông."
+          ],
+          "effects": {
+            "money": -40,
+            "happiness": 5
+          }
+        },
+        {
+          "label": "Lấy xô hứng tạm qua đợt mưa",
+          "results": [
+            "Sàn nhà vẫn bị ẩm nhẹ, bạn hơi mệt vì phải tát nước.",
+            "Cần tính chuyện sửa sớm trước mùa bão tới."
+          ],
+          "effects": {
+            "happiness": -6,
+            "health": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_burnout",
+      "minAge": 28,
+      "maxAge": 55,
+      "text": "Áp lực cuộc sống dồn dập khiến bạn cảm thấy cạn kiệt năng lượng.",
+      "choices": [
+        {
+          "label": "Xin nghỉ phép hẳn 2 tuần xả hơi",
+          "results": [
+            "Tâm trí như được làm mới hoàn toàn sau kỳ nghỉ.",
+            "Bạn quay lại với nhịp sống hứng khởi hơn."
+          ],
+          "effects": {
+            "money": -25,
+            "happiness": 14,
+            "health": 7
+          }
+        },
+        {
+          "label": "Tâm sự với người thân / bạn tốt",
+          "results": [
+            "Được lắng nghe giúp gánh nặng trong lòng vơi đi một nửa.",
+            "Bạn cảm thấy mình không hề đơn độc."
+          ],
+          "effects": {
+            "happiness": 10,
+            "health": 3
+          }
+        },
+        {
+          "label": "Cắn răng chịu đựng làm tiếp",
+          "results": [
+            "Bạn vẫn giữ tiến độ nhưng sức khỏe xuống dốc rõ.",
+            "Nụ cười dần trở nên hiếm hoi."
+          ],
+          "effects": {
+            "health": -8,
+            "happiness": -9
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_meditation",
+      "minAge": 30,
+      "maxAge": 59,
+      "text": "Một đồng nghiệp giới thiệu lớp học yoga / thiền chánh niệm buổi sáng.",
+      "choices": [
+        {
+          "label": "Tham gia đều đặn mỗi tuần",
+          "results": [
+            "Đầu óc nhẹ nhõm, huyết áp và giấc ngủ đều cải thiện.",
+            "Bạn điềm tĩnh hơn trước mọi rắc rối."
+          ],
+          "effects": {
+            "health": 8,
+            "happiness": 9,
+            "money": -10
+          }
+        },
+        {
+          "label": "Tự xem video tập tại nhà",
+          "results": [
+            "Không tốn tiền mà vẫn giãn cơ cực đã.",
+            "Dần dà thành thói quen tốt mỗi sáng."
+          ],
+          "effects": {
+            "health": 5,
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult_viral_clip",
+      "minAge": 26,
+      "maxAge": 55,
+      "text": "Khoảnh khắc đời thường hài hước của bạn vô tình lên xu hướng mạng xã hội.",
+      "choices": [
+        {
+          "label": "Vui vẻ nhận lời phỏng vấn nhỏ",
+          "results": [
+            "Bạn được nhiều người yêu mến và có thêm chút thu nhập.",
+            "Một trải nghiệm thú vị bất ngờ giữa đời thường."
+          ],
+          "effects": {
+            "money": 45,
+            "happiness": 11,
+            "looks": 2
+          }
+        },
+        {
+          "label": "Tắt thông báo, sống bình yên",
+          "results": [
+            "Vài ngày sau dân mạng chuyển sang chuyện khác.",
+            "Bạn tận hưởng sự riêng tư không bị làm phiền."
+          ],
+          "effects": {
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "elder_taichi",
+      "minAge": 60,
+      "maxAge": 95,
+      "once": false,
+      "category": "life",
+      "text": "Nhóm các bác trong khu phố rủ bạn ra công viên tập dưỡng sinh buổi sáng.",
+      "choices": [
+        {
+          "label": "Tham gia đều đặn mỗi sáng",
+          "results": [
+            "Cơ thể dẻo dai hẳn và bạn có thêm hội bạn già vui tính.",
+            "Mỗi sáng thức dậy đều tràn đầy niềm vui."
+          ],
+          "effects": {
+            "health": 9,
+            "happiness": 10
+          }
+        },
+        {
+          "label": "Chỉ ra dạo bộ hít thở khí trời",
+          "results": [
+            "Nhẹ nhàng, thư thái mà vẫn rất tốt cho tim mạch.",
+            "Không khí buổi sớm mát lành thật dễ chịu."
+          ],
+          "effects": {
+            "health": 5,
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "elder_phone",
+      "minAge": 60,
+      "maxAge": 95,
+      "text": "Con cháu mua tặng bạn chiếc điện thoại màn hình lớn đời mới.",
+      "choices": [
+        {
+          "label": "Học gọi video và nhắn tin cho con cháu",
+          "results": [
+            "Giờ lúc nào nhớ nhau cũng nhìn thấy mặt ngay!",
+            "Bạn cảm thấy bắt nhịp thời đại rất thú vị."
+          ],
+          "effects": {
+            "happiness": 13,
+            "smarts": 4
+          }
+        },
+        {
+          "label": "Chỉ dùng để nghe gọi cơ bản",
+          "results": [
+            "Đơn giản, dễ nhớ, không sợ bấm nhầm nút.",
+            "Bạn vẫn thích trò chuyện trực tiếp hơn."
+          ],
+          "effects": {
+            "happiness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "elder_garden",
+      "minAge": 60,
+      "maxAge": 95,
+      "once": false,
+      "text": "Khoảng sân nhỏ trước nhà rất thích hợp để trồng hoa và rau sạch.",
+      "choices": [
+        {
+          "label": "Trồng giàn hoa giấy và rau xanh",
+          "results": [
+            "Vườn nhà rực rỡ sắc màu, hàng xóm ai cũng ghé khen.",
+            "Vừa có rau sạch ăn vừa khuây khỏa tuổi già."
+          ],
+          "effects": {
+            "health": 6,
+            "happiness": 12,
+            "money": -5
+          }
+        },
+        {
+          "label": "Trồng vài chậu cây cảnh dễ chăm",
+          "results": [
+            "Nhẹ tay không mệt lưng mà nhà vẫn xanh mát.",
+            "Mỗi sáng tưới cây đều thấy bình yên."
+          ],
+          "effects": {
+            "happiness": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "elder_album",
+      "minAge": 62,
+      "maxAge": 98,
+      "text": "Bạn tìm thấy chiếc hộp gỗ chứa đầy ảnh cũ từ thời trẻ.",
+      "choices": [
+        {
+          "label": "Ngồi sắp xếp lại thành cuốn album kỷ niệm",
+          "results": [
+            "Bao ký ức ngọt ngào ùa về khiến bạn mỉm cười cả buổi.",
+            "Con cháu mê tít khi nghe chuyện sau mỗi bức ảnh."
+          ],
+          "effects": {
+            "happiness": 14,
+            "smarts": 2
+          }
+        },
+        {
+          "label": "Gửi chụp lại chia sẻ cho bạn cũ",
+          "results": [
+            "Mấy người bạn lâu năm gọi điện ôn chuyện suốt cả tiếng.",
+            "Tình bạn già càng thêm trân quý."
+          ],
+          "effects": {
+            "happiness": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "elder_pension_scam",
+      "minAge": 60,
+      "maxAge": 95,
+      "text": "Có người gõ cửa giới thiệu 'thực phẩm chức năng thần kỳ' giá cắt cổ.",
+      "choices": [
+        {
+          "label": "Từ chối thẳng và hỏi ý kiến bác sĩ",
+          "results": [
+            "Bạn tránh được bẫy lừa tiền mất tật mang!",
+            "Con cháu khen bạn cực kỳ tỉnh táo."
+          ],
+          "effects": {
+            "smarts": 4,
+            "happiness": 6
+          }
+        },
+        {
+          "label": "Tin lời mua thử vài hộp",
+          "results": [
+            "Dùng chẳng thấy tác dụng gì, bạn tiếc tiền ngẩn ngơ.",
+            "Con cháu động viên bạn đừng buồn và dặn lần sau cẩn thận."
+          ],
+          "effects": {
+            "money": -45,
+            "happiness": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "elder_tour",
+      "minAge": 60,
+      "maxAge": 85,
+      "text": "Hội hưu trí rủ đi chuyến du lịch nghỉ dưỡng 5 ngày.",
+      "choices": [
+        {
+          "label": "Đăng ký đi cho biết đây biết đó",
+          "results": [
+            "Chuyến đi êm ái, cảnh đẹp và đồ ăn cực ngon.",
+            "Bạn về nhà với tinh thần trẻ ra chục tuổi!"
+          ],
+          "effects": {
+            "money": -35,
+            "happiness": 15,
+            "health": 4
+          }
+        },
+        {
+          "label": "Ở nhà nghỉ ngơi dưỡng sức",
+          "results": [
+            "Yên bình bên tách trà nóng và quyển báo sáng.",
+            "Ngôi nhà quen thuộc vẫn là nơi thoải mái nhất."
+          ],
+          "effects": {
+            "health": 4,
+            "happiness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "elder_cooking",
+      "minAge": 60,
+      "maxAge": 95,
+      "text": "Cháu nội / ngoại nằng nặc đòi học món ăn gia truyền của bạn.",
+      "choices": [
+        {
+          "label": "Tận tay truyền lại bí quyết nấu nướng",
+          "results": [
+            "Mùi thơm lan khắp bếp, hai thế hệ gắn kết ấm áp.",
+            "Món ăn của bạn sẽ còn sống mãi trong gia đình."
+          ],
+          "effects": {
+            "happiness": 16,
+            "health": 2
+          }
+        },
+        {
+          "label": "Chép cẩn thận công thức ra sổ tay",
+          "results": [
+            "Cuốn sổ gia truyền trở thành báu vật của con cháu.",
+            "Bạn rất vui vì đã kịp lưu giữ tâm huyết của mình."
+          ],
+          "effects": {
+            "happiness": 12,
+            "smarts": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "elder_chess",
+      "minAge": 60,
+      "maxAge": 95,
+      "once": false,
+      "text": "Bác hàng xóm bày bàn cờ tướng trước hiên thách đấu.",
+      "choices": [
+        {
+          "label": "Ngồi đấu vài ván căng não",
+          "odds": 0.6,
+          "results": [
+            "Bạn thắng giòn giã và được mời ấm trà ngon!",
+            "Đầu óc minh mẫn hẳn sau những nước cờ hay."
+          ],
+          "effects": {
+            "smarts": 5,
+            "happiness": 10
+          },
+          "fail": {
+            "results": [
+              "Thua sát nút nhưng cười khà khà hẹn ván phục thù.",
+              "Có bạn chơi cờ mỗi chiều thật vui."
+            ],
+            "effects": {
+              "smarts": 3,
+              "happiness": 7
+            }
+          }
+        },
+        {
+          "label": "Ngồi xem và bình luận vui vẻ",
+          "results": [
+            "Cả nhóm rôm rả cười nói quên cả thời gian.",
+            "Một buổi chiều thật thư thái."
+          ],
+          "effects": {
+            "happiness": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_secret_fund",
+      "category": "family",
+      "flag": "married",
+      "minAge": 25,
+      "maxAge": 70,
+      "text": "Bạn vô tình phát hiện người bạn đời giấu một khoản quỹ đen kha khá trong tủ.",
+      "choices": [
+        {
+          "label": "Nói chuyện thẳng thắn, minh bạch tài chính",
+          "odds": 0.7,
+          "results": [
+            "Hóa ra họ định dành tiền mua quà bất ngờ cho bạn! Cả hai cười xòa.",
+            "Hai vợ chồng thống nhất rõ ràng hơn về ngân sách chung."
+          ],
+          "effects": {
+            "happiness": 10,
+            "money": 20
+          },
+          "fail": {
+            "results": [
+              "Hai bên tranh cãi gay gắt về sự thiếu tin tưởng.",
+              "Không khí trong nhà lạnh nhạt suốt cả tuần."
+            ],
+            "effects": {
+              "happiness": -14
+            }
+          }
+        },
+        {
+          "label": "Âm thầm lập quỹ riêng giống vậy",
+          "results": [
+            "Mỗi người đều giữ một góc phòng thân, nhưng lòng hơi xa cách.",
+            "Bạn có thêm cảm giác an toàn về tài chính."
+          ],
+          "effects": {
+            "money": 25,
+            "happiness": -6
+          }
+        },
+        {
+          "label": "Bỏ qua vì tin tưởng đối phương",
+          "results": [
+            "Bạn chọn cách tin tưởng. Sau này họ tự giác chia sẻ lại khiến bạn ấm lòng.",
+            "Mọi chuyện êm đẹp trôi qua không lời cãi vã."
+          ],
+          "effects": {
+            "happiness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_inlaw_clash",
+      "category": "family",
+      "flag": "married",
+      "minAge": 25,
+      "maxAge": 70,
+      "text": "Gia đình hai bên nảy sinh mâu thuẫn căng thẳng về cách sống và chuyện tiền bạc.",
+      "choices": [
+        {
+          "label": "Đứng ra dung hòa khéo léo",
+          "odds": 0.65,
+          "results": [
+            "Cả hai bên đều dịu giọng và tôn trọng quyết định riêng của hai vợ chồng.",
+            "Người bạn đời cực kỳ cảm kích bản lĩnh của bạn."
+          ],
+          "effects": {
+            "happiness": 12,
+            "smarts": 3
+          },
+          "fail": {
+            "results": [
+              "Cố làm vừa lòng tất cả lại khiến cả hai bên phật ý.",
+              "Bạn đau đầu và áp lực nặng nề."
+            ],
+            "effects": {
+              "happiness": -13,
+              "health": -4
+            }
+          }
+        },
+        {
+          "label": "Kiên quyết bảo vệ người bạn đời",
+          "results": [
+            "Vợ chồng đồng lòng vượt qua sóng gió, tình cảm càng khăng khít.",
+            "Họ hàng tuy hơi giận nhưng sau đó cũng hiểu ra."
+          ],
+          "effects": {
+            "happiness": 10
+          }
+        },
+        {
+          "label": "Im lặng tránh mặt một thời gian",
+          "results": [
+            "Mâu thuẫn không bùng lên nhưng vẫn âm ỉ khó chịu.",
+            "Bạn thấy ngột ngạt mỗi dịp lễ Tết."
+          ],
+          "effects": {
+            "happiness": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_mystery_msg",
+      "category": "family",
+      "flag": "married",
+      "minAge": 25,
+      "maxAge": 68,
+      "text": "Điện thoại người bạn đời liên tục sáng màn hình tin nhắn lạ lúc nửa đêm.",
+      "choices": [
+        {
+          "label": "Bình tĩnh hỏi trực tiếp",
+          "odds": 0.65,
+          "results": [
+            "Chỉ là đồng nghiệp/bạn cũ nhờ việc gấp, bạn thở phào nhẹ nhõm!",
+            "Đối phương giải thích rõ ràng và hứa sẽ giữ ranh giới hơn."
+          ],
+          "effects": {
+            "happiness": 7
+          },
+          "fail": {
+            "results": [
+              "Đối phương ấp úng né tránh, sự nghi ngờ bùng lên dữ dội.",
+              "Một vết rạn lớn vừa xuất hiện trong cuộc hôn nhân."
+            ],
+            "effects": {
+              "happiness": -20,
+              "health": -4
+            }
+          }
+        },
+        {
+          "label": "Kiểm tra tin nhắn khi họ ngủ",
+          "results": [
+            "Bạn phát hiện đó chỉ là hiểu lầm nhỏ, nhưng hơi áy náy vì xâm phạm riêng tư.",
+            "Bạn không tìm thấy gì đáng ngờ nhưng lòng vẫn còn lấn cấn."
+          ],
+          "effects": {
+            "happiness": -6
+          }
+        },
+        {
+          "label": "Kìm nén nghi ngờ, theo dõi thêm",
+          "results": [
+            "Căng thẳng ngầm khiến bạn mất ngủ nhiều đêm liền.",
+            "Nghi kỵ cứ lớn dần trong sự im lặng."
+          ],
+          "effects": {
+            "happiness": -12,
+            "health": -5
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_ex_appear",
+      "category": "family",
+      "flag": "married",
+      "minAge": 25,
+      "maxAge": 65,
+      "text": "Người yêu cũ của người bạn đời bất ngờ liên lạc rủ đi cà phê 'hàn huyên'.",
+      "choices": [
+        {
+          "label": "Nói rõ ranh giới để đối phương từ chối",
+          "results": [
+            "Người bạn đời tôn trọng cảm xúc của bạn và từ chối ngay.",
+            "Niềm tin giữa hai người càng thêm vững chắc."
+          ],
+          "effects": {
+            "happiness": 9
+          }
+        },
+        {
+          "label": "Đi cùng để khẳng định chủ quyền",
+          "results": [
+            "Cuộc gặp diễn ra lịch sự và chấm dứt mọi vương vấn.",
+            "Người cũ vui vẻ chúc phúc cho hai bạn."
+          ],
+          "effects": {
+            "happiness": 6,
+            "looks": 2
+          }
+        },
+        {
+          "label": "Nổi cơn ghen cãi nhau to",
+          "results": [
+            "Cuộc cãi vã khiến cả hai tổn thương sâu sắc.",
+            "Im lặng bao trùm căn nhà suốt nhiều ngày."
+          ],
+          "effects": {
+            "happiness": -15
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_bad_invest",
+      "category": "family",
+      "flag": "married",
+      "minAge": 26,
+      "maxAge": 65,
+      "text": "Người bạn đời tự ý lấy tiền tiết kiệm chung đi đầu tư và bị lỗ nặng!",
+      "choices": [
+        {
+          "label": "Bình tĩnh cùng nhau khắc phục hậu quả",
+          "results": [
+            "Dù mất tiền rất đau nhưng hai bạn gắn bó hơn sau biến cố.",
+            "Bạn lập lại kỷ luật tài chính cho cả hai."
+          ],
+          "effects": {
+            "money": -150,
+            "happiness": -4,
+            "smarts": 3
+          }
+        },
+        {
+          "label": "Trách móc gay gắt vì không bàn trước",
+          "results": [
+            "Không khí gia đình căng thẳng như dây đàn sắp đứt.",
+            "Cả hai đều mệt mỏi và mất phương hướng."
+          ],
+          "effects": {
+            "money": -150,
+            "happiness": -20
+          }
+        },
+        {
+          "label": "Tạm ly thân để suy nghĩ lại",
+          "results": [
+            "Bạn cần không gian riêng trước cú sốc quá lớn này.",
+            "Mối quan hệ lung lay mạnh nhưng chưa hoàn toàn chấm dứt."
+          ],
+          "effects": {
+            "money": -150,
+            "happiness": -16,
+            "health": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_chores",
+      "category": "family",
+      "flag": "married",
+      "minAge": 25,
+      "maxAge": 70,
+      "once": false,
+      "text": "Việc nhà chất đống khiến hai vợ chồng đùn đẩy nhau mệt mỏi.",
+      "choices": [
+        {
+          "label": "Phân chia lịch làm việc rõ ràng",
+          "results": [
+            "Ai cũng thấy công bằng, nhà cửa gọn gàng hơn hẳn.",
+            "Cả hai có thêm thời gian ngồi uống trà cùng nhau."
+          ],
+          "effects": {
+            "happiness": 9,
+            "health": 2
+          }
+        },
+        {
+          "label": "Thuê người giúp việc theo giờ",
+          "results": [
+            "Mất chút chi phí nhưng sạch bay mọi cãi vã lặt vặt!",
+            "Tối về cả hai chỉ cần nghỉ ngơi và trò chuyện."
+          ],
+          "effects": {
+            "money": -15,
+            "happiness": 12
+          }
+        },
+        {
+          "label": "Cáu gắt so đo từng việc nhỏ",
+          "results": [
+            "Chuyện cái bát chưa rửa hóa thành trận chiến tranh lạnh.",
+            "Cả buổi tối ai cũng hậm hực."
+          ],
+          "effects": {
+            "happiness": -9
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_anniversary",
+      "category": "family",
+      "flag": "married",
+      "minAge": 25,
+      "maxAge": 75,
+      "once": false,
+      "text": "Ngày kỷ niệm ngày cưới đang đến sát nút!",
+      "choices": [
+        {
+          "label": "Chuẩn bị bữa tối lãng mạn & quà bất ngờ",
+          "results": [
+            "Người bạn đời xúc động rơi nước mắt vì bạn luôn tinh tế!",
+            "Tình cảm như quay về thuở mới yêu."
+          ],
+          "effects": {
+            "money": -25,
+            "happiness": 16
+          }
+        },
+        {
+          "label": "Nấu bữa cơm giản dị tại nhà",
+          "results": [
+            "Không cầu kỳ nhưng ấm áp và ngập tràn tiếng cười.",
+            "Khoảnh khắc bình yên khiến cả hai mãn nguyện."
+          ],
+          "effects": {
+            "money": -5,
+            "happiness": 11
+          }
+        },
+        {
+          "label": "Vô tình quên mất ngày quan trọng",
+          "results": [
+            "Người bạn đời buồn ra mặt suốt cả tuần lễ.",
+            "Bạn phải ra sức xin lỗi và bù đắp thật lâu."
+          ],
+          "effects": {
+            "happiness": -14
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_family_budget",
+      "category": "family",
+      "flag": "married",
+      "minAge": 26,
+      "maxAge": 65,
+      "text": "Hai vợ chồng bất đồng lớn: người muốn tiết kiệm tối đa, người muốn sống tận hưởng.",
+      "choices": [
+        {
+          "label": "Chia thành 3 quỹ: chung, tiết kiệm và riêng",
+          "results": [
+            "Giải pháp thông minh làm hài lòng cả hai tính cách!",
+            "Không còn phải giải trình từng ly cà phê nữa."
+          ],
+          "effects": {
+            "money": 20,
+            "happiness": 11,
+            "smarts": 3
+          }
+        },
+        {
+          "label": "Nhượng bộ tiết kiệm hết mức",
+          "results": [
+            "Tài khoản tăng nhanh nhưng cuộc sống hơi gò bó.",
+            "Thỉnh thoảng bạn cũng thèm một chuyến đi chơi thoải mái."
+          ],
+          "effects": {
+            "money": 45,
+            "happiness": -6
+          }
+        },
+        {
+          "label": "Cứ chi tiêu thoải mái cho vui",
+          "results": [
+            "Năm nay tràn ngập trải nghiệm tuyệt vời, dù tiết kiệm hơi mỏng.",
+            "Cả hai thấy trẻ lại như thời còn son."
+          ],
+          "effects": {
+            "money": -40,
+            "happiness": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_relative_loan",
+      "category": "family",
+      "flag": "married",
+      "minAge": 26,
+      "maxAge": 65,
+      "text": "Bên nhà vợ/chồng muốn vay một khoản tiền lớn để sửa nhà.",
+      "choices": [
+        {
+          "label": "Đồng ý cho vay một phần vừa sức",
+          "results": [
+            "Hai bên đều vui vẻ, bạn không bị kẹt tài chính.",
+            "Người bạn đời biết ơn sự khéo léo của bạn."
+          ],
+          "effects": {
+            "money": -60,
+            "happiness": 9
+          }
+        },
+        {
+          "label": "Từ chối thẳng vì lo rủi ro",
+          "results": [
+            "Tiền vẫn an toàn trong két nhưng quan hệ với họ hàng hơi lạnh.",
+            "Hai vợ chồng phải ngồi tâm sự mãi mới nguôi."
+          ],
+          "effects": {
+            "happiness": -9
+          }
+        },
+        {
+          "label": "Vay thêm ngân hàng để lo đủ cho họ",
+          "odds": 0.5,
+          "results": [
+            "Họ hàng biết ơn sâu sắc và hoàn trả đúng hẹn sau đó.",
+            "Bạn gánh chút áp lực nhưng giữ được trọn tình nghĩa."
+          ],
+          "effects": {
+            "money": 10,
+            "happiness": 10,
+            "health": -3
+          },
+          "fail": {
+            "results": [
+              "Khoản vay kéo dài khiến kinh tế gia đình bạn lao đao.",
+              "Cãi vã triền miên vì áp lực trả nợ."
+            ],
+            "effects": {
+              "money": -120,
+              "happiness": -16
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_cold_war",
+      "category": "family",
+      "flag": "married",
+      "minAge": 26,
+      "maxAge": 70,
+      "text": "Một hiểu lầm nhỏ leo thang thành cuộc chiến tranh lạnh suốt hai tuần.",
+      "choices": [
+        {
+          "label": "Chủ động làm hòa và lắng nghe trước",
+          "results": [
+            "Hóa ra chỉ vì cả hai đang quá áp lực! Hai người ôm nhau làm lành.",
+            "Sự bao dung giúp tình cảm chín chắn hơn nhiều."
+          ],
+          "effects": {
+            "happiness": 12
+          }
+        },
+        {
+          "label": "Viết một bức thư dài bày tỏ lòng mình",
+          "results": [
+            "Lời viết chân thành dễ chạm tới trái tim hơn lời nói lúc nóng giận.",
+            "Không khí trong nhà ấm áp trở lại ngay tối đó."
+          ],
+          "effects": {
+            "happiness": 10,
+            "smarts": 2
+          }
+        },
+        {
+          "label": "Cố chấp không ai chịu nhường ai",
+          "results": [
+            "Khoảng cách ngày càng xa khiến cả hai kiệt sức tinh thần.",
+            "Ngôi nhà trở nên lạnh lẽo lạ thường."
+          ],
+          "effects": {
+            "happiness": -16,
+            "health": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_romantic_trip",
+      "category": "family",
+      "flag": "married",
+      "minAge": 26,
+      "maxAge": 75,
+      "once": false,
+      "text": "Đã lâu rồi hai vợ chồng chưa có một chuyến du lịch riêng hâm nóng tình cảm.",
+      "choices": [
+        {
+          "label": "Đặt chuyến nghỉ dưỡng biển thật đẹp",
+          "results": [
+            "Ba ngày rời xa mọi lo toan giúp hai bạn yêu nhau lại từ đầu!",
+            "Những bức ảnh cười rạng rỡ được treo ngay phòng khách."
+          ],
+          "effects": {
+            "money": -45,
+            "happiness": 18,
+            "health": 5
+          }
+        },
+        {
+          "label": "Hẹn hò cuối tuần gần nhà",
+          "results": [
+            "Nhẹ nhàng, tiết kiệm nhưng vẫn cực kỳ ngọt ngào.",
+            "Chỉ cần đi cùng đúng người là ở đâu cũng vui."
+          ],
+          "effects": {
+            "money": -12,
+            "happiness": 11
+          }
+        },
+        {
+          "label": "Hoãn lại vì công việc quá bận",
+          "results": [
+            "Bạn kiếm thêm chút tiền nhưng ánh mắt đối phương thoáng buồn.",
+            "Bạn tự hứa lần tới chắc chắn sẽ thu xếp đi."
+          ],
+          "effects": {
+            "money": 20,
+            "happiness": -7
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_career_move",
+      "category": "family",
+      "flag": "married",
+      "minAge": 26,
+      "maxAge": 55,
+      "text": "Một bên nhận được cơ hội làm việc lương cao nhưng phải chuyển đi xa.",
+      "choices": [
+        {
+          "label": "Cả nhà cùng chuyển tới thành phố mới",
+          "results": [
+            "Khởi đầu mới nhiều thử thách nhưng cả hai luôn sát cánh!",
+            "Thu nhập gia đình tăng lên rõ rệt."
+          ],
+          "effects": {
+            "money": 80,
+            "happiness": 6,
+            "health": -2
+          }
+        },
+        {
+          "label": "Tạm sống xa nhau một thời gian",
+          "odds": 0.6,
+          "results": [
+            "Cuộc gọi video mỗi tối giữ vững tình cảm bền chặt.",
+            "Sau một năm hai người đoàn tụ đầy xúc động."
+          ],
+          "effects": {
+            "money": 110,
+            "happiness": 2
+          },
+          "fail": {
+            "results": [
+              "Khoảng cách địa lý khiến hai người dần xa mặt cách lòng.",
+              "Cả hai thấy cô đơn ngay trong chính hôn nhân."
+            ],
+            "effects": {
+              "money": 60,
+              "happiness": -18
+            }
+          }
+        },
+        {
+          "label": "Từ chối cơ hội để ở gần gia đình",
+          "results": [
+            "Bạn bỏ lỡ mức lương hấp dẫn nhưng giữ trọn sự gắn kết mỗi ngày.",
+            "Không khí gia đình luôn ấm áp và vững vàng."
+          ],
+          "effects": {
+            "happiness": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "marry_trust_crisis",
+      "category": "family",
+      "flag": "married",
+      "minAge": 27,
+      "maxAge": 65,
+      "text": "Biến cố lớn nhất ập đến: hai người tranh cãi kịch liệt và đặt câu hỏi liệu có nên tiếp tục!",
+      "choices": [
+        {
+          "label": "Cho nhau một cơ hội cuối cùng để sửa sai",
+          "odds": 0.55,
+          "results": [
+            "Sau những giọt nước mắt, cả hai học cách trân trọng nhau hơn.",
+            "Cuộc hôn nhân vượt qua giông bão và hồi sinh mạnh mẽ!"
+          ],
+          "effects": {
+            "happiness": 14,
+            "smarts": 3
+          },
+          "fail": {
+            "results": [
+              "Dù đã cố gắng nhưng cả hai không thể tìm lại tiếng nói chung. Bạn quyết định ly hôn.",
+              "Mọi nỗ lực hàn gắn đều bất thành, hai người ký đơn chia tay trong tiếc nuối."
+            ],
+            "effects": {
+              "happiness": -22,
+              "money": -120
+            },
+            "clearFlag": "married",
+            "setFlag": "divorced"
+          }
+        },
+        {
+          "label": "Chấm dứt trong văn minh (Ly hôn)",
+          "results": [
+            "Hai người thống nhất chia tay êm đẹp để cả hai được nhẹ lòng.",
+            "Trang mới của cuộc đời độc thân bắt đầu sau nhiều suy nghĩ."
+          ],
+          "effects": {
+            "happiness": -14,
+            "money": -100
+          },
+          "clearFlag": "married",
+          "setFlag": "divorced"
+        }
+      ]
+    },
+    {
+      "id": "marry_counseling",
+      "category": "family",
+      "flag": "married",
+      "minAge": 27,
+      "maxAge": 68,
+      "text": "Hai vợ chồng cân nhắc tìm đến chuyên gia tâm lý hôn nhân để tháo gỡ khúc mắc.",
+      "choices": [
+        {
+          "label": "Đi tư vấn nghiêm túc cùng nhau",
+          "odds": 0.7,
+          "results": [
+            "Nhờ chuyên gia gợi mở, hai bạn tháo gỡ được hết nút thắt bao năm!",
+            "Gia đình trở nên thấu hiểu và dịu dàng hơn nhiều."
+          ],
+          "effects": {
+            "money": -25,
+            "happiness": 18,
+            "smarts": 3
+          },
+          "fail": {
+            "results": [
+              "Sau nhiều buổi trò chuyện, cả hai nhận ra chia tay là giải thoát tốt nhất.",
+              "Hai người ký đơn ly hôn và chúc nhau bình an."
+            ],
+            "effects": {
+              "money": -100,
+              "happiness": -15
+            },
+            "clearFlag": "married",
+            "setFlag": "divorced"
+          }
+        },
+        {
+          "label": "Tự ngồi lại nói hết tâm tư",
+          "results": [
+            "Dù vụng về nhưng sự chân thành giúp hai người hiểu nhau hơn.",
+            "Không khí gia đình nhẹ nhõm trông thấy."
+          ],
+          "effects": {
+            "happiness": 10
+          }
+        },
+        {
+          "label": "Bỏ cuộc, quyết định ly hôn",
+          "results": [
+            "Bạn không còn muốn kéo dài sự mệt mỏi nữa và chính thức ly hôn.",
+            "Dù đau lòng và tốn kém chi phí, bạn cảm thấy mình đã được giải thoát."
+          ],
+          "effects": {
+            "money": -110,
+            "happiness": -12
+          },
+          "clearFlag": "married",
+          "setFlag": "divorced"
+        }
+      ]
+    }
+  ]
+}

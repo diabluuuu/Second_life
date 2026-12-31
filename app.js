@@ -2,8 +2,26 @@
 const $ = id => document.getElementById(id);
 const STATS = { health: ['Sức khỏe', '#ef6a6a'], happiness: ['Hạnh phúc', '#f2b84b'], smarts: ['Trí tuệ', '#5eb3f6'], looks: ['Ngoại hình', '#c58cf2'] };
 const STAGES = [[0, 'baby', 'Trẻ nhỏ'], [6, 'child', 'Thiếu nhi'], [13, 'teen', 'Thiếu niên'], [18, 'adult', 'Trưởng thành'], [60, 'elder', 'Người già']];
-const NAMES = ['Minh Anh', 'Gia Bảo', 'Khánh Linh', 'Đức Huy', 'Thảo Vy', 'Quang Khải', 'Ngọc Diệp', 'Tuấn Kiệt'];
-const COUNTRIES = ['Việt Nam', 'Nhật Bản', 'Hoa Kỳ', 'Pháp', 'Brazil'];
+const NAMES = ['Minh Anh', 'Gia Bảo', 'Khánh Linh', 'Đức Huy', 'Thảo Vy', 'Quang Khải', 'Ngọc Diệp', 'Tuấn Kiệt', 'Bảo Trâm', 'Hoàng Nam'];
+const LOCATIONS = [
+  ['Hà Nội', 'Việt Nam'], ['TP.HCM', 'Việt Nam'], ['Đà Nẵng', 'Việt Nam'], ['Cần Thơ', 'Việt Nam'],
+  ['Tokyo', 'Nhật Bản'], ['Osaka', 'Nhật Bản'], ['New York', 'Hoa Kỳ'], ['San Francisco', 'Hoa Kỳ'],
+  ['Paris', 'Pháp'], ['London', 'Anh'], ['Seoul', 'Hàn Quốc'], ['Singapore', 'Singapore']
+];
+const TRAITS = [
+  { name: 'Tò mò', fx: { smarts: 8 } },
+  { name: 'Hoạt bát', fx: { happiness: 8 } },
+  { name: 'Khỏe khoắn', fx: { health: 8 } },
+  { name: 'Duyên dáng', fx: { looks: 8 } },
+  { name: 'Thực tế', fx: { smarts: 4, money: 20 } },
+  { name: 'Mơ mộng', fx: { happiness: 5, looks: 4 } }
+];
+const BIRTH_LINES = [
+  (loc, fam, tr) => `Bạn cất tiếng khóc chào đời tại ${loc}, trong một gia đình ${fam}. Tính cách bẩm sinh: ${tr}.`,
+  (loc, fam, tr) => `Một buổi sáng rạng rỡ ở ${loc}, bạn ra đời giữa gia đình ${fam} (tính cách: ${tr}).`,
+  (loc, fam, tr) => `Hành trình mới bắt đầu tại ${loc} — gia đình ${fam}, mang nét tính cách ${tr}.`,
+  (loc, fam, tr) => `Bạn mở mắt lần đầu tiên ở ${loc}, được đón chào bởi gia đình ${fam}. Thiên hướng: ${tr}.`
+];
 const FAMILIES = [['nghèo khó', 0, 'poor'], ['bình dân', 10, 'normal'], ['khá giả', 100, 'rich'], ['giàu có', 1000, 'wealthy']];
 const DEGREE_RANK = { college: 1, uni: 2, master: 3, phd: 4 };
 const DEGREE_LABEL = { college: 'Cao đẳng', uni: 'Đại học', master: 'Thạc sĩ', phd: 'Tiến sĩ' };
@@ -37,6 +55,21 @@ const money = v => `${v.toLocaleString('vi-VN')} triệu ₫`;
 const getCareer = id => CAREERS.find(c => c.id === id);
 const show = id => ['start', 'game', 'over'].forEach(s => $(s).hidden = s !== id);
 
+function pickWeighted(pool) {
+  let total = 0;
+  const weights = pool.map(e => {
+    const w = S.used.has(e.id) ? 1 : 3;
+    total += w;
+    return w;
+  });
+  let r = Math.random() * total;
+  for (let i = 0; i < pool.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return pool[i];
+  }
+  return pool[pool.length - 1];
+}
+
 function button(text, onClick, cls = '') {
   const b = document.createElement('button');
   b.type = 'button';
@@ -56,13 +89,18 @@ function initStatsDOM() {
 
 function newLife() {
   const [family, cash, familyKey] = pick(FAMILIES);
+  const [city, country] = pick(LOCATIONS);
+  const trait = pick(TRAITS);
   S = {
     name: $('nameInput').value.trim() || pick(NAMES),
     age: 0,
-    country: pick(COUNTRIES),
+    city,
+    country,
+    location: country === city ? city : `${city}, ${country}`,
+    trait: trait.name,
     family,
     familyKey,
-    money: cash,
+    money: cash + (trait.fx.money || 0),
     salary: 0,
     educationLevel: 'Chưa đi học',
     school: '',
@@ -74,15 +112,16 @@ function newLife() {
     jobYears: 0,
     actedThisYear: false,
     switchedThisYear: false,
-    health: rand(70, 100),
-    happiness: rand(60, 100),
-    smarts: rand(30, 90),
-    looks: rand(30, 90),
+    health: clamp(rand(68, 98) + (trait.fx.health || 0)),
+    happiness: clamp(rand(58, 98) + (trait.fx.happiness || 0)),
+    smarts: clamp(rand(28, 88) + (trait.fx.smarts || 0)),
+    looks: clamp(rand(28, 88) + (trait.fx.looks || 0)),
     flags: new Set(),
     used: new Set(),
     turningPointsUsed: new Set(),
     lastSeen: {},
     eventCount: {},
+    lastOutcome: null,
     queue: [],
     stage: null,
     sceneKey: '',
@@ -93,7 +132,7 @@ function newLife() {
   closeEduModal();
   $('log').replaceChildren();
   show('game');
-  log(`Bạn chào đời tại ${S.country}, trong một gia đình ${family}.`);
+  log(pick(BIRTH_LINES)(S.location, family, trait.name));
   render();
   showNext();
 }
@@ -103,16 +142,13 @@ function nextYear() {
   S.age++;
   S.actedThisYear = false;
   S.switchedThisYear = false;
+  S.lastOutcome = null;
   if (S.jobId) S.jobYears++;
 
   for (const k of ['happiness', 'smarts', 'looks']) S[k] = clamp(S[k] + rand(-2, 2));
   S.health = clamp(S.health + rand(-2, 2) - (S.age > 45 ? 1 : 0) - (S.age > 70 ? 2 : 0));
 
-  if (S.age === 6 && S.educationLevel === 'Chưa đi học') {
-    S.educationLevel = 'Tiểu học';
-    S.school = 'Trường Tiểu học';
-  }
-  if (S.age === 6 && S.educationLevel === 'Mẫu giáo') {
+  if (S.age === 6 && (S.educationLevel === 'Chưa đi học' || S.educationLevel === 'Mẫu giáo')) {
     S.educationLevel = 'Tiểu học';
     S.school = 'Trường Tiểu học';
   }
@@ -156,8 +192,8 @@ function eligible(e) {
 }
 
 function chooseEvent() {
-  const fixed = events.find(e => e.at === S.age && eligible(e));
-  if (fixed) return fixed;
+  const fixedList = events.filter(e => e.at === S.age && eligible(e));
+  if (fixedList.length) return pick(fixedList);
 
   while (S.queue.length) {
     const nextId = S.queue.shift();
@@ -172,40 +208,56 @@ function chooseEvent() {
 
   const careerPool = S.jobId ? events.filter(e => e.job === S.jobId && !e.isTurningPoint && e.at === undefined && !e.queued && eligible(e)) : [];
   const eduPool = S.study ? events.filter(e => e.studying && e.at === undefined && !e.queued && eligible(e)) : [];
-  const lifePool = events.filter(e => !e.job && !e.studying && e.at === undefined && !e.queued && eligible(e));
+  const familyPool = S.flags.has('married') ? events.filter(e => e.category === 'family' && !e.job && !e.studying && e.at === undefined && !e.queued && eligible(e)) : [];
+  const lifePool = events.filter(e => !e.job && !e.studying && e.category !== 'family' && e.at === undefined && !e.queued && eligible(e));
 
-  if (!careerPool.length && !eduPool.length && !lifePool.length) return null;
-  if (Math.random() >= 0.75) return null;
+  if (!careerPool.length && !eduPool.length && !familyPool.length && !lifePool.length) return null;
+  const triggerChance = S.age <= 17 ? 0.85 : 0.8;
+  if (Math.random() >= triggerChance) return null;
 
   const r = Math.random();
-  if (eduPool.length && r < 0.34) return pick(eduPool);
-  if (careerPool.length && (!lifePool.length || r < 0.65)) return pick(careerPool);
-  if (lifePool.length) return pick(lifePool);
-  return pick(eduPool.length ? eduPool : careerPool);
+  if (eduPool.length && r < 0.28) return pickWeighted(eduPool);
+  if (familyPool.length && r < 0.48) return pickWeighted(familyPool);
+  if (careerPool.length && (!lifePool.length || r < 0.72)) return pickWeighted(careerPool);
+  if (lifePool.length) return pickWeighted(lifePool);
+  if (familyPool.length) return pickWeighted(familyPool);
+  return pickWeighted(eduPool.length ? eduPool : careerPool);
 }
 
 function doActivity(type) {
   if (S.actedThisYear) return;
   S.actedThisYear = true;
   if (type === 'study') {
-    S.smarts = clamp(S.smarts + rand(3, 6));
-    S.happiness = clamp(S.happiness - rand(1, 3));
-    log('Bạn dành thời gian đọc sách và trau dồi kiến thức.', 'log-edu');
+    const gain = rand(3, 6);
+    const mood = rand(1, 3);
+    S.smarts = clamp(S.smarts + gain);
+    S.happiness = clamp(S.happiness - mood);
+    const text = 'Bạn dành thời gian đọc sách và trau dồi kiến thức.';
+    S.lastOutcome = { text, deltas: [{ label: `Trí tuệ +${gain}`, pos: true }, { label: `Hạnh phúc -${mood}`, pos: false }] };
+    log(text, 'log-edu');
   } else if (type === 'exercise') {
-    S.health = clamp(S.health + rand(3, 6));
-    S.looks = clamp(S.looks + rand(1, 3));
-    log('Bạn tập thể dục đều đặn, cơ thể khỏe khoắn hơn.');
+    const hGain = rand(3, 6);
+    const lGain = rand(1, 3);
+    S.health = clamp(S.health + hGain);
+    S.looks = clamp(S.looks + lGain);
+    const text = 'Bạn tập thể dục đều đặn, cơ thể khỏe khoắn hơn.';
+    S.lastOutcome = { text, deltas: [{ label: `Sức khỏe +${hGain}`, pos: true }, { label: `Ngoại hình +${lGain}`, pos: true }] };
+    log(text);
   } else if (type === 'work') {
     if (S.salary > 0 && S.smarts >= 60 && Math.random() < 0.45) {
       const raise = rand(15, 40);
       S.salary += raise;
       S.happiness = clamp(S.happiness + 4);
-      log(`Nỗ lực trong công việc giúp bạn được tăng lương (+${raise} triệu/năm).`, 'log-career');
+      const text = `Nỗ lực trong công việc giúp bạn được tăng lương (+${raise} triệu/năm).`;
+      S.lastOutcome = { text, deltas: [{ label: `Lương +${raise} tr`, pos: true }, { label: 'Hạnh phúc +4', pos: true }] };
+      log(text, 'log-career');
     } else {
       const bonus = rand(10, 25);
       S.money += bonus;
       S.health = clamp(S.health - 2);
-      log(`Bạn nhận thêm việc ngoài giờ, kiếm được ${bonus} triệu ₫.`);
+      const text = `Bạn nhận thêm việc ngoài giờ, kiếm được ${bonus} triệu ₫.`;
+      S.lastOutcome = { text, deltas: [{ label: `Tiền +${bonus} tr`, pos: true }, { label: 'Sức khỏe -2', pos: false }] };
+      log(text);
     }
   }
   render();
@@ -233,6 +285,10 @@ function renderEventBox(event) {
     badge.classList.add('badge-career');
     badge.textContent = `💼 Nghề nghiệp · ${career ? career.name : event.job}`;
     box.classList.add('is-career');
+  } else if (event.category === 'family') {
+    badge.classList.add('badge-family');
+    badge.textContent = '💞 Gia đình & Hôn nhân';
+    box.classList.add('is-family');
   } else if (event.studying || event.category === 'edu') {
     badge.classList.add('badge-edu');
     badge.textContent = '🎓 Sự kiện Học vấn';
@@ -247,10 +303,38 @@ function renderEventBox(event) {
   box.hidden = false;
 }
 
+function renderOutcomeBox(hasEvent) {
+  const box = $('outcomeBox');
+  if (hasEvent || !S.lastOutcome) {
+    box.hidden = true;
+    box.replaceChildren();
+    return;
+  }
+  const badge = document.createElement('span');
+  badge.className = 'badge badge-outcome';
+  badge.textContent = '📌 Kết quả lựa chọn';
+  const p = document.createElement('p');
+  p.textContent = S.lastOutcome.text;
+  box.replaceChildren(badge, p);
+  if (S.lastOutcome.deltas && S.lastOutcome.deltas.length) {
+    const row = document.createElement('div');
+    row.className = 'delta-list';
+    S.lastOutcome.deltas.forEach(d => {
+      const chip = document.createElement('span');
+      chip.className = `delta-chip ${d.pos ? 'pos' : 'neg'}`;
+      chip.textContent = d.label;
+      row.append(chip);
+    });
+    box.append(row);
+  }
+  box.hidden = false;
+}
+
 function showNext(event) {
   const box = $('actions');
   box.replaceChildren();
   renderEventBox(event);
+  renderOutcomeBox(Boolean(event));
   if (!event) {
     box.append(button('+1 Năm (Tiếp theo)', nextYear, 'primary'));
     if (S.age >= 6) {
@@ -275,7 +359,7 @@ function showNext(event) {
   S.lastSeen[event.id] = S.age;
   S.eventCount[event.id] = (S.eventCount[event.id] || 0) + 1;
   if (event.isTurningPoint && event.job) S.turningPointsUsed.add(event.job);
-  const logCls = event.isTurningPoint ? 'log-turning' : event.job ? 'log-career' : (event.studying || event.category === 'edu') ? 'log-edu' : '';
+  const logCls = event.isTurningPoint ? 'log-turning' : event.job ? 'log-career' : event.category === 'family' ? 'log-family' : (event.studying || event.category === 'edu') ? 'log-edu' : '';
   log(event.text, logCls);
   event.choices.forEach(c => box.append(button(c.label, () => choose(c))));
 }
@@ -284,18 +368,39 @@ function choose(choice) {
   const odds = choice.odds ?? 0.5;
   const out = choice.fail && Math.random() > odds ? choice.fail : choice;
   const fx = out.effects || {};
+  const deltas = [];
   let shouldOpenEdu = false;
+
   for (const [k, v] of Object.entries(fx)) {
-    if (k in STATS) S[k] = clamp(S[k] + v);
-    else if (k === 'money') S.money += v;
-    else if (k === 'salary') S.salary = v;
-    else if (k === 'salaryDelta') { if (S.salary > 0) S.salary = Math.max(0, S.salary + v); }
-    else if (k === 'education' || k === 'educationLevel') S.educationLevel = v;
-    else if (k === 'school') S.school = v;
-    else if (k === 'job') S.job = v;
-    else if (k === 'enroll' && v && v.type && v.major) startStudy(v.type, v.major, true);
-    else if (k === 'openEdu' && v) shouldOpenEdu = true;
-    else if (k === 'jobId') {
+    if (k in STATS) {
+      S[k] = clamp(S[k] + v);
+      if (v) deltas.push({ label: `${STATS[k][0]} ${v > 0 ? '+' : ''}${v}`, pos: v > 0 });
+    } else if (k === 'money') {
+      S.money += v;
+      if (v) deltas.push({ label: `Tiền ${v > 0 ? '+' : ''}${v} tr`, pos: v > 0 });
+    } else if (k === 'salary') {
+      S.salary = v;
+      deltas.push({ label: `Lương ${v} tr/năm`, pos: v > 0 });
+    } else if (k === 'salaryDelta') {
+      if (S.salary > 0) {
+        S.salary = Math.max(0, S.salary + v);
+        if (v) deltas.push({ label: `Lương ${v > 0 ? '+' : ''}${v} tr/năm`, pos: v > 0 });
+      }
+    } else if (k === 'education' || k === 'educationLevel') {
+      S.educationLevel = v;
+      deltas.push({ label: `Học vấn: ${v}`, pos: true });
+    } else if (k === 'school') {
+      S.school = v;
+    } else if (k === 'job') {
+      S.job = v;
+    } else if (k === 'enroll' && v && v.type && v.major) {
+      if (startStudy(v.type, v.major, true)) {
+        const c = getCareer(v.major);
+        deltas.push({ label: `Nhập học ${DEGREE_SHORT[v.type]} ${c ? c.name : v.major}`, pos: true });
+      }
+    } else if (k === 'openEdu' && v) {
+      shouldOpenEdu = true;
+    } else if (k === 'jobId') {
       if (v) {
         const c = getCareer(v);
         if (c && (!c.strictDegree || hasUniOrAbove(c.id))) {
@@ -303,6 +408,7 @@ function choose(choice) {
           S.jobYears = 0;
           S.flags.add('worker');
           if (!fx.job) S.job = c.name;
+          deltas.push({ label: `Nghề: ${fx.job || c.name}`, pos: true });
         }
       } else {
         S.jobId = null;
@@ -311,9 +417,20 @@ function choose(choice) {
       }
     }
   }
-  if (out.setFlag) S.flags.add(out.setFlag);
+  if (out.setFlag) {
+    S.flags.add(out.setFlag);
+    if (out.setFlag === 'married') deltas.push({ label: 'Đã kết hôn', pos: true });
+    if (out.setFlag === 'divorced') deltas.push({ label: 'Đã ly hôn', pos: false });
+    if (out.setFlag === 'parent') deltas.push({ label: 'Có con', pos: true });
+  }
+  if (out.clearFlag) {
+    const clears = Array.isArray(out.clearFlag) ? out.clearFlag : [out.clearFlag];
+    clears.forEach(f => S.flags.delete(f));
+  }
   if (out.next) S.queue.push(out.next);
-  log(out.result);
+  const text = Array.isArray(out.results) && out.results.length ? pick(out.results) : (out.result || 'Bạn quyết định như vậy và tiếp tục bước sang trang mới.');
+  S.lastOutcome = { text, deltas };
+  log(text);
   if (checkDeath(out.death)) return;
   render();
   showNext();
@@ -367,7 +484,11 @@ function startStudy(type, major, silent = false) {
   S.study = { type, major, school, yearsLeft: years, totalYears: years, tuition: EDU_PROGRAMS[type].tuition };
   S.school = school;
   if (type === 'uni') S.flags.add('uni');
-  if (!silent) log(`Bạn đăng ký học ${DEGREE_LABEL[type]} ngành ${career.name} tại ${school} (${years} năm, ${S.study.tuition} tr/năm).`, 'log-edu');
+  if (!silent) {
+    const text = `Bạn đăng ký học ${DEGREE_LABEL[type]} ngành ${career.name} tại ${school} (${years} năm, ${S.study.tuition} tr/năm).`;
+    S.lastOutcome = { text, deltas: [{ label: `Nhập học ${DEGREE_SHORT[type]} ${career.name}`, pos: true }] };
+    log(text, 'log-edu');
+  }
   return true;
 }
 
@@ -401,7 +522,9 @@ function completeStudy() {
 function dropStudy() {
   if (!S.study) return;
   const career = getCareer(S.study.major);
-  log(`Bạn tạm dừng chương trình ${DEGREE_LABEL[S.study.type]} ngành ${career ? career.name : S.study.major}.`, 'log-edu');
+  const text = `Bạn tạm dừng chương trình ${DEGREE_LABEL[S.study.type]} ngành ${career ? career.name : S.study.major}.`;
+  S.lastOutcome = { text, deltas: [{ label: 'Tạm dừng học', pos: false }] };
+  log(text, 'log-edu');
   S.study = null;
   render();
   renderEduModal(activeEduTab);
@@ -439,8 +562,7 @@ function renderEduModal(tab) {
   const tabs = $('eduTabs');
   tabs.replaceChildren();
   EDU_TABS.forEach(([key, label]) => {
-    const b = button(label, () => renderEduModal(key), `edu-tab${key === tab ? ' active' : ''}`);
-    tabs.append(b);
+    tabs.append(button(label, () => renderEduModal(key), `edu-tab${key === tab ? ' active' : ''}`));
   });
 
   const list = $('eduList');
@@ -593,10 +715,14 @@ function switchCareer(career, isLateral) {
   S.flags.add('worker');
   if (isLateral) {
     S.happiness = clamp(S.happiness - 3);
-    log(`Bạn chuyển ngang sang ngành ${career.name} (${newSalary} tr/năm). Cần thời gian thích nghi.`, 'log-career');
+    const text = `Bạn chuyển ngang sang ngành ${career.name} (${newSalary} tr/năm). Cần thời gian thích nghi.`;
+    S.lastOutcome = { text, deltas: [{ label: `Lương ${newSalary} tr/năm`, pos: true }, { label: 'Hạnh phúc -3', pos: false }] };
+    log(text, 'log-career');
   } else {
     S.happiness = clamp(S.happiness + 4);
-    log(`Bạn chính thức gia nhập ngành ${career.name} với mức lương ${newSalary} tr/năm.`, 'log-career');
+    const text = `Bạn chính thức gia nhập ngành ${career.name} với mức lương ${newSalary} tr/năm.`;
+    S.lastOutcome = { text, deltas: [{ label: `Lương ${newSalary} tr/năm`, pos: true }, { label: 'Hạnh phúc +4', pos: true }] };
+    log(text, 'log-career');
   }
   closeJobModal();
   render();
@@ -740,15 +866,17 @@ function checkDeath(forced) {
   closeJobModal();
   closeEduModal();
   const degreeText = S.degrees.length ? S.degrees.map(d => d.label).join(', ') : 'Không có';
+  const statusText = S.flags.has('married') ? 'Đã kết hôn' : S.flags.has('divorced') ? 'Đã ly hôn' : 'Độc thân';
   const rows = [
     ['Tên', S.name],
     ['Tuổi thọ', `${S.age} tuổi`],
     ['Nguyên nhân mất', S.cause],
+    ['Hôn nhân', statusText],
     ['Học vấn', S.educationLevel],
     ['Bằng cấp', degreeText],
     ['Nghề nghiệp', S.job],
     ['Tài sản cuối', money(S.money)],
-    ['Xuất thân', `${S.country}, gia đình ${S.family}`]
+    ['Xuất thân', `${S.location}, gia đình ${S.family} (${S.trait})`]
   ];
   $('summary').replaceChildren(...rows.flatMap(([k, v]) => ['dt', 'dd'].map((tag, i) => {
     const el = document.createElement(tag);
@@ -775,8 +903,12 @@ function render() {
   $('stage').textContent = stageLabel;
   $('age').textContent = `${S.age} tuổi`;
   $('money').textContent = money(S.money);
-  const rel = S.flags.has('parent') ? ' · Đã có con' : S.flags.has('married') ? ' · Đã kết hôn' : ' · Ở cùng ba mẹ';
-  $('origin').textContent = `🏠 ${S.country} · Gia đình ${S.family}${S.age < 18 || S.flags.has('married') || S.flags.has('parent') ? rel : ''}`;
+  const rel = S.flags.has('married')
+    ? (S.flags.has('parent') ? ' · Đã kết hôn & có con' : ' · Đã kết hôn')
+    : S.flags.has('divorced')
+      ? (S.flags.has('parent') ? ' · Đã ly hôn (có con)' : ' · Đã ly hôn')
+      : S.age < 18 ? ' · Ở cùng ba mẹ' : '';
+  $('origin').textContent = `🏠 ${S.location} · ${S.family} · ${S.trait}${rel}`;
 
   const studyText = S.study ? ` (đang học ${DEGREE_SHORT[S.study.type]} ${getCareer(S.study.major).name}, còn ${S.study.yearsLeft} năm)` : '';
   $('education').textContent = `🎓 Học vấn: ${S.educationLevel}${studyText}`;
